@@ -1,5 +1,5 @@
-// Meta Pixel: ID набора данных «Ozgerim site» в Events Manager.
-export const META_PIXEL_ID = "1854548335827554";
+// Meta Pixel: набор данных «xread — Тетрадь в клетку» (рекламный аккаунт 528039634416858).
+export const META_PIXEL_ID = "1846697113191453";
 
 // Книга продаётся за 9 900 ₸ — это значение уходит в события как ценность конверсии.
 export const BOOK_VALUE = { value: 9900, currency: "KZT" } as const;
