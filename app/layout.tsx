@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Onest } from "next/font/google";
 import "./globals.css";
 import { company } from "@/lib/data";
+import { MetaPixel } from "@/components/meta-pixel";
 
 const sans = Onest({
   variable: "--font-sans",
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           К содержанию
         </a>
         {children}
+        <MetaPixel />
       </body>
     </html>
   );

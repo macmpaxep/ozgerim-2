@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import { track } from "@/lib/pixel";
 
 const links = [
   { href: "/#directions", label: "Направления" },
@@ -32,6 +33,9 @@ export function Header({ action }: { action?: { href: string; label: string } })
               href={action.href}
               {...(action.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className="pill pill--glass"
+              onClick={() => {
+                if (action.href.includes("wa.me")) track("Contact");
+              }}
             >
               {action.label}
             </a>

@@ -7,6 +7,7 @@ import { Questions } from "@/components/book";
 import { CopyCard } from "@/components/copy-card";
 import { FounderShort } from "@/components/founder-short";
 import { Press } from "@/components/press";
+import { TrackBookView, TrackedLink } from "@/components/tracked";
 
 const title = "Книга «Тетрадь в клетку» — Айбар Абилов и Каныш Абилов";
 const description =
@@ -30,6 +31,7 @@ export default function BookPage() {
   return (
     <>
       <Header action={{ href: bookOrderUrl, label: "Заказать книгу" }} />
+      <TrackBookView />
       <main id="main" className="bookpage">
         <section className="bookhero">
           <div className="wrap">
@@ -44,9 +46,9 @@ export default function BookPage() {
                   {bookPrice} <span>· доставка по всему Казахстану</span>
                 </p>
                 <div className="bookhero__cta">
-                  <a href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="pill pill--glass">
+                  <TrackedLink event="Contact" withValue={false} href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="pill pill--glass">
                     Заказать книгу
-                  </a>
+                  </TrackedLink>
                 </div>
               </div>
               <div className="photo bookhero__photo" data-enter>
@@ -79,9 +81,9 @@ export default function BookPage() {
                 Из-за пропажи денег со счётов юридических лиц в Казахстане мы временно не можем
                 принимать оплату на юридический счёт.
               </p>
-              <a href={bookReceiptUrl} target="_blank" rel="noopener noreferrer" className="pill">
+              <TrackedLink event="Purchase" href={bookReceiptUrl} target="_blank" rel="noopener noreferrer" className="pill">
                 Выслать чек
-              </a>
+              </TrackedLink>
             </div>
           </div>
         </section>
@@ -100,9 +102,9 @@ export default function BookPage() {
             <h2 className="h2">Хотите прочитать «Тетрадь в клетку»?</h2>
             <p className="body">Напишите нам в WhatsApp — подскажем, как купить книгу.</p>
             <div className="bookend__actions">
-              <a href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="pill">
+              <TrackedLink event="Contact" withValue={false} href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="pill">
                 Заказать книгу
-              </a>
+              </TrackedLink>
               <a href="#buy" className="pill">
                 Оплатить переводом
               </a>
@@ -111,9 +113,9 @@ export default function BookPage() {
         </section>
       </main>
       <Footer />
-      <a href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="sticky-cta">
+      <TrackedLink event="Contact" withValue={false} href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="sticky-cta">
         Заказать книгу в WhatsApp
-      </a>
+      </TrackedLink>
     </>
   );
 }

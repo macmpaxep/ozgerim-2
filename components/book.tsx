@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { book, bookOrderUrl } from "@/lib/data";
+import { TrackedLink } from "@/components/tracked";
 
 export function Book() {
   return (
@@ -33,9 +34,9 @@ export function Book() {
               Авторы: {book.authors}
             </p>
             <div style={{ marginTop: 32 }}>
-              <a href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="pill">
+              <TrackedLink event="Contact" withValue={false} href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="pill">
                 Заказать книгу
-              </a>
+              </TrackedLink>
             </div>
           </div>
         </div>
