@@ -9,7 +9,7 @@ const links = [
   { href: "/#directions", label: "Направления" },
   { href: "/#founder", label: "Президент" },
   { href: "/#portfolio", label: "Проекты" },
-  { href: "/#book", label: "Книга" },
+  { href: "/books", label: "Книги" },
   { href: "/#contact", label: "Контакты" },
 ];
 
