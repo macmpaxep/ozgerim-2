@@ -1368,7 +1368,47 @@ a:hover .photo img,
   }
 }
 .fshort--single {
-  grid-template-columns: minmax(0, 480px);
+  grid-template-columns: minmax(0, 820px);
+}
+.section:has(.fshort--single) {
+  padding-block: clamp(40px, 5vw, 64px);
+}
+.fshort--single .fperson {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  column-gap: clamp(24px, 4vw, 48px);
+  align-content: center;
+  align-items: start;
+  grid-auto-rows: min-content;
+}
+.fshort--single .fperson__photo {
+  grid-column: 1;
+  grid-row: 1 / span 4;
+  width: 100%;
+  margin: 0;
+}
+.fshort--single .fperson > :not(.fperson__photo) {
+  grid-column: 2;
+}
+.fshort--single .fperson .h2 {
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+}
+.fshort--single .fperson .body {
+  margin-top: 8px;
+}
+@media (max-width: 560px) {
+  .fshort--single .fperson {
+    grid-template-columns: 1fr;
+  }
+  .fshort--single .fperson__photo,
+  .fshort--single .fperson > :not(.fperson__photo) {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .fshort--single .fperson__photo {
+    width: min(100%, 220px);
+    margin-bottom: 12px;
+  }
 }
 .shelf {
   list-style: none;

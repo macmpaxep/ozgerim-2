@@ -41,7 +41,7 @@ export function FounderShort({ onlyAuthor = false }: { onlyAuthor?: boolean }) {
             <p className="small">{p.kicker}</p>
             <h2 className="h2">{p.name}</h2>
             <ul className="roles small">
-              {p.roles.map((r) => (
+              {(onlyAuthor ? p.roles.filter((r) => !r.startsWith("Со-автор")) : p.roles).map((r) => (
                 <li key={r}>{r}</li>
               ))}
             </ul>
