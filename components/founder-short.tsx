@@ -21,11 +21,12 @@ const people = [
   },
 ];
 
-export function FounderShort() {
+export function FounderShort({ onlyAuthor = false }: { onlyAuthor?: boolean }) {
+  const list = onlyAuthor ? people.slice(0, 1) : people;
   return (
     <section className="section">
-      <div className="wrap fshort">
-        {people.map((p) => (
+      <div className={`wrap fshort${onlyAuthor ? " fshort--single" : ""}`}>
+        {list.map((p) => (
           <article key={p.name} className="fperson">
             <div className="photo fperson__photo">
               <Image

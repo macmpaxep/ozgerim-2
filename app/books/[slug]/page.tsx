@@ -71,7 +71,7 @@ export default async function BookItemPage(props: PageProps<"/books/[slug]">) {
           </div>
         </section>
 
-        <section className="section">
+        <section className="section section--excerpt">
           <div className="wrap">
             <div className="excerpt">
               <div className="excerpt__head">
@@ -110,7 +110,7 @@ export default async function BookItemPage(props: PageProps<"/books/[slug]">) {
           </div>
         </section>
 
-        <FounderShort />
+        <FounderShort onlyAuthor />
 
         <section className="section section--deep">
           <div className="wrap bookend">
