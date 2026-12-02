@@ -24,7 +24,11 @@ async function writeClipboard(text: string) {
   }
 }
 
-export function CopyCard({ card, holder }: { card: string; holder: string }) {
+export function CopyCard({ card, holder, lang = "ru" }: { card: string; holder: string; lang?: "ru" | "kk" }) {
+  const t =
+    lang === "kk"
+      ? { label: "Аударымға арналған карта нөмірі", done: "Көшірілді", copyNum: "Нөмірді көшіру", holder: "Алушы", copyName: "Алушының атын көшіру", copy: "Көшіру" }
+      : { label: "Номер карты для перевода", done: "Скопировано", copyNum: "Скопировать номер", holder: "Получатель", copyName: "Скопировать имя получателя", copy: "Копировать" };
   const [copied, setCopied] = useState<"card" | "holder" | null>(null);
   const spaced = card.replace(/(\d{4})(?=\d)/g, "$1 ");
 
@@ -38,29 +42,29 @@ export function CopyCard({ card, holder }: { card: string; holder: string }) {
 
   return (
     <div className="paycard">
-      <p className="small">Номер карты для перевода</p>
+      <p className="small">{t.label}</p>
       <p className="paycard__num">{spaced}</p>
       <button type="button" className="paycard__copy" onClick={() => copy("card", card)}>
         {copied === "card" ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />}
-        {copied === "card" ? "Скопировано" : "Скопировать номер"}
+        {copied === "card" ? t.done : t.copyNum}
       </button>
 
-      <p className="small paycard__label">Получатель</p>
+      <p className="small paycard__label">{t.holder}</p>
       <div className="paycard__row">
         <p className="paycard__holder">{holder}</p>
         <button
           type="button"
           className="paycard__copy paycard__copy--ghost"
           onClick={() => copy("holder", holder)}
-          aria-label="Скопировать имя получателя"
+          aria-label={t.copyName}
         >
           {copied === "holder" ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />}
-          {copied === "holder" ? "Скопировано" : "Копировать"}
+          {copied === "holder" ? t.done : t.copy}
         </button>
       </div>
 
       <span className="visually-hidden" role="status" aria-live="polite">
-        {copied ? "Скопировано" : ""}
+        {copied ? t.done : ""}
       </span>
     </div>
   );

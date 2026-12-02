@@ -1,7 +1,17 @@
 import Link from "next/link";
 import { directions, company, photoCredits } from "@/lib/data";
 
-export function Footer() {
+const directionsKk: Record<string, string> = {
+  "hedge-funds": "Хедж-қорлар",
+  venture: "Венчурлік инвестициялар",
+  "real-estate": "Жылжымайтын мүлікке инвестиция",
+  construction: "Құрылыс",
+  charity: "Қайырымдылық",
+  publishing: "Кітап басып шығару",
+};
+
+export function Footer({ lang = "ru" }: { lang?: "ru" | "kk" }) {
+  const kk = lang === "kk";
   return (
     <footer className="footer">
       <div className="wrap">
@@ -9,24 +19,24 @@ export function Footer() {
           <div>
             <span className="logo">özgerim</span>
             <p style={{ marginTop: 12, maxWidth: "26em", color: "rgba(255,255,255,0.7)", fontSize: "0.95rem" }}>
-              Фонды, недвижимость, строительство, социальные проекты и издательство.
+              {kk ? "Қорлар, жылжымайтын мүлік, құрылыс, әлеуметтік жобалар және баспа." : "Фонды, недвижимость, строительство, социальные проекты и издательство."}
             </p>
           </div>
           <div>
-            <h4>Направления</h4>
+            <h4>{kk ? "Бағыттар" : "Направления"}</h4>
             <ul>
               {directions.map((d) => (
                 <li key={d.slug}>
-                  <Link href={`/directions/${d.slug}`}>{d.title}</Link>
+                  <Link href={`/directions/${d.slug}`}>{kk ? directionsKk[d.slug] ?? d.title : d.title}</Link>
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <h4>Контакты</h4>
+            <h4>{kk ? "Байланыс" : "Контакты"}</h4>
             <ul>
               <li>
-                <span>{company.city}</span>
+                <span>{kk ? "Алматы · Лондон" : company.city}</span>
               </li>
               <li>
                 <a href={`mailto:${company.email}`}>{company.email}</a>
@@ -40,7 +50,7 @@ export function Footer() {
           </div>
         </div>
         <p className="footer__credit">
-          © {new Date().getFullYear()} Özgerim Holding. {photoCredits}
+          © {new Date().getFullYear()} Özgerim Holding. {kk ? photoCredits.replace("Фото:", "Фотосуреттер:") : photoCredits}
         </p>
       </div>
     </footer>

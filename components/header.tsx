@@ -13,18 +13,28 @@ const links = [
   { href: "/#contact", label: "Контакты" },
 ];
 
+const linksKk = [
+  { href: "/#directions", label: "Бағыттар" },
+  { href: "/#founder", label: "Президент" },
+  { href: "/#portfolio", label: "Жобалар" },
+  { href: "/kz/books", label: "Кітаптар" },
+  { href: "/#contact", label: "Байланыс" },
+];
+
 export function Logo() {
   return <span className="logo">özgerim</span>;
 }
 
-export function Header({ action }: { action?: { href: string; label: string } }) {
+export function Header({ action, lang = "ru" }: { action?: { href: string; label: string }; lang?: "ru" | "kk" }) {
+  const kk = lang === "kk";
+  const items = kk ? linksKk : links;
   const [open, setOpen] = useState(false);
 
   return (
     <header className="site-header">
       <div className="wrap">
         <div className="site-header__row">
-          <Link href="/" aria-label="Özgerim Holding — на главную">
+          <Link href="/" aria-label={kk ? "Özgerim Holding — басты бетке" : "Özgerim Holding — на главную"}>
             <Logo />
           </Link>
 
@@ -42,8 +52,8 @@ export function Header({ action }: { action?: { href: string; label: string } })
           ) : null}
 
           {!action && (
-            <nav className="nav" aria-label="Основное меню">
-              {links.map((l) => (
+            <nav className="nav" aria-label={kk ? "Негізгі мәзір" : "Основное меню"}>
+              {items.map((l) => (
                 <Link key={l.href} href={l.href}>
                   {l.label}
                 </Link>
@@ -55,7 +65,7 @@ export function Header({ action }: { action?: { href: string; label: string } })
             <button
               className="menu-btn"
               onClick={() => setOpen((v) => !v)}
-              aria-label={open ? "Закрыть меню" : "Открыть меню"}
+              aria-label={kk ? (open ? "Мәзірді жабу" : "Мәзірді ашу") : open ? "Закрыть меню" : "Открыть меню"}
               aria-expanded={open}
             >
               {open ? <X size={20} /> : <Menu size={20} />}
@@ -64,8 +74,8 @@ export function Header({ action }: { action?: { href: string; label: string } })
         </div>
 
         {open && !action && (
-          <nav className="nav-mobile" aria-label="Мобильное меню">
-            {links.map((l) => (
+          <nav className="nav-mobile" aria-label={kk ? "Мобильді мәзір" : "Мобильное меню"}>
+            {items.map((l) => (
               <Link key={l.href} href={l.href} onClick={() => setOpen(false)}>
                 {l.label}
               </Link>

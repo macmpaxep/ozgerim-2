@@ -21,8 +21,24 @@ const people = [
   },
 ];
 
-export function FounderShort({ onlyAuthor = false }: { onlyAuthor?: boolean }) {
-  const list = onlyAuthor ? people.slice(0, 1) : people;
+const peopleKk: typeof people = [
+  {
+    ...people[0],
+    kicker: "Автор туралы",
+    roles: ["Özgerim Holding президенті", "Венчурлік инвестор", "«Торкөз дәптер» кітабының тең авторы"],
+    text: "Özgerim Holding холдингінің президенті және венчурлік инвестор. Оның басшылығымен холдинг алты бағытты біріктіреді: хедж-қорлар, венчурлік инвестициялар, жылжымайтын мүлік, құрылыс, қайырымдылық және кітап басып шығару.",
+  },
+  {
+    ...people[1],
+    kicker: "Автор туралы",
+    roles: ["«Торкөз дәптер» кітабының тең авторы"],
+    text: "Каныш Абилов — қазақстандық кәсіпкер, инвестор және өнеркәсіпші, Özgerim Holding негізін қалаушы және директорлар кеңесінің төрағасы. 1946 жылы Қарағандыда туған, өнеркәсіп кәсіпорындарында инженер және басшы болып жұмыс істеген. 1992 жылы, 46 жасында, шамамен 35 000 доллар капиталы бар шағын сауда компаниясын ашып, оны отыз жылда 14 елде жұмыс істейтін, түсімі 2,4 млрд доллар және 8 500-ге жуық қызметкері бар халықаралық бизнес-топқа айналдырды. Оның философиясы үш қағидатқа сүйенді: ұзақ мерзімді инвестиция, жеке жауапкершілік және бедел. Ұстамды, жариялылық пен көзге түсетін сән-салтанаттан аулақ жан делдалдықтан табыс табудан гөрі нақты активтерге иелік етуді жөн көрді. Қайырымдылық қорын және техникалық мамандықтардың 1 200-ден астам студенті өткен стипендиялық бағдарламаны құрды.",
+  },
+];
+
+export function FounderShort({ onlyAuthor = false, lang = "ru" }: { onlyAuthor?: boolean; lang?: "ru" | "kk" }) {
+  const all = lang === "kk" ? peopleKk : people;
+  const list = onlyAuthor ? all.slice(0, 1) : all;
   return (
     <section className="section">
       <div className={`wrap fshort${onlyAuthor ? " fshort--single" : ""}`}>
@@ -41,7 +57,7 @@ export function FounderShort({ onlyAuthor = false }: { onlyAuthor?: boolean }) {
             <p className="small">{p.kicker}</p>
             <h2 className="h2">{p.name}</h2>
             <ul className="roles small">
-              {(onlyAuthor ? p.roles.filter((r) => !r.startsWith("Со-автор")) : p.roles).map((r) => (
+              {(onlyAuthor ? p.roles.filter((r) => !r.includes("Тетрадь в клетку") && !r.includes("Торкөз дәптер")) : p.roles).map((r) => (
                 <li key={r}>{r}</li>
               ))}
             </ul>
