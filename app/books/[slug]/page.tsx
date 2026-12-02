@@ -3,11 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { bookPayment, bookPrice, bookReceiptUrl, company } from "@/lib/data";
+import { bookPrice, company } from "@/lib/data";
 import { booksAuthor, bookOrderLink, catalog, getCatalogBook } from "@/lib/books";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { CopyCard } from "@/components/copy-card";
 import { FounderShort } from "@/components/founder-short";
 
 export function generateStaticParams() {
@@ -95,16 +94,11 @@ export default async function BookItemPage(props: PageProps<"/books/[slug]">) {
               <h2 className="h2">Как купить книгу</h2>
               <p className="buy__price">{bookPrice}</p>
               <p className="body">Доставка по всему Казахстану.</p>
-              <p className="body">Переведите {bookPrice} на карту и пришлите чек в WhatsApp.</p>
+              <p className="body">Чтобы заказать, напишите нам в WhatsApp.</p>
             </div>
             <div className="buy__pay">
-              <CopyCard card={bookPayment.card} holder={bookPayment.holder} />
-              <p className="small buy__note">
-                Из-за пропажи денег со счётов юридических лиц в Казахстане мы временно не можем
-                принимать оплату на юридический счёт.
-              </p>
-              <a href={bookReceiptUrl} target="_blank" rel="noopener noreferrer" className="pill">
-                Выслать чек
+              <a href={orderUrl} target="_blank" rel="noopener noreferrer" className="pill">
+                Заказать книгу
               </a>
             </div>
           </div>
@@ -119,9 +113,6 @@ export default async function BookItemPage(props: PageProps<"/books/[slug]">) {
             <div className="bookend__actions">
               <a href={orderUrl} target="_blank" rel="noopener noreferrer" className="pill">
                 Заказать книгу
-              </a>
-              <a href="#buy" className="pill">
-                Оплатить переводом
               </a>
             </div>
           </div>

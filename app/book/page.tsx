@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { book, bookOrderUrl, bookPayment, bookPrice, bookReceiptUrl, company } from "@/lib/data";
+import { book, bookOrderUrl, bookPrice, company } from "@/lib/data";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Questions } from "@/components/book";
-import { CopyCard } from "@/components/copy-card";
 import { FounderShort } from "@/components/founder-short";
 import { Press } from "@/components/press";
 import { TrackBookView, TrackedLink } from "@/components/tracked";
@@ -71,18 +70,11 @@ export default function BookPage() {
               <h2 className="h2">Как купить книгу</h2>
               <p className="buy__price">{bookPrice}</p>
               <p className="body">Доставка по всему Казахстану.</p>
-              <p className="body">
-                Переведите {bookPrice} на карту и пришлите чек в WhatsApp.
-              </p>
+              <p className="body">Чтобы заказать, напишите нам в WhatsApp.</p>
             </div>
             <div className="buy__pay">
-              <CopyCard card={bookPayment.card} holder={bookPayment.holder} />
-              <p className="small buy__note">
-                Из-за пропажи денег со счётов юридических лиц в Казахстане мы временно не можем
-                принимать оплату на юридический счёт.
-              </p>
-              <TrackedLink event="Purchase" href={bookReceiptUrl} target="_blank" rel="noopener noreferrer" className="pill">
-                Выслать чек
+              <TrackedLink event="Contact" withValue={false} href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="pill">
+                Заказать книгу
               </TrackedLink>
             </div>
           </div>
@@ -105,9 +97,6 @@ export default function BookPage() {
               <TrackedLink event="Contact" withValue={false} href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="pill">
                 Заказать книгу
               </TrackedLink>
-              <a href="#buy" className="pill">
-                Оплатить переводом
-              </a>
             </div>
           </div>
         </section>

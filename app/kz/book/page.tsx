@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { bookPayment, bookPrice, company } from "@/lib/data";
-import { bookReceiptUrlKz as bookReceiptUrl, tetradKz as book } from "@/lib/books-kz";
+import { bookPrice, company } from "@/lib/data";
+import { tetradKz as book } from "@/lib/books-kz";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { CopyCard } from "@/components/copy-card";
 import { FounderShort } from "@/components/founder-short";
 import { Press } from "@/components/press";
 import { TrackBookView, TrackedLink } from "@/components/tracked";
@@ -73,17 +72,11 @@ export default function BookPageKz() {
               <h2 className="h2">Кітапты қалай сатып алуға болады</h2>
               <p className="buy__price">{bookPrice}</p>
               <p className="body">Бүкіл Қазақстан бойынша жеткізу.</p>
-              <p className="body">
-                Картаға {bookPrice} аударып, чекті WhatsApp-қа жіберіңіз.
-              </p>
+              <p className="body">Тапсырыс беру үшін бізге WhatsApp-қа жазыңыз.</p>
             </div>
             <div className="buy__pay">
-              <CopyCard card={bookPayment.card} holder={bookPayment.holder} lang="kk" />
-              <p className="small buy__note">
-                Қазақстанда заңды тұлғалардың шоттарынан ақша жоғалуына байланысты біз уақытша заңды тұлға шотына төлем қабылдай алмаймыз.
-              </p>
-              <TrackedLink event="Purchase" href={bookReceiptUrl} target="_blank" rel="noopener noreferrer" className="pill">
-                Чек жіберу
+              <TrackedLink event="Contact" withValue={false} href={orderUrl} target="_blank" rel="noopener noreferrer" className="pill">
+                Тапсырыс беру
               </TrackedLink>
             </div>
           </div>
@@ -120,9 +113,6 @@ export default function BookPageKz() {
               <TrackedLink event="Contact" withValue={false} href={orderUrl} target="_blank" rel="noopener noreferrer" className="pill">
                 Кітапқа тапсырыс беру
               </TrackedLink>
-              <a href="#buy" className="pill">
-                Аударыммен төлеу
-              </a>
             </div>
           </div>
         </section>
