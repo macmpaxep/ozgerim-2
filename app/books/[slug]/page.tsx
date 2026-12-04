@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { bookPrice, company } from "@/lib/data";
 import { booksAuthor, bookOrderLink, catalog, getCatalogBook } from "@/lib/books";
+import { BookBonuses } from "@/components/book-bonuses";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { FounderShort } from "@/components/founder-short";
@@ -62,6 +63,7 @@ export default async function BookItemPage(props: PageProps<"/books/[slug]">) {
                     <ArrowLeft size={14} /> Все книги
                   </Link>
                 </div>
+                <BookBonuses title={b.title} />
               </div>
               <div className="photo bookhero__photo bookhero__photo--cover" data-enter>
                 <Image src={b.cover} width={928} height={1152} alt={b.alt} priority sizes="(max-width: 860px) 100vw, 440px" />

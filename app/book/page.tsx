@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { book, bookOrderUrl, bookPrice, company } from "@/lib/data";
+import { BookBonuses } from "@/components/book-bonuses";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Questions } from "@/components/book";
@@ -49,6 +50,7 @@ export default function BookPage() {
                     Заказать книгу
                   </TrackedLink>
                 </div>
+                <BookBonuses title={book.title} />
               </div>
               <div className="photo bookhero__photo" data-enter>
                 <Image

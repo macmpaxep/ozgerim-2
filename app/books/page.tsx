@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { book, bookOrderUrl, bookPrice, company } from "@/lib/data";
 import { booksAuthor, catalog } from "@/lib/books";
+import { BonusAnnounce } from "@/components/book-bonuses";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 
@@ -56,6 +57,7 @@ export default function BooksPage() {
               <p className="body bookhero__lead">
                 {items.length} книг. Каждая — {bookPrice}, доставка по всему Казахстану. 10% от дохода с продаж идёт нуждающимся и приютам для животных.
               </p>
+              <BonusAnnounce />
             </div>
           </div>
         </section>

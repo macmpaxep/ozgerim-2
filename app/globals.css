@@ -1445,3 +1445,39 @@ a:hover .photo img,
     gap: 20px 14px;
   }
 }
+
+/* бонусы покупателям книг (стоит на тёмном фоне .bookhero) */
+.bonuses {
+  margin-top: 32px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+}
+.bonuses .h3 {
+  color: #fff;
+}
+.bonuses .small {
+  color: rgba(255, 255, 255, 0.82);
+}
+.bonuses__lead {
+  margin-top: 8px;
+}
+.bonuses ul {
+  list-style: none;
+  margin: 16px 0 20px;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.bonuses li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 12px;
+}
+.bonuses li svg {
+  margin-top: 2px;
+}
+/* с бонусами колонка текста высокая: обложку держим сверху, а не по центру */
+.bookhero__grid:has(.bonuses) {
+  align-items: start;
+}

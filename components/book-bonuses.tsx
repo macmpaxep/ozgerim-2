@@ -1,0 +1,72 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
+import { Gift, MessageCircle, Percent, Users } from "lucide-react";
+import { bonuses } from "@/config/bonuses";
+import { track } from "@/lib/pixel";
+
+const { texts } = bonuses;
+
+// Страницы собираются заранее, поэтому дату проверяем ещё и в браузере:
+// акция закончится вовремя без повторного деплоя.
+const isRunning = () => Date.now() < Date.parse(`${bonuses.endDate}T23:59:59.999+05:00`);
+const subscribe = () => () => {};
+const useAnswerActive = () => useSyncExternalStore(subscribe, isRunning, () => true) && bonuses.personalAnswer;
+
+const dayMonth = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", timeZone: "UTC" }).format(
+  new Date(bonuses.endDate),
+);
+const fullDate = `${dayMonth} ${bonuses.endDate.slice(0, 4)} года`;
+
+export function BookBonuses({ title }: { title: string }) {
+  const answer = useAnswerActive();
+
+  const items = [
+    bonuses.surprise && { Icon: Gift, text: texts.surprise },
+    answer && { Icon: MessageCircle, text: texts.personalAnswer.replace("{date}", fullDate) },
+    bonuses.readersChat && { Icon: Users, text: texts.readersChat },
+    bonuses.discount && { Icon: Percent, text: texts.discount.replace("{DISCOUNT}", String(bonuses.discount)) },
+  ].filter((i) => !!i);
+
+  if (items.length === 0) return null;
+
+  const url = `https://wa.me/${bonuses.whatsapp}?text=${encodeURIComponent(texts.message.replace("{title}", title))}`;
+
+  return (
+    <aside className="bonuses" aria-label={texts.title}>
+      <h2 className="h3">{texts.title}</h2>
+      <p className="small bonuses__lead">{texts.subtitle}</p>
+      <ul>
+        {items.map(({ Icon, text }) => (
+          <li key={text} className="small">
+            <Icon size={18} strokeWidth={1.5} aria-hidden />
+            <span>{text}</span>
+          </li>
+        ))}
+      </ul>
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="pill pill--glass"
+        onClick={() => track("Contact", { content_name: title })}
+      >
+        {texts.button}
+      </a>
+    </aside>
+  );
+}
+
+export function BonusAnnounce() {
+  const answer = useAnswerActive();
+  const text =
+    bonuses.surprise && answer
+      ? texts.announce
+      : bonuses.surprise
+        ? texts.announceSurpriseOnly
+        : answer
+          ? texts.announceAnswerOnly
+          : null;
+
+  return text ? <p className="body bookhero__lead">{text.replace("{date}", dayMonth)}</p> : null;
+}
