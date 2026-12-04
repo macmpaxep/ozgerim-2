@@ -106,7 +106,7 @@ export const bookReceiptUrlKz = `https://wa.me/77753928056?text=${encodeURICompo
 
 export const tetradKz = {
   title: "Торкөз дәптер",
-  cover: "/images/books/kz/tetrad.jpg",
+  cover: "/images/books/kz/tetrad-authors.jpg",
   authors: "Айбар Абилов пен Каныш Абилов",
   subtitle: "Қазақ кәсіпкері Айкен Мұратұлының роман-күнделігі: 1992 жылғы бір қап қанттан халықаралық бизнеске дейін.",
   note: "Шынайы оқиғаларға негізделген. Кейіпкерлердің есімдері өзгертілген.",
