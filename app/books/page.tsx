@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ru_RU",
     url: `${company.site}/books`,
-    images: [{ url: "/images/books/main-principle-of-nomads.jpg", width: 928, height: 1152, alt: "Книги Айбара Абилова" }],
+    images: [{ url: "/images/books/find-your-mission.jpg", width: 928, height: 1152, alt: "Книги Айбара Абилова" }],
   },
 };
 
