@@ -7,7 +7,7 @@ const make = (slug: string, title: string, tagline: string, excerpt: string[]): 
   slug,
   title,
   tagline,
-  cover: `/images/books/kz/${slug}.jpg`,
+  cover: `/images/books/kz/${slug}-v2.jpg`,
   alt: `Айбар Әбіловтың «${title}» кітабы`,
   excerpt,
 });
@@ -92,7 +92,7 @@ export const catalogKz: CatalogBook[] = [
 ];
 
 // новое имя файла, чтобы браузеры не показали старую обложку из кэша
-catalogKz.find((b) => b.slug === "spoiled-nephew")!.cover = "/images/books/kz/spoiled-nephew-aga.jpg";
+catalogKz.find((b) => b.slug === "spoiled-nephew")!.cover = "/images/books/kz/spoiled-nephew-aga-v2.jpg";
 
 export function getCatalogBookKz(slug: string) {
   return catalogKz.find((b) => b.slug === slug);
