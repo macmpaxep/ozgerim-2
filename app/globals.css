@@ -1481,3 +1481,12 @@ a:hover .photo img,
 .bookhero__grid:has(.bonuses) {
   align-items: start;
 }
+
+/* плоская обложка 2:3 («Тетрадь в клетку»): показываем целиком */
+.bookhero__photo.bookhero__photo--flat,
+.bookhead__photo.bookhead__photo--flat {
+  aspect-ratio: 1333 / 2000;
+}
+.shelf__cover img[src*="tetrad-cover"] {
+  object-fit: contain;
+}

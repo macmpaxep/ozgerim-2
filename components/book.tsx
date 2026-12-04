@@ -8,12 +8,12 @@ export function Book() {
     <section id="book" className="section">
       <div className="wrap">
         <div className="bookhead">
-          <Link href="/book" className="photo bookhead__photo" aria-label={`Книга «${book.title}» — страница книги`}>
+          <Link href="/book" className="photo bookhead__photo bookhead__photo--flat" aria-label={`Книга «${book.title}» — страница книги`}>
             <Image
-              src="/images/book-desk.webp"
-              width={1254}
-              height={1254}
-              alt={`Книга «${book.title}» на рабочем столе`}
+              src="/images/tetrad-cover.webp"
+              width={1333}
+              height={2000}
+              alt={`Обложка книги «${book.title}»`}
               sizes="(max-width: 860px) 100vw, 420px"
             />
           </Link>

@@ -37,10 +37,10 @@ const items = [
     href: "/book",
     title: book.title,
     author: book.authors,
-    cover: "/images/book-desk.webp",
-    w: 1254,
-    h: 1254,
-    alt: `Книга «${book.title}» на рабочем столе`,
+    cover: "/images/tetrad-cover.webp",
+    w: 1333,
+    h: 2000,
+    alt: `Обложка книги «${book.title}»`,
   },
 ];
 
