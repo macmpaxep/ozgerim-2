@@ -1,6 +1,6 @@
 import type { CatalogBook } from "@/lib/books";
 
-export const booksAuthorKz = "Айбар Абилов";
+export const booksAuthorKz = "Айбар Әбілов";
 export const charityKz = "Кітап сатылымынан түскен табыстың 10%-ы мұқтаж жандар мен жануарлар баспанасына беріледі.";
 
 const make = (slug: string, title: string, tagline: string, excerpt: string[]): CatalogBook => ({
@@ -8,7 +8,7 @@ const make = (slug: string, title: string, tagline: string, excerpt: string[]): 
   title,
   tagline,
   cover: `/images/books/kz/${slug}.jpg`,
-  alt: `Айбар Абиловтың «${title}» кітабы`,
+  alt: `Айбар Әбіловтың «${title}» кітабы`,
   excerpt,
 });
 
@@ -106,8 +106,8 @@ export const bookReceiptUrlKz = `https://wa.me/77753928056?text=${encodeURICompo
 
 export const tetradKz = {
   title: "Торкөз дәптер",
-  cover: "/images/books/kz/tetrad-authors.jpg",
-  authors: "Айбар Абилов пен Каныш Абилов",
+  cover: "/images/books/kz/tetrad-abilov-kz.jpg",
+  authors: "Айбар Әбілов пен Қаныш Әбілов",
   subtitle: "Қазақ кәсіпкері Айкен Мұратұлының роман-күнделігі: 1992 жылғы бір қап қанттан халықаралық бизнеске дейін.",
   note: "Шынайы оқиғаларға негізделген. Кейіпкерлердің есімдері өзгертілген.",
   questionsTitle: "Кітапта не бар?",

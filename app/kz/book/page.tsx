@@ -8,7 +8,7 @@ import { FounderShort } from "@/components/founder-short";
 import { Press } from "@/components/press";
 import { TrackBookView, TrackedLink } from "@/components/tracked";
 
-const title = "«Торкөз дәптер» кітабы — Айбар Абилов пен Каныш Абилов";
+const title = "«Торкөз дәптер» кітабы — Айбар Әбілов пен Қаныш Әбілов";
 const description =
   "Роман-дневник казахского бизнесмена Айкена Муратовича: от мешка сахара в 1992-м до международного бизнеса. Основано на реальных событиях.";
 

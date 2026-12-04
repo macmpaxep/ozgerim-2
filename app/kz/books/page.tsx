@@ -6,7 +6,7 @@ import { booksAuthorKz as booksAuthor, catalogKz as catalog, charityKz, tetradKz
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 
-const description = "Özgerim баспасының кітаптары: Айбар Абилов пен Каныш Абилов. Сатылымнан түскен табыстың 10%-ы мұқтаж жандар мен жануарлар баспанасына беріледі.";
+const description = "Özgerim баспасының кітаптары: Айбар Әбілов пен Қаныш Әбілов. Сатылымнан түскен табыстың 10%-ы мұқтаж жандар мен жануарлар баспанасына беріледі.";
 
 export const metadata: Metadata = {
   title: "Кітаптар",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "kk_KZ",
     url: `${company.site}/kz/books`,
-    images: [{ url: "/images/books/kz/find-your-mission.jpg", width: 928, height: 1152, alt: "Айбар Абиловтың кітаптары" }],
+    images: [{ url: "/images/books/kz/find-your-mission.jpg", width: 928, height: 1152, alt: "Айбар Әбіловтың кітаптары" }],
   },
 };
 
