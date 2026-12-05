@@ -1490,3 +1490,12 @@ a:hover .photo img,
 .shelf__cover img[src*="tetrad-cover"] {
   object-fit: contain;
 }
+.bookhero__photo--cover.bookhero__photo--mock {
+  aspect-ratio: 1080 / 1350;
+  width: min(100%, 460px);
+}
+@media (max-width: 860px) {
+  .bookhero__photo--cover.bookhero__photo--mock {
+    width: min(100%, 340px);
+  }
+}
