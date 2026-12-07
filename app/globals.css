@@ -1545,3 +1545,12 @@ a:hover .photo img,
 .bookhero__price .offer__badge { display: inline-block; margin: 0; font-size: 0.8rem; color: #fff; }
 .bookhero__price .offer__timer { display: block; margin-top: 10px; font-size: 1rem; color: rgba(255, 255, 255, 0.85); }
 .bookhero__price .offer__timer b { display: inline; margin: 0; font-size: inherit; color: #fff; }
+.bookend__price {
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: #fff;
+}
+.bookend__price .offer__row { justify-content: center; }
+.bookend__price .offer__timer { color: rgba(255, 255, 255, 0.85); }
+.bookend__price .offer__timer b { color: #fff; }

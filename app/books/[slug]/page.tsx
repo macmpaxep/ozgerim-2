@@ -113,6 +113,7 @@ export default async function BookItemPage(props: PageProps<"/books/[slug]">) {
           <div className="wrap bookend">
             <h2 className="h2">Хотите прочитать «{b.title}»?</h2>
             <p className="body">Напишите нам в WhatsApp — подскажем, как купить книгу.</p>
+            <p className="bookend__price"><OfferPrice lang="ru" /></p>
             <div className="bookend__actions">
               <a href={orderUrl} target="_blank" rel="noopener noreferrer" className="pill">
                 Заказать книгу

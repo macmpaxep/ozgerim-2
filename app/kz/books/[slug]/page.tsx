@@ -111,6 +111,7 @@ export default async function BookItemPageKz(props: PageProps<"/kz/books/[slug]"
           <div className="wrap bookend">
             <h2 className="h2">«{b.title}» кітабын оқығыңыз келе ме?</h2>
             <p className="body">Бізге WhatsApp-қа жазыңыз — кітапты қалай сатып алуға болатынын айтамыз.</p>
+            <p className="bookend__price"><OfferPrice lang="kk" /></p>
             <div className="bookend__actions">
               <a href={orderUrl} target="_blank" rel="noopener noreferrer" className="pill">
                 Кітапқа тапсырыс беру

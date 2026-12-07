@@ -96,6 +96,7 @@ export default function BookPage() {
           <div className="wrap bookend">
             <h2 className="h2">Хотите прочитать «Тетрадь в клетку»?</h2>
             <p className="body">Напишите нам в WhatsApp — подскажем, как купить книгу.</p>
+            <p className="bookend__price"><OfferPrice lang="ru" /></p>
             <div className="bookend__actions">
               <TrackedLink event="Contact" withValue={false} href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="pill">
                 Заказать книгу
