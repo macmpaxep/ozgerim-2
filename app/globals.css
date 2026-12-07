@@ -1499,3 +1499,48 @@ a:hover .photo img,
     width: min(100%, 340px);
   }
 }
+
+/* Скидка и таймер на страницах книг */
+.offer__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+}
+.offer__old {
+  font-size: 0.5em;
+  letter-spacing: 0;
+  font-weight: 400;
+  opacity: 0.6;
+}
+.offer__badge {
+  align-self: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e0875f;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+.offer__timer {
+  display: block;
+  margin-top: 10px;
+  font-size: 1rem;
+  letter-spacing: 0;
+  line-height: 1.3;
+  font-weight: 400;
+}
+.offer__timer b {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.buy__price .offer__timer { font-size: 1.05rem; margin-top: 14px; }
+.shelf s.offer__old, .small s.offer__old { font-size: inherit; }
+.bookhero__price .offer__row { display: flex; margin-top: 0; font-size: inherit; color: inherit; }
+.bookhero__price .offer__new { display: inline; margin: 0; font-size: inherit; color: inherit; }
+.bookhero__price .offer__old { display: inline; margin: 0; font-size: 0.5em; color: inherit; }
+.bookhero__price .offer__badge { display: inline-block; margin: 0; font-size: 0.8rem; color: #fff; }
+.bookhero__price .offer__timer { display: block; margin-top: 10px; font-size: 1rem; color: rgba(255, 255, 255, 0.85); }
+.bookhero__price .offer__timer b { display: inline; margin: 0; font-size: inherit; color: #fff; }

@@ -1,8 +1,12 @@
 // Meta Pixel: набор данных «xread — Тетрадь в клетку» (рекламный аккаунт 528039634416858).
 export const META_PIXEL_ID = "1846697113191453";
 
-// Книга продаётся за 9 900 ₸ — это значение уходит в события как ценность конверсии.
-export const BOOK_VALUE = { value: 9900, currency: "KZT" } as const;
+import { currentPrice } from "./offer";
+
+// Текущая цена книги (со скидкой или без) уходит в события как ценность конверсии.
+export function bookValue() {
+  return { value: currentPrice(), currency: "KZT" } as const;
+}
 
 type FbqParams = Record<string, string | number | boolean | string[]>;
 

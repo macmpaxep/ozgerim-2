@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { book, bookOrderUrl, bookPrice, company } from "@/lib/data";
+import { book, bookOrderUrl, company } from "@/lib/data";
 import { BookBonuses } from "@/components/book-bonuses";
+import { OfferPrice } from "@/components/book-offer";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Questions } from "@/components/book";
@@ -43,7 +44,7 @@ export default function BookPage() {
                 <p className="small bookhero__note">{book.note}</p>
                 <p className="small bookhero__note">Авторы: {book.authors}</p>
                 <p className="bookhero__price">
-                  {bookPrice} <span>· доставка по всему Казахстану</span>
+                  <OfferPrice lang="ru" suffix={<span>· доставка по всему Казахстану</span>} />
                 </p>
                 <div className="bookhero__cta">
                   <TrackedLink event="Contact" withValue={false} href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="pill pill--glass">
@@ -70,7 +71,7 @@ export default function BookPage() {
           <div className="wrap buy">
             <div className="buy__head">
               <h2 className="h2">Как купить книгу</h2>
-              <p className="buy__price">{bookPrice}</p>
+              <p className="buy__price"><OfferPrice lang="ru" /></p>
               <p className="body">Доставка по всему Казахстану.</p>
               <p className="body">Чтобы заказать, напишите нам в WhatsApp.</p>
             </div>

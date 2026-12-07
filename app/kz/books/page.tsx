@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { bookPrice, company } from "@/lib/data";
+import { company } from "@/lib/data";
 import { booksAuthorKz as booksAuthor, catalogKz as catalog, charityKz, tetradKz as book } from "@/lib/books-kz";
+import { OfferInline } from "@/components/book-offer";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 
@@ -56,7 +57,7 @@ export default function BooksPageKz() {
               <p className="small bookhero__kicker">Özgerim баспасы</p>
               <h1 className="h1">Кітаптар</h1>
               <p className="body bookhero__lead">
-                {items.length} кітап. Әрқайсысы — {bookPrice}, бүкіл Қазақстан бойынша жеткізіледі. {charityKz}
+                {items.length} кітап. Әрқайсысы — <OfferInline />, бүкіл Қазақстан бойынша жеткізіледі. {charityKz}
               </p>
             </div>
           </div>
@@ -72,7 +73,7 @@ export default function BooksPageKz() {
                       <Image src={b.cover} width={b.w} height={b.h} alt={b.alt} sizes="(max-width: 600px) 50vw, (max-width: 1000px) 33vw, 300px" />
                     </span>
                     <span className="h3 shelf__title">{b.title}</span>
-                    <span className="small">{b.author} · {bookPrice}</span>
+                    <span className="small">{b.author} · <OfferInline /></span>
                   </Link>
                 </li>
               ))}

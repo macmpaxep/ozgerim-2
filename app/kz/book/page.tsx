@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { bookPrice, company } from "@/lib/data";
+import { company } from "@/lib/data";
 import { tetradKz as book } from "@/lib/books-kz";
+import { OfferPrice } from "@/components/book-offer";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { FounderShort } from "@/components/founder-short";
@@ -44,7 +45,7 @@ export default function BookPageKz() {
                 <p className="small bookhero__note">{book.note}</p>
                 <p className="small bookhero__note">Авторлары: {book.authors}</p>
                 <p className="bookhero__price">
-                  {bookPrice} <span>· бүкіл Қазақстан бойынша жеткізу</span>
+                  <OfferPrice lang="kk" suffix={<span>· бүкіл Қазақстан бойынша жеткізу</span>} />
                 </p>
                 <div className="bookhero__cta">
                   <TrackedLink event="Contact" withValue={false} href={orderUrl} target="_blank" rel="noopener noreferrer" className="pill pill--glass">
@@ -70,7 +71,7 @@ export default function BookPageKz() {
           <div className="wrap buy">
             <div className="buy__head">
               <h2 className="h2">Кітапты қалай сатып алуға болады</h2>
-              <p className="buy__price">{bookPrice}</p>
+              <p className="buy__price"><OfferPrice lang="kk" /></p>
               <p className="body">Бүкіл Қазақстан бойынша жеткізу.</p>
               <p className="body">Тапсырыс беру үшін бізге WhatsApp-қа жазыңыз.</p>
             </div>

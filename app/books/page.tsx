@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { book, bookOrderUrl, bookPrice, company } from "@/lib/data";
+import { book, bookOrderUrl, company } from "@/lib/data";
 import { booksAuthor, catalog } from "@/lib/books";
 import { BonusAnnounce } from "@/components/book-bonuses";
+import { OfferInline } from "@/components/book-offer";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 
@@ -55,7 +56,7 @@ export default function BooksPage() {
               <p className="small bookhero__kicker">Издательство Özgerim</p>
               <h1 className="h1">Книги</h1>
               <p className="body bookhero__lead">
-                {items.length} книг. Каждая — {bookPrice}, доставка по всему Казахстану. 10% от дохода с продаж идёт нуждающимся и приютам для животных.
+                {items.length} книг. Каждая — <OfferInline />, доставка по всему Казахстану. 10% от дохода с продаж идёт нуждающимся и приютам для животных.
               </p>
               <BonusAnnounce />
             </div>
@@ -72,7 +73,7 @@ export default function BooksPage() {
                       <Image src={b.cover} width={b.w} height={b.h} alt={b.alt} sizes="(max-width: 600px) 50vw, (max-width: 1000px) 33vw, 300px" />
                     </span>
                     <span className="h3 shelf__title">{b.title}</span>
-                    <span className="small">{b.author} · {bookPrice}</span>
+                    <span className="small">{b.author} · <OfferInline /></span>
                   </Link>
                 </li>
               ))}

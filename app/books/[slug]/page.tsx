@@ -3,9 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { bookPrice, company } from "@/lib/data";
+import { company } from "@/lib/data";
 import { booksAuthor, bookOrderLink, catalog, getCatalogBook } from "@/lib/books";
 import { BookBonuses } from "@/components/book-bonuses";
+import { OfferPrice } from "@/components/book-offer";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { FounderShort } from "@/components/founder-short";
@@ -53,7 +54,7 @@ export default async function BookItemPage(props: PageProps<"/books/[slug]">) {
                 <p className="body bookhero__lead">{b.tagline}</p>
                 <p className="small bookhero__note">10% от дохода с продаж книги идёт нуждающимся и приютам для животных.</p>
                 <p className="bookhero__price">
-                  {bookPrice} <span>· доставка по всему Казахстану</span>
+                  <OfferPrice lang="ru" suffix={<span>· доставка по всему Казахстану</span>} />
                 </p>
                 <div className="bookhero__cta">
                   <a href={orderUrl} target="_blank" rel="noopener noreferrer" className="pill pill--glass">
@@ -94,7 +95,7 @@ export default async function BookItemPage(props: PageProps<"/books/[slug]">) {
           <div className="wrap buy">
             <div className="buy__head">
               <h2 className="h2">Как купить книгу</h2>
-              <p className="buy__price">{bookPrice}</p>
+              <p className="buy__price"><OfferPrice lang="ru" /></p>
               <p className="body">Доставка по всему Казахстану.</p>
               <p className="body">Чтобы заказать, напишите нам в WhatsApp.</p>
             </div>

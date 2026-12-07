@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
-import { BOOK_VALUE, track } from "@/lib/pixel";
+import { bookValue, track } from "@/lib/pixel";
 
 async function writeClipboard(text: string) {
   try {
@@ -35,7 +35,7 @@ export function CopyCard({ card, holder, lang = "ru" }: { card: string; holder: 
   async function copy(kind: "card" | "holder", text: string) {
     await writeClipboard(text);
     // Скопировал номер карты = собирается платить. На это событие учится реклама.
-    if (kind === "card") track("InitiateCheckout", { ...BOOK_VALUE, content_name: "Тетрадь в клетку" });
+    if (kind === "card") track("InitiateCheckout", { ...bookValue(), content_name: "Тетрадь в клетку" });
     setCopied(kind);
     setTimeout(() => setCopied((c) => (c === kind ? null : c)), 2000);
   }

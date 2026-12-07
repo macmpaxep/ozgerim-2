@@ -3,8 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { bookPrice, company } from "@/lib/data";
+import { company } from "@/lib/data";
 import { booksAuthorKz as booksAuthor, bookOrderLinkKz as bookOrderLink, catalogKz as catalog, charityKz, getCatalogBookKz as getCatalogBook } from "@/lib/books-kz";
+import { OfferPrice } from "@/components/book-offer";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { FounderShort } from "@/components/founder-short";
@@ -52,7 +53,7 @@ export default async function BookItemPageKz(props: PageProps<"/kz/books/[slug]"
                 <p className="body bookhero__lead">{b.tagline}</p>
                 <p className="small bookhero__note">{charityKz}</p>
                 <p className="bookhero__price">
-                  {bookPrice} <span>· бүкіл Қазақстан бойынша жеткізу</span>
+                  <OfferPrice lang="kk" suffix={<span>· бүкіл Қазақстан бойынша жеткізу</span>} />
                 </p>
                 <div className="bookhero__cta">
                   <a href={orderUrl} target="_blank" rel="noopener noreferrer" className="pill pill--glass">
@@ -92,7 +93,7 @@ export default async function BookItemPageKz(props: PageProps<"/kz/books/[slug]"
           <div className="wrap buy">
             <div className="buy__head">
               <h2 className="h2">Кітапты қалай сатып алуға болады</h2>
-              <p className="buy__price">{bookPrice}</p>
+              <p className="buy__price"><OfferPrice lang="kk" /></p>
               <p className="body">Бүкіл Қазақстан бойынша жеткізу.</p>
               <p className="body">Тапсырыс беру үшін бізге WhatsApp-қа жазыңыз.</p>
             </div>

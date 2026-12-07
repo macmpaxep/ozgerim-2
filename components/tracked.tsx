@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, type AnchorHTMLAttributes } from "react";
-import { BOOK_VALUE, track } from "@/lib/pixel";
+import { bookValue, track } from "@/lib/pixel";
 
 type PixelEvent = "Contact" | "Purchase" | "InitiateCheckout" | "Lead";
 
@@ -16,7 +16,7 @@ export function TrackedLink({
     <a
       {...props}
       onClick={(e) => {
-        track(event, withValue ? { ...BOOK_VALUE, content_name: "Тетрадь в клетку" } : undefined);
+        track(event, withValue ? { ...bookValue(), content_name: "Тетрадь в клетку" } : undefined);
         onClick?.(e);
       }}
     />
@@ -27,7 +27,7 @@ export function TrackedLink({
 export function TrackBookView() {
   useEffect(() => {
     track("ViewContent", {
-      ...BOOK_VALUE,
+      ...bookValue(),
       content_name: "Тетрадь в клетку",
       content_type: "product",
       content_ids: ["tetrad-v-kletku"],
