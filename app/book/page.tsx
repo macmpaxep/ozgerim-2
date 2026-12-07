@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ru_RU",
     url: `${company.site}/book`,
-    images: [{ url: "/images/tetrad-mockup.jpg", width: 1080, height: 1350, alt: "Книга «Тетрадь в клетку»" }],
+    images: [{ url: "/images/tetrad-mockup-v2.jpg", width: 928, height: 1152, alt: "Книга «Тетрадь в клетку»" }],
   },
 };
 
@@ -55,9 +55,9 @@ export default function BookPage() {
               </div>
               <div className="photo bookhero__photo bookhero__photo--cover bookhero__photo--mock" data-enter>
                 <Image
-                  src="/images/tetrad-mockup.jpg"
-                  width={1080}
-                  height={1350}
+                  src="/images/tetrad-mockup-v2.jpg"
+                  width={928}
+                  height={1152}
                   alt="Обложка книги «Тетрадь в клетку» — Айбар Абилов и Каныш Абилов"
                   priority
                   sizes="(max-width: 860px) 340px, 480px"

@@ -1491,7 +1491,7 @@ a:hover .photo img,
   object-fit: contain;
 }
 .bookhero__photo--cover.bookhero__photo--mock {
-  aspect-ratio: 1080 / 1350;
+  aspect-ratio: 928 / 1152;
   width: min(100%, 460px);
 }
 @media (max-width: 860px) {
