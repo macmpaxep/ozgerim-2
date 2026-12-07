@@ -1507,11 +1507,12 @@ a:hover .photo img,
   align-items: baseline;
   gap: 4px 14px;
 }
+.offer__new { font-weight: 700; }
 .offer__old {
   font-size: 0.5em;
   letter-spacing: 0;
-  font-weight: 400;
-  opacity: 0.6;
+  font-weight: 700;
+  opacity: 0.75;
 }
 .offer__badge {
   align-self: center;
@@ -1520,7 +1521,7 @@ a:hover .photo img,
   background: #e0875f;
   color: #fff;
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0;
   line-height: 1.2;
 }

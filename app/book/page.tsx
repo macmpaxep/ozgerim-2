@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { book, bookOrderUrl, company } from "@/lib/data";
+import { book, bookNewEra, bookOrderUrl, company } from "@/lib/data";
 import { BookBonuses } from "@/components/book-bonuses";
 import { OfferPrice } from "@/components/book-offer";
 import { Header } from "@/components/header";
@@ -12,7 +12,7 @@ import { TrackBookView, TrackedLink } from "@/components/tracked";
 
 const title = "Книга «Тетрадь в клетку» — Айбар Абилов и Каныш Абилов";
 const description =
-  "Роман-дневник казахского бизнесмена Айкена Муратовича: от мешка сахара в 1992-м до международного бизнеса. Основано на реальных событиях.";
+  "Роман-дневник казахского бизнесмена Каныша Рахмановича: от мешка сахара в 1992-м до международного бизнеса. Основано на реальных событиях.";
 
 export const metadata: Metadata = {
   title: "Книга «Тетрадь в клетку»",
@@ -85,7 +85,7 @@ export default function BookPage() {
 
         <section className="section">
           <div className="wrap">
-            <Questions />
+            <Questions extra={bookNewEra} />
           </div>
         </section>
 

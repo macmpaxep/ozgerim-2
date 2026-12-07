@@ -63,7 +63,7 @@ export function OfferInline() {
   if (left <= 0) return <>{formatTenge(PRICE_REGULAR)}</>;
   return (
     <>
-      {formatTenge(PRICE_SALE)} <s className="offer__old">{formatTenge(PRICE_REGULAR)}</s>
+      <b>{formatTenge(PRICE_SALE)}</b> <s className="offer__old">{formatTenge(PRICE_REGULAR)}</s>
     </>
   );
 }

@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { book, bookOrderUrl } from "@/lib/data";
+
+type QA = { title: string; text: string };
 import { TrackedLink } from "@/components/tracked";
 
 export function Book() {
@@ -47,7 +49,7 @@ export function Book() {
   );
 }
 
-export function Questions() {
+export function Questions({ extra = [] }: { extra?: QA[] }) {
   return (
     <div className="qa">
           <div className="qa__head">
@@ -55,7 +57,7 @@ export function Questions() {
             <p className="small">{book.questionsLead}</p>
           </div>
           <ol className="qa__list">
-            {book.questions.map((q, i) => (
+            {[...book.questions, ...extra].map((q, i) => (
               <li key={q.title}>
                 <span className="qa__no">0{i + 1}</span>
                 <h4 className="h3">{q.title}</h4>
