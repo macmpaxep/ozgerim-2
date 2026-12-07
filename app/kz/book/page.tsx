@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { company } from "@/lib/data";
-import { tetradKz as book } from "@/lib/books-kz";
+import { bookNewEraKz, tetradKz as book } from "@/lib/books-kz";
 import { OfferPrice } from "@/components/book-offer";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
@@ -91,7 +91,7 @@ export default function BookPageKz() {
                 <p className="small">{book.questionsLead}</p>
               </div>
               <ol className="qa__list">
-                {book.questions.map((q, i) => (
+                {[...book.questions, ...bookNewEraKz].map((q, i) => (
                   <li key={q.title}>
                     <span className="qa__no">0{i + 1}</span>
                     <h4 className="h3">{q.title}</h4>
