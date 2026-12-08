@@ -3,7 +3,6 @@
 import { useSyncExternalStore, type ReactNode } from "react";
 import {
   DISCOUNT_PERCENT,
-  OFFER_SECONDS,
   PRICE_REGULAR,
   PRICE_SALE,
   formatTenge,
@@ -15,23 +14,28 @@ function subscribe(cb: () => void) {
   return () => clearInterval(id);
 }
 
-// До загрузки показываем полные 4 часа, потом берём реальный остаток этого посетителя.
+// На сервере время неизвестно (страница может быть собрана заранее), поэтому до загрузки
+// показываем цену акции без цифр таймера, а в браузере берём реальный остаток до 31 декабря.
+const UNKNOWN = Number.POSITIVE_INFINITY;
 function useSecondsLeft() {
-  return useSyncExternalStore(subscribe, secondsLeft, () => OFFER_SECONDS);
+  return useSyncExternalStore(subscribe, secondsLeft, () => UNKNOWN);
 }
 
 const two = (n: number) => String(n).padStart(2, "0");
 
-function clock(s: number) {
-  return `${two(Math.floor(s / 3600))}:${two(Math.floor((s % 3600) / 60))}:${two(s % 60)}`;
+function clock(s: number, day: string) {
+  if (!Number.isFinite(s)) return "—";
+  const d = Math.floor(s / 86400);
+  const hms = `${two(Math.floor((s % 86400) / 3600))}:${two(Math.floor((s % 3600) / 60))}:${two(s % 60)}`;
+  return d > 0 ? `${d} ${day} ${hms}` : hms;
 }
 
 const text = {
-  ru: { label: "Скидка закончится через", sale: "скидка" },
-  kk: { label: "Жеңілдік аяқталғанға дейін", sale: "жеңілдік" },
+  ru: { label: "Новогодняя скидка до 31 декабря, осталось", sale: "скидка", day: "д." },
+  kk: { label: "Жаңажылдық жеңілдік 31 желтоқсанға дейін, қалды", sale: "жеңілдік", day: "күн" },
 };
 
-// Цена со скидкой, старая цена и таймер. После окончания таймера возвращается обычная цена.
+// Цена со скидкой, старая цена и отсчёт до 31 декабря. После этой даты показывается только обычная цена.
 export function OfferPrice({ lang = "ru", suffix }: { lang?: "ru" | "kk"; suffix?: ReactNode }) {
   const left = useSecondsLeft();
   const t = text[lang];
@@ -49,8 +53,8 @@ export function OfferPrice({ lang = "ru", suffix }: { lang?: "ru" | "kk"; suffix
         <s className="offer__old">{formatTenge(PRICE_REGULAR)}</s>
         <span className="offer__badge">−{DISCOUNT_PERCENT}%</span>
       </span>
-      <span className="offer__timer" role="timer" aria-label={`${t.label} ${clock(left)}`}>
-        {t.label} <b>{clock(left)}</b>
+      <span className="offer__timer" role="timer" aria-label={`${t.label} ${clock(left, t.day)}`}>
+        {t.label} <b>{clock(left, t.day)}</b>
       </span>
       {suffix}
     </>
