@@ -55,14 +55,22 @@ export function Sapnum() {
 
         <div className="sapnum__shots">
           <figure>
-            <Image src="/images/sapnum/main.jpg" width={1600} height={827} alt="Главная страница сайта sapnum.com" sizes="(max-width: 860px) 100vw, 640px" />
-            <figcaption className="small">Главная страница SAPNUM</figcaption>
+            <Image src="/images/sapnum/feed.jpg" width={1600} height={1075} alt="Лента SAPNUM: посты компаний, темы, ИИ-ассистент и чат" sizes="(max-width: 860px) 100vw, 640px" />
+            <figcaption className="small">Лента: компании публикуют товары, услуги и кейсы</figcaption>
+          </figure>
+          <figure>
+            <Image src="/images/sapnum/catalog.jpg" width={1600} height={1075} alt="Каталог товаров и услуг компаний на SAPNUM" sizes="(max-width: 860px) 100vw, 640px" />
+            <figcaption className="small">Каталог товаров и услуг участников</figcaption>
+          </figure>
+          <figure>
+            <Image src="/images/sapnum/companies.jpg" width={1600} height={1075} alt="Список компаний, зарегистрированных на SAPNUM" sizes="(max-width: 860px) 100vw, 640px" />
+            <figcaption className="small">Компании, которые уже зарегистрированы</figcaption>
           </figure>
           <figure>
             <Image src="/images/sapnum/inside.jpg" width={1600} height={660} alt="Раздел «Что внутри» на sapnum.com: профиль компании, дашборд метрик, аналитик и обсуждения" sizes="(max-width: 860px) 100vw, 640px" />
             <figcaption className="small">
               Что внутри платформы. Подробнее на{" "}
-              <a href="https://sapnum.com" target="_blank" rel="noopener noreferrer">sapnum.com</a>
+              <a href="https://sapnum.com/feed" target="_blank" rel="noopener noreferrer">sapnum.com/feed</a>
             </figcaption>
           </figure>
         </div>
