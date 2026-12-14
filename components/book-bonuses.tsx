@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { Gift, MessageCircle, Percent, Users } from "lucide-react";
+import { Gift, Globe, MessageCircle, Percent, Users } from "lucide-react";
 import { bonuses } from "@/config/bonuses";
 import { track } from "@/lib/pixel";
 
@@ -18,10 +18,11 @@ const dayMonth = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long
 );
 const fullDate = `${dayMonth} ${bonuses.endDate.slice(0, 4)} года`;
 
-export function BookBonuses({ title }: { title: string }) {
+export function BookBonuses({ title, first }: { title: string; first?: string }) {
   const answer = useAnswerActive();
 
   const items = [
+    first && { Icon: Globe, text: first },
     bonuses.surprise && { Icon: Gift, text: texts.surprise },
     answer && { Icon: MessageCircle, text: texts.personalAnswer.replace("{date}", fullDate) },
     bonuses.readersChat && { Icon: Users, text: texts.readersChat },

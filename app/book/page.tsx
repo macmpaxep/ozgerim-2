@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { book, bookNewEra, bookOrderUrl, company } from "@/lib/data";
 import { BookBonuses } from "@/components/book-bonuses";
+import { Included, Sapnum } from "@/components/sapnum";
 import { OfferPrice } from "@/components/book-offer";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
@@ -44,14 +45,14 @@ export default function BookPage() {
                 <p className="small bookhero__note">{book.note}</p>
                 <p className="small bookhero__note">Авторы: {book.authors}</p>
                 <p className="bookhero__price">
-                  <OfferPrice lang="ru" suffix={<span>· доставка по всему Казахстану</span>} />
+                  <OfferPrice tetrad lang="ru" suffix={<span>· доставка по всему Казахстану</span>} />
                 </p>
                 <div className="bookhero__cta">
                   <TrackedLink event="Contact" withValue={false} href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="pill pill--glass">
                     Заказать книгу
                   </TrackedLink>
                 </div>
-                <BookBonuses title={book.title} />
+                <BookBonuses title={book.title} first="Доступ к платформе SAPNUM: обучение для начинающих или год размещения для действующего бизнеса." />
               </div>
               <div className="photo bookhero__photo bookhero__photo--cover bookhero__photo--mock" data-enter>
                 <Image
@@ -67,15 +68,18 @@ export default function BookPage() {
           </div>
         </section>
 
+        <Sapnum />
+
         <section id="buy" className="section section--soft">
           <div className="wrap buy">
             <div className="buy__head">
               <h2 className="h2">Как купить книгу</h2>
-              <p className="buy__price"><OfferPrice lang="ru" /></p>
+              <p className="buy__price"><OfferPrice tetrad lang="ru" /></p>
               <p className="body">Доставка по всему Казахстану.</p>
               <p className="body">Чтобы заказать, напишите нам в WhatsApp.</p>
             </div>
             <div className="buy__pay">
+              <Included />
               <TrackedLink event="Contact" withValue={false} href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="pill">
                 Заказать книгу
               </TrackedLink>
@@ -96,7 +100,7 @@ export default function BookPage() {
           <div className="wrap bookend">
             <h2 className="h2">Хотите прочитать «Тетрадь в клетку»?</h2>
             <p className="body">Напишите нам в WhatsApp — подскажем, как купить книгу.</p>
-            <p className="bookend__price"><OfferPrice lang="ru" /></p>
+            <p className="bookend__price"><OfferPrice tetrad lang="ru" /></p>
             <div className="bookend__actions">
               <TrackedLink event="Contact" withValue={false} href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="pill">
                 Заказать книгу

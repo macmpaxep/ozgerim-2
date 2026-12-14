@@ -2,11 +2,12 @@
 
 import { useSyncExternalStore, type ReactNode } from "react";
 import {
-  DISCOUNT_PERCENT,
   PRICE_REGULAR,
   PRICE_SALE,
   formatTenge,
   secondsLeft,
+  TETRAD_PRICE_REGULAR,
+  TETRAD_PRICE_SALE,
 } from "@/lib/offer";
 
 function subscribe(cb: () => void) {
@@ -19,6 +20,12 @@ function subscribe(cb: () => void) {
 const UNKNOWN = Number.POSITIVE_INFINITY;
 function useSecondsLeft() {
   return useSyncExternalStore(subscribe, secondsLeft, () => UNKNOWN);
+}
+
+function prices(tetrad?: boolean) {
+  const regular = tetrad ? TETRAD_PRICE_REGULAR : PRICE_REGULAR;
+  const sale = tetrad ? TETRAD_PRICE_SALE : PRICE_SALE;
+  return { regular, sale, percent: Math.round((1 - sale / regular) * 100) };
 }
 
 const two = (n: number) => String(n).padStart(2, "0");
@@ -36,22 +43,23 @@ const text = {
 };
 
 // Цена со скидкой, старая цена и отсчёт до 31 декабря. После этой даты показывается только обычная цена.
-export function OfferPrice({ lang = "ru", suffix }: { lang?: "ru" | "kk"; suffix?: ReactNode }) {
+export function OfferPrice({ lang = "ru", suffix, tetrad }: { lang?: "ru" | "kk"; suffix?: ReactNode; tetrad?: boolean }) {
+  const { regular, sale, percent } = prices(tetrad);
   const left = useSecondsLeft();
   const t = text[lang];
   if (left <= 0) {
     return (
       <>
-        {formatTenge(PRICE_REGULAR)} {suffix}
+        {formatTenge(regular)} {suffix}
       </>
     );
   }
   return (
     <>
       <span className="offer__row">
-        <span className="offer__new">{formatTenge(PRICE_SALE)}</span>
-        <s className="offer__old">{formatTenge(PRICE_REGULAR)}</s>
-        <span className="offer__badge">−{DISCOUNT_PERCENT}%</span>
+        <span className="offer__new">{formatTenge(sale)}</span>
+        <s className="offer__old">{formatTenge(regular)}</s>
+        <span className="offer__badge">−{percent}%</span>
       </span>
       <span className="offer__timer" role="timer" aria-label={`${t.label} ${clock(left, t.day)}`}>
         {t.label} <b>{clock(left, t.day)}</b>
@@ -62,12 +70,13 @@ export function OfferPrice({ lang = "ru", suffix }: { lang?: "ru" | "kk"; suffix
 }
 
 // Короткая цена для списков и подписей.
-export function OfferInline() {
+export function OfferInline({ tetrad }: { tetrad?: boolean }) {
+  const { regular, sale } = prices(tetrad);
   const left = useSecondsLeft();
-  if (left <= 0) return <>{formatTenge(PRICE_REGULAR)}</>;
+  if (left <= 0) return <>{formatTenge(regular)}</>;
   return (
     <>
-      <b>{formatTenge(PRICE_SALE)}</b> <s className="offer__old">{formatTenge(PRICE_REGULAR)}</s>
+      <b>{formatTenge(sale)}</b> <s className="offer__old">{formatTenge(regular)}</s>
     </>
   );
 }

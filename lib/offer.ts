@@ -3,6 +3,9 @@
 export const PRICE_REGULAR = 10000;
 export const PRICE_SALE = 6000;
 export const DISCOUNT_PERCENT = Math.round((1 - PRICE_SALE / PRICE_REGULAR) * 100); // 40
+// У «Тетради в клетку» своя цена: 7 500 ₸ вместо 15 000 ₸, до той же даты.
+export const TETRAD_PRICE_REGULAR = 15000;
+export const TETRAD_PRICE_SALE = 7500;
 export const PROMO_END = Date.parse("2026-12-31T23:59:59+05:00");
 
 // Сколько секунд осталось до конца акции (0 и меньше — акция закончилась).
@@ -10,8 +13,9 @@ export function secondsLeft(): number {
   return Math.floor((PROMO_END - Date.now()) / 1000);
 }
 
+// Цена «Тетради в клетку» — уходит в события Meta Pixel.
 export function currentPrice(): number {
-  return secondsLeft() > 0 ? PRICE_SALE : PRICE_REGULAR;
+  return secondsLeft() > 0 ? TETRAD_PRICE_SALE : TETRAD_PRICE_REGULAR;
 }
 
 export function formatTenge(n: number): string {
