@@ -1,99 +1,104 @@
 import Link from "next/link";
-import { Activity, Bot, Building2, ChevronDown, CreditCard, Headphones, Laptop, Smartphone, Speaker, Tablet, Watch } from "lucide-react";
+import { Activity, Bot, Building2, CreditCard, Headphones, Laptop, Smartphone, Speaker, Tablet, Watch } from "lucide-react";
 import { promo } from "@/config/promo";
+import { publicStats } from "@/lib/promo-db";
+import { leftText, num } from "@/lib/promo-text";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { TrackedLink } from "@/components/tracked";
 
 type Lang = "ru" | "kk";
 
-const num = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
-const left = Math.max(0, promo.goal - promo.sold);
-const percent = Math.min(100, Math.round((promo.sold / promo.goal) * 100));
-
-// «Осталась 1 книга», «Осталось 2 книги», «Осталось 5 книг»
-function leftRu() {
-  const form = new Intl.PluralRules("ru-RU").select(left);
-  if (form === "one") return `Осталась ${num(left)} книга до розыгрыша`;
-  return `Осталось ${num(left)} ${form === "few" ? "книги" : "книг"} до розыгрыша`;
-}
-
-// Порядок значков совпадает с порядком призов и количеств.
-const icons = [Smartphone, Laptop, Tablet, Smartphone, Watch, Headphones, Bot, Speaker, Activity, CreditCard];
-const counts = [1, 1, 1, 2, 2, 3, 2, 3, 5, 10];
+const icons = { phone: Smartphone, laptop: Laptop, tablet: Tablet, watch: Watch, headphones: Headphones, vacuum: Bot, speaker: Speaker, band: Activity, card: CreditCard };
 
 const content = {
   ru: {
     kicker: "Айбар Абилов · ÖZGERIM",
     title: "Купи книгу — участвуй в розыгрыше квартиры в Астане",
-    lead: "Книга «Тетрадь в клетку». Каждая оплаченная книга даёт один номер участника.",
-    left: left > 0 ? leftRu() : "5 000 книг проданы — разыгрываем квартиру",
-    sold: `Продано ${num(promo.sold)} из ${num(promo.goal)}`,
-    dates: "Покупки с 16 декабря 2026 по 1 мая 2027. Розыгрыш 12 мая 2027.",
+    lead: "Книга «Тетрадь в клетку». В пакете: книга, год SAPNUM и доступ в академию.",
+    buy: "Купить книгу",
+    cabinet: "Личный кабинет",
+    bookHref: "/book",
     mainKicker: "Главный приз",
-    mainTitle: "Однокомнатная квартира на левом берегу Астаны",
-    mainText: `Разыгрывается при продаже ${num(promo.goal)} книг.`,
-    mainElse: "Если порог не набран — денежный приз 1 200 000 ₸.",
-    prizesTitle: "Ещё 30 призов",
-    prizes: ["iPhone 17 256 ГБ", "MacBook Air", "iPad 11″", "Samsung Galaxy A56", "Apple Watch SE", "AirPods 4", "Робот-пылесос Xiaomi", "Колонка JBL Flip", "Фитнес-браслет Xiaomi", "Сертификат Kaspi 10 000 ₸"],
+    mainTitle: "1-комнатная квартира от 35 м² на левом берегу Астаны",
+    mainText: "Есиль или Нура, с ремонтом, без обременений. Разыгрывается при продаже 5 000 книг до 01.05.2027.",
+    mainElse: "Если порог не набран — запасной главный приз 1 200 000 ₸.",
+    prizesTitle: "30 поощрительных призов",
     pcs: "шт.",
+    datesTitle: "Даты",
+    dates: [["до 01.05.2027", "Покупки"], ["12.05.2027", "Розыгрыш мелких призов"], ["12.05.2027", "Розыгрыш главного приза"]],
     howTitle: "Как участвовать",
     steps: [
-      { title: "Купите книгу", text: "«Тетрадь в клетку», с доставкой по Казахстану." },
-      { title: "Получите номер участника", text: "Номер вашего заказа и есть номер участника." },
-      { title: "Смотрите итоги", text: "Прямой эфир в Instagram" },
+      { title: "Купи книгу", text: "Каждый оплаченный заказ даёт номер участника: 3 книги — 3 номера." },
+      { title: "Получи личный промокод", text: "Он придёт вместе с кодом входа в личный кабинет." },
+      { title: "Пригласи друзей", text: "Каждый друг, купивший по твоему коду, даёт тебе ещё один номер." },
     ],
-    buy: "Купить книгу",
-    wa: "Заказать в WhatsApp",
-    waMessage: "Здравствуйте! Хочу купить книгу «Тетрадь в клетку» и участвовать в розыгрыше.",
-    bookHref: "/book",
-    rulesTitle: "Правила розыгрыша",
-    rulesStub: "Здесь будет текст правил розыгрыша.",
-    meta: "Meta (Instagram, Facebook) не является организатором розыгрыша и не связана с ним.",
+    topTitle: "Топ-10 по приглашённым",
+    topEmpty: "Пока никто никого не пригласил. Первое место свободно.",
+    topPrize: "Отдельный приз лидерам:",
+    topPrizeSoon: "объявим позже.",
+    friends: "приглашено",
+    fairTitle: "Честность",
+    fair: [
+      "Розыгрыш идёт в прямом эфире Instagram @ozgerim_, победителей выбирает random.org.",
+      "До эфира публикуется реестр: номер участника и последние 4 цифры телефона.",
+      "Главный приз разыгрывается при нотариусе или свидетелях.",
+    ],
+    registry: "Реестр участников",
+    winnersTitle: "Победители",
+    winnersEmpty: "Имена появятся после розыгрыша 12 мая 2027 года.",
+    rules: "Правила акции",
+    rulesHref: "/promo/rules",
+    meta: "Акция не организована и не спонсируется Meta Platforms, Inc. (Instagram, Facebook).",
+    questions: "Вопросы:",
   },
   kk: {
     kicker: "Айбар Әбілов · ÖZGERIM",
     title: "Кітап сатып ал — Астанадағы пәтер ұтысына қатыс",
-    lead: "«Торкөз дәптер» кітабы. Төленген әр кітапқа бір қатысушы нөмірі беріледі.",
-    left: left > 0 ? `Ұтыс ойынына дейін ${num(left)} кітап қалды` : "5 000 кітап сатылды — пәтерді ойнатамыз",
-    sold: `${num(promo.goal)} кітаптың ${num(promo.sold)} данасы сатылды`,
-    dates: "Сатып алу: 2026 жылғы 16 желтоқсаннан 2027 жылғы 1 мамырға дейін. Ұтыс ойыны 2027 жылғы 12 мамырда.",
+    lead: "«Торкөз дәптер» кітабы. Топтамада: кітап, SAPNUM-ға бір жыл және академияға қолжетімділік.",
+    buy: "Кітап сатып алу",
+    cabinet: "Жеке кабинет",
+    bookHref: "/kz/book",
     mainKicker: "Бас жүлде",
-    mainTitle: "Астананың сол жағалауындағы бір бөлмелі пәтер",
-    mainText: `${num(promo.goal)} кітап сатылғанда ойнатылады.`,
-    mainElse: "Бұл межеге жетпесе — 1 200 000 ₸ ақшалай жүлде.",
-    prizesTitle: "Тағы 30 жүлде",
-    prizes: ["iPhone 17 256 ГБ", "MacBook Air", "iPad 11″", "Samsung Galaxy A56", "Apple Watch SE", "AirPods 4", "Xiaomi робот-шаңсорғышы", "JBL Flip колонкасы", "Xiaomi фитнес-білезігі", "10 000 ₸ Kaspi сертификаты"],
+    mainTitle: "Астананың сол жағалауындағы ауданы 35 м²-ден басталатын бір бөлмелі пәтер",
+    mainText: "Есіл немесе Нұра ауданы, жөндеуі бар, ауыртпалықсыз. 01.05.2027 дейін 5 000 кітап сатылса, ойнатылады.",
+    mainElse: "Межеге жетпесе — қосымша бас жүлде 1 200 000 ₸.",
+    prizesTitle: "30 ынталандыру жүлдесі",
     pcs: "дана",
+    datesTitle: "Мерзімдер",
+    dates: [["01.05.2027 дейін", "Сатып алу"], ["12.05.2027", "Ұсақ жүлделер ойыны"], ["12.05.2027", "Бас жүлде ойыны"]],
     howTitle: "Қалай қатысуға болады",
     steps: [
-      { title: "Кітапты сатып алыңыз", text: "«Торкөз дәптер», Қазақстан бойынша жеткізумен." },
-      { title: "Қатысушы нөмірін алыңыз", text: "Тапсырыс нөміріңіз — қатысушы нөміріңіз." },
-      { title: "Қорытындыны көріңіз", text: "Тікелей эфир Instagram желісінде:" },
+      { title: "Кітап сатып ал", text: "Төленген әр тапсырыс қатысушы нөмірін береді: 3 кітап — 3 нөмір." },
+      { title: "Жеке промокод ал", text: "Ол жеке кабинетке кіру кодымен бірге келеді." },
+      { title: "Достарыңды шақыр", text: "Сенің кодыңмен кітап алған әр дос саған тағы бір нөмір қосады." },
     ],
-    buy: "Кітап сатып алу",
-    wa: "WhatsApp арқылы тапсырыс беру",
-    waMessage: "Сәлеметсіз бе! «Торкөз дәптер» кітабын сатып алып, ұтыс ойынына қатысқым келеді.",
-    bookHref: "/kz/book",
-    rulesTitle: "Ұтыс ойынының ережелері",
-    rulesStub: "Мұнда ұтыс ойынының ережелері жазылады.",
-    meta: "Meta (Instagram, Facebook) бұл ұтыс ойынының ұйымдастырушысы емес және оған ешқандай қатысы жоқ.",
+    topTitle: "Шақырғандар бойынша үздік 10",
+    topEmpty: "Әзірге ешкім шақырған жоқ. Бірінші орын бос.",
+    topPrize: "Көшбасшыларға бөлек жүлде:",
+    topPrizeSoon: "кейін хабарлаймыз.",
+    friends: "шақырылды",
+    fairTitle: "Әділдік",
+    fair: [
+      "Ұтыс ойыны Instagram @ozgerim_ тікелей эфирінде өтеді, жеңімпаздарды random.org таңдайды.",
+      "Эфирге дейін тізілім жарияланады: қатысушы нөмірі және телефонның соңғы 4 цифры.",
+      "Бас жүлде нотариустың немесе куәгерлердің қатысуымен ойнатылады.",
+    ],
+    registry: "Қатысушылар тізілімі",
+    winnersTitle: "Жеңімпаздар",
+    winnersEmpty: "Есімдер 2027 жылғы 12 мамырдағы ойыннан кейін шығады.",
+    rules: "Акция ережелері",
+    rulesHref: "/kz/promo/rules",
+    meta: "Акцияны Meta Platforms, Inc. (Instagram, Facebook) ұйымдастырмайды және демеушілік етпейді.",
+    questions: "Сұрақтар:",
   },
 };
 
-export function PromoPage({ lang = "ru" }: { lang?: Lang }) {
+export async function PromoPage({ lang = "ru" }: { lang?: Lang }) {
   const t = content[lang];
-  const waUrl = `https://wa.me/77753928056?text=${encodeURIComponent(t.waMessage)}`;
-  const rules = promo.rules[lang];
-
-  const actions = (
-    <div className="promo__actions">
-      <Link href={t.bookHref} className="pill">{t.buy}</Link>
-      <TrackedLink event="Contact" withValue={false} href={waUrl} target="_blank" rel="noopener noreferrer" className="pill">
-        {t.wa}
-      </TrackedLink>
-    </div>
-  );
+  const stats = await publicStats();
+  const sold = stats?.sold;
+  const percent = Math.min(100, ((sold ?? 0) / promo.goal) * 100);
+  const top = stats?.top ?? [];
 
   return (
     <>
@@ -105,16 +110,19 @@ export function PromoPage({ lang = "ru" }: { lang?: Lang }) {
             <h1 className="h1 promo__title">{t.title}</h1>
             <p className="body promo__lead">{t.lead}</p>
 
-            <div className="promo__counter">
-              <p className="h3">{t.left}</p>
-              <div className="promo__bar" role="progressbar" aria-label={t.sold} aria-valuemin={0} aria-valuemax={promo.goal} aria-valuenow={Math.min(promo.sold, promo.goal)}>
-                <span style={{ width: `${percent}%` }} />
+            {sold !== undefined && (
+              <div className="promo__counter">
+                <p className="h3">{leftText(lang, sold)}</p>
+                <div className="promo__bar" role="progressbar" aria-label={leftText(lang, sold)} aria-valuemin={0} aria-valuemax={promo.goal} aria-valuenow={Math.min(sold, promo.goal)}>
+                  <span style={{ width: `${percent}%` }} />
+                </div>
               </div>
-              <p className="small">{t.sold}</p>
-              <p className="small">{t.dates}</p>
-            </div>
+            )}
 
-            {actions}
+            <div className="promo__actions">
+              <Link href={t.bookHref} className="pill">{t.buy}</Link>
+              <Link href="/promo/cabinet" className="pill">{t.cabinet}</Link>
+            </div>
           </div>
         </section>
 
@@ -132,16 +140,26 @@ export function PromoPage({ lang = "ru" }: { lang?: Lang }) {
 
             <h2 className="h2 promo__subtitle">{t.prizesTitle}</h2>
             <ul className="promo__prizes">
-              {t.prizes.map((p, i) => {
-                const Icon = icons[i];
+              {promo.prizes.map((p) => {
+                const Icon = icons[p.icon as keyof typeof icons] ?? CreditCard;
                 return (
-                  <li key={p}>
+                  <li key={p.ru}>
                     <Icon size={32} strokeWidth={1.25} aria-hidden />
-                    <span>{p}</span>
-                    <span className="small">{counts[i]} {t.pcs}</span>
+                    <span>{p[lang]}</span>
+                    <span className="small">{p.count} {t.pcs}</span>
                   </li>
                 );
               })}
+            </ul>
+
+            <h2 className="h2 promo__subtitle">{t.datesTitle}</h2>
+            <ul className="promo__dates">
+              {t.dates.map(([date, label]) => (
+                <li key={label}>
+                  <b>{date}</b>
+                  <span className="small">{label}</span>
+                </li>
+              ))}
             </ul>
           </div>
         </section>
@@ -154,34 +172,74 @@ export function PromoPage({ lang = "ru" }: { lang?: Lang }) {
                 <li key={s.title}>
                   <span className="promo__no">{i + 1}</span>
                   <h3 className="h3">{s.title}</h3>
-                  <p className="small">
-                    {s.text}
-                    {i === 2 ? (
-                      <>
-                        {" "}
-                        <a href="https://www.instagram.com/ozgerim_/" target="_blank" rel="noopener noreferrer">@ozgerim_</a>
-                      </>
-                    ) : null}
-                  </p>
+                  <p className="small">{s.text}</p>
                 </li>
               ))}
             </ol>
-            {actions}
+            <div className="promo__actions">
+              <Link href={t.bookHref} className="pill">{t.buy}</Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="section">
+          <div className="wrap promo__cols">
+            <div>
+              <h2 className="h2">{t.topTitle}</h2>
+              {top.length ? (
+                <ol className="promo__top">
+                  {top.map((r, i) => (
+                    <li key={i}>
+                      <span>{i + 1}. {r.name}</span>
+                      <span className="small">{t.friends}: {num(r.friends)}</span>
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <p className="body promo__gap">{t.topEmpty}</p>
+              )}
+              <p className="small promo__gap">{t.topPrize} {promo.leaderPrize[lang] || t.topPrizeSoon}</p>
+            </div>
+            <div>
+              <h2 className="h2">{t.fairTitle}</h2>
+              <ul className="promo__fair">
+                {t.fair.map((f) => (
+                  <li key={f} className="small">{f}</li>
+                ))}
+              </ul>
+              {stats?.registry_public ? <Link href="/promo/registry" className="pill promo__gap">{t.registry}</Link> : null}
+            </div>
+          </div>
+        </section>
+
+        <section className="section section--soft">
+          <div className="wrap">
+            <h2 className="h2">{t.winnersTitle}</h2>
+            {promo.winners.length ? (
+              <ul className="promo__top">
+                {promo.winners.map((w) => (
+                  <li key={`${w.prize}-${w.number}`}>
+                    <span>{w.prize}</span>
+                    <span className="small">{w.name} · № {w.number}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="body promo__gap">{t.winnersEmpty}</p>
+            )}
           </div>
         </section>
 
         <section className="section">
           <div className="wrap">
-            <details className="promo__rules">
-              <summary>
-                <span className="h3">{t.rulesTitle}</span>
-                <ChevronDown size={22} strokeWidth={1.5} aria-hidden />
-              </summary>
-              {(rules.length ? rules : [t.rulesStub]).map((r) => (
-                <p key={r} className="small">{r}</p>
-              ))}
-            </details>
-            <p className="promo__meta">{t.meta}</p>
+            <div className="promo__actions">
+              <Link href={t.bookHref} className="pill">{t.buy}</Link>
+              <Link href={t.rulesHref} className="pill">{t.rules}</Link>
+            </div>
+            <p className="promo__meta">
+              {t.meta} {t.questions}{" "}
+              <a href="https://wa.me/77753928056" target="_blank" rel="noopener noreferrer">wa.me/77753928056</a>
+            </p>
           </div>
         </section>
       </main>

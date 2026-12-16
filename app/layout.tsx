@@ -3,6 +3,7 @@ import { Onest } from "next/font/google";
 import "./globals.css";
 import { company } from "@/lib/data";
 import { MetaPixel } from "@/components/meta-pixel";
+import { RefCapture } from "@/components/ref-capture";
 
 const sans = Onest({
   variable: "--font-sans",
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         {children}
         <MetaPixel />
+        <RefCapture />
       </body>
     </html>
   );
