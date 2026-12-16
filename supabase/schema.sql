@@ -353,3 +353,11 @@ grant execute on function
   admin_confirm(text,bigint), admin_refund(text,bigint), admin_new_code(text,bigint), admin_set_sold(text,int),
   admin_make_registry(text), admin_publish_registry(text,boolean), admin_registry(text)
 to anon;
+
+-- Пока нет хостинга в Казахстане, участники ведутся на Mac (lib/promo-local.ts): функции с данными
+-- покупателей закрыты. Чтобы вернуть кабинет, снова выдайте на них grant execute ... to anon.
+revoke execute on function
+  public_registry(), participant_login(text,text), participant_cabinet(text),
+  admin_add_order(text,text,text,text,int,text,boolean), admin_confirm(text,bigint), admin_refund(text,bigint),
+  admin_new_code(text,bigint), admin_make_registry(text), admin_publish_registry(text,boolean), admin_registry(text)
+from anon;
