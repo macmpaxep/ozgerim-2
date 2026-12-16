@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { rpc } from "@/lib/promo-db";
+import registry from "@/config/registry.json";
 
 export const metadata: Metadata = { title: "Реестр участников розыгрыша", robots: { index: false } };
-export const dynamic = "force-dynamic";
 
-export default async function RegistryPage() {
-  const rows = await rpc<[number, string][]>("public_registry");
+export default function RegistryPage() {
+  const rows = registry as [number, string][];
   return (
     <>
       <Header />

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
+import { notFound } from "next/navigation";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { LoginForm, ShareTools } from "@/components/cabinet";
@@ -9,6 +10,8 @@ import { leftText } from "@/lib/promo-text";
 import { logout } from "./actions";
 
 export const metadata: Metadata = { title: "Личный кабинет участника", robots: { index: false, follow: false } };
+
+const CABINET_ENABLED = false;
 
 type Cabinet = {
   name: string;
@@ -20,6 +23,9 @@ type Cabinet = {
 };
 
 export default async function CabinetPage() {
+  // Кабинет выключен, пока нет хостинга в Казахстане. Чтобы вернуть, уберите эту строку и откройте функции в базе.
+  if (!CABINET_ENABLED) notFound();
+
   const token = (await cookies()).get("promo_session")?.value;
   const me = token ? await rpc<Cabinet | null>("participant_cabinet", { p_token: token }) : null;
 

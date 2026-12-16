@@ -4,12 +4,15 @@ import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { rpc } from "@/lib/promo-db";
+import * as local from "@/lib/promo-local";
+import { isLocalAdmin } from "@/lib/promo-mode";
 
-export type Result = { error?: string; ok?: boolean; login_code?: string; phone?: string; numbers?: number[] };
+export type Result = { error?: string; ok?: boolean; numbers?: number[]; phone?: string; code?: string };
 
 const token = async () => (await cookies()).get("promo_admin")?.value ?? "";
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").slice(0, 120);
 
+// Вход и счётчик — для админки на сайте (там нет никаких данных покупателей).
 export async function adminLogin(_: Result, form: FormData): Promise<Result> {
   const r = await rpc<{ token?: string; error?: string }>("admin_login", { p_password: str(form, "password") });
   if (!r.token) return { error: r.error ?? "Не удалось войти" };
@@ -30,26 +33,9 @@ export async function adminLogout() {
   redirect("/admin/promo");
 }
 
-// Все действия админки: право проверяет сама база по токену.
-export async function adminAction(_: Result, form: FormData): Promise<Result> {
-  const t = await token();
-  const id = Number(form.get("id"));
-  const calls: Record<string, () => [string, Record<string, unknown>]> = {
-    add: () => ["admin_add_order", {
-      p_name: str(form, "name"), p_phone: str(form, "phone"), p_city: str(form, "city"),
-      p_qty: Math.trunc(Number(form.get("qty"))) || 0, p_ref_code: str(form, "ref"), p_paid: form.get("paid") === "on",
-    }],
-    confirm: () => ["admin_confirm", { p_order: id }],
-    refund: () => ["admin_refund", { p_order: id }],
-    code: () => ["admin_new_code", { p_participant: id }],
-    sold: () => ["admin_set_sold", { p_sold: Math.trunc(Number(form.get("sold"))) }],
-    registry: () => ["admin_make_registry", {}],
-    publish: () => ["admin_publish_registry", { p_public: form.get("public") === "1" }],
-  };
-  const call = calls[str(form, "action")]?.();
-  if (!call) return { error: "Неизвестное действие" };
+export async function setSold(_: Result, form: FormData): Promise<Result> {
   try {
-    const r = await rpc<Result>(call[0], { p_token: t, ...call[1] });
+    const r = await rpc<Result>("admin_set_sold", { p_token: await token(), p_sold: Math.trunc(Number(form.get("sold"))) });
     revalidatePath("/admin/promo");
     revalidatePath("/promo");
     revalidatePath("/kz/promo");
@@ -57,5 +43,29 @@ export async function adminAction(_: Result, form: FormData): Promise<Result> {
   } catch (e) {
     if ((e as Error).message === "NO_ADMIN") return { error: "Сессия закончилась, войдите заново" };
     return { error: "База не ответила, попробуйте ещё раз" };
+  }
+}
+
+// Заказы и участники — только в админке на Mac.
+export async function adminAction(_: Result, form: FormData): Promise<Result> {
+  if (!isLocalAdmin()) return { error: "Заказы ведутся только в админке на Mac" };
+  const id = Number(form.get("id"));
+  const calls: Record<string, () => Promise<Result>> = {
+    add: () => local.addOrder({
+      name: str(form, "name"), phone: str(form, "phone"), city: str(form, "city"),
+      qty: Math.trunc(Number(form.get("qty"))) || 0, ref: str(form, "ref"), paid: form.get("paid") === "on",
+    }),
+    confirm: () => local.confirmOrder(id),
+    refund: () => local.refundOrder(id),
+    registry: () => local.makeRegistry(),
+  };
+  const call = calls[str(form, "action")];
+  if (!call) return { error: "Неизвестное действие" };
+  try {
+    const r = await call();
+    revalidatePath("/admin/promo");
+    return r;
+  } catch {
+    return { error: "Не удалось прочитать или записать файл ~/OzgerimData/promo.json" };
   }
 }

@@ -10,9 +10,14 @@ import { META_PIXEL_ID, track } from "@/lib/pixel";
 export function MetaPixel() {
   const pathname = usePathname();
 
+  // на страницах админки пиксель не загружается: там имена и телефоны покупателей
+  const off = pathname.startsWith("/admin");
+
   useEffect(() => {
-    track("PageView");
-  }, [pathname]);
+    if (!off) track("PageView");
+  }, [off, pathname]);
+
+  if (off) return null;
 
   return (
     <>

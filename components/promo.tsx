@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Activity, Bot, Building2, CreditCard, Headphones, Laptop, Smartphone, Speaker, Tablet, Watch } from "lucide-react";
 import { promo } from "@/config/promo";
+import registry from "@/config/registry.json";
 import { publicStats } from "@/lib/promo-db";
-import { leftText, num } from "@/lib/promo-text";
+import { leftText } from "@/lib/promo-text";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 
@@ -16,7 +17,6 @@ const content = {
     title: "Купи книгу — участвуй в розыгрыше квартиры в Астане",
     lead: "Книга «Тетрадь в клетку». В пакете: книга, год SAPNUM и доступ в академию.",
     buy: "Купить книгу",
-    cabinet: "Личный кабинет",
     bookHref: "/book",
     mainKicker: "Главный приз",
     mainTitle: "1-комнатная квартира от 35 м² на левом берегу Астаны",
@@ -29,14 +29,9 @@ const content = {
     howTitle: "Как участвовать",
     steps: [
       { title: "Купи книгу", text: "Каждый оплаченный заказ даёт номер участника: 3 книги — 3 номера." },
-      { title: "Получи личный промокод", text: "Он придёт вместе с кодом входа в личный кабинет." },
+      { title: "Получи личный промокод", text: "Менеджер пришлёт его в WhatsApp после оплаты." },
       { title: "Пригласи друзей", text: "Каждый друг, купивший по твоему коду, даёт тебе ещё один номер." },
     ],
-    topTitle: "Топ-10 по приглашённым",
-    topEmpty: "Пока никто никого не пригласил. Первое место свободно.",
-    topPrize: "Отдельный приз лидерам:",
-    topPrizeSoon: "объявим позже.",
-    friends: "приглашено",
     fairTitle: "Честность",
     fair: [
       "Розыгрыш идёт в прямом эфире Instagram @ozgerim_, победителей выбирает random.org.",
@@ -56,7 +51,6 @@ const content = {
     title: "Кітап сатып ал — Астанадағы пәтер ұтысына қатыс",
     lead: "«Торкөз дәптер» кітабы. Топтамада: кітап, SAPNUM-ға бір жыл және академияға қолжетімділік.",
     buy: "Кітап сатып алу",
-    cabinet: "Жеке кабинет",
     bookHref: "/kz/book",
     mainKicker: "Бас жүлде",
     mainTitle: "Астананың сол жағалауындағы ауданы 35 м²-ден басталатын бір бөлмелі пәтер",
@@ -69,14 +63,9 @@ const content = {
     howTitle: "Қалай қатысуға болады",
     steps: [
       { title: "Кітап сатып ал", text: "Төленген әр тапсырыс қатысушы нөмірін береді: 3 кітап — 3 нөмір." },
-      { title: "Жеке промокод ал", text: "Ол жеке кабинетке кіру кодымен бірге келеді." },
+      { title: "Жеке промокод ал", text: "Төлемнен кейін оны менеджер WhatsApp арқылы жібереді." },
       { title: "Достарыңды шақыр", text: "Сенің кодыңмен кітап алған әр дос саған тағы бір нөмір қосады." },
     ],
-    topTitle: "Шақырғандар бойынша үздік 10",
-    topEmpty: "Әзірге ешкім шақырған жоқ. Бірінші орын бос.",
-    topPrize: "Көшбасшыларға бөлек жүлде:",
-    topPrizeSoon: "кейін хабарлаймыз.",
-    friends: "шақырылды",
     fairTitle: "Әділдік",
     fair: [
       "Ұтыс ойыны Instagram @ozgerim_ тікелей эфирінде өтеді, жеңімпаздарды random.org таңдайды.",
@@ -98,7 +87,6 @@ export async function PromoPage({ lang = "ru" }: { lang?: Lang }) {
   const stats = await publicStats();
   const sold = stats?.sold;
   const percent = Math.min(100, ((sold ?? 0) / promo.goal) * 100);
-  const top = stats?.top ?? [];
 
   return (
     <>
@@ -121,7 +109,6 @@ export async function PromoPage({ lang = "ru" }: { lang?: Lang }) {
 
             <div className="promo__actions">
               <Link href={t.bookHref} className="pill">{t.buy}</Link>
-              <Link href="/promo/cabinet" className="pill">{t.cabinet}</Link>
             </div>
           </div>
         </section>
@@ -183,23 +170,7 @@ export async function PromoPage({ lang = "ru" }: { lang?: Lang }) {
         </section>
 
         <section className="section">
-          <div className="wrap promo__cols">
-            <div>
-              <h2 className="h2">{t.topTitle}</h2>
-              {top.length ? (
-                <ol className="promo__top">
-                  {top.map((r, i) => (
-                    <li key={i}>
-                      <span>{i + 1}. {r.name}</span>
-                      <span className="small">{t.friends}: {num(r.friends)}</span>
-                    </li>
-                  ))}
-                </ol>
-              ) : (
-                <p className="body promo__gap">{t.topEmpty}</p>
-              )}
-              <p className="small promo__gap">{t.topPrize} {promo.leaderPrize[lang] || t.topPrizeSoon}</p>
-            </div>
+          <div className="wrap">
             <div>
               <h2 className="h2">{t.fairTitle}</h2>
               <ul className="promo__fair">
@@ -207,7 +178,7 @@ export async function PromoPage({ lang = "ru" }: { lang?: Lang }) {
                   <li key={f} className="small">{f}</li>
                 ))}
               </ul>
-              {stats?.registry_public ? <Link href="/promo/registry" className="pill promo__gap">{t.registry}</Link> : null}
+              {registry.length ? <Link href="/promo/registry" className="pill promo__gap">{t.registry}</Link> : null}
             </div>
           </div>
         </section>

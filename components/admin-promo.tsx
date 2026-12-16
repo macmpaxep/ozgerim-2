@@ -1,13 +1,12 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { adminAction, adminLogin, adminLogout, type Result } from "@/app/admin/promo/actions";
+import { adminAction, adminLogin, adminLogout, setSold, type Result } from "@/app/admin/promo/actions";
 
 export type Overview = {
   sold: number;
   paid_books: number;
   registry_made_at: string | null;
-  registry_public: boolean;
   registry_count: number;
   participants: { id: number; name: string; phone: string; city: string; code: string; numbers: number[]; friends: number }[];
   orders: { id: number; name: string; phone: string; qty: number; status: "pending" | "paid" | "refunded"; ref_code: string | null; created_at: string }[];
@@ -32,23 +31,39 @@ export function AdminLogin() {
 function Notice({ r }: { r: Result }) {
   if (r.error) return <p className="admin__notice field-form__error" role="alert">{r.error}</p>;
   if (!r.ok) return null;
-  const site = "https://ozgerim.com/promo/cabinet";
+  const message = `Спасибо за покупку! Ваши номера участника: ${r.numbers?.join(", ")}. Ваш промокод: ${r.code}. Ссылка для друзей: https://ozgerim.com/?ref=${r.code}`;
   return (
     <div className="admin__notice" role="status">
-      <p>Готово.{r.numbers?.length ? ` Номера участника: ${r.numbers.join(", ")}.` : ""}</p>
-      {r.login_code ? (
+      <p>Готово.{r.numbers?.length ? ` Номера участника: ${r.numbers.join(", ")}. Промокод: ${r.code}.` : ""}</p>
+      {r.numbers?.length ? (
         <p>
-          Код входа для +{r.phone}: <b>{r.login_code}</b> (показывается один раз).{" "}
-          <a
-            href={`https://wa.me/${r.phone}?text=${encodeURIComponent(`Ваш код входа в кабинет участника: ${r.login_code}. ${site}`)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Открыть чат с этим сообщением
+          <a href={`https://wa.me/${r.phone}?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer">
+            Открыть чат с покупателем и этим сообщением
           </a>
         </p>
       ) : null}
     </div>
+  );
+}
+
+// Админка на сайте: только число на счётчике, без данных покупателей.
+export function CounterPanel({ sold }: { sold: number }) {
+  const [result, action, pending] = useActionState(setSold, {} as Result);
+  return (
+    <>
+      <Notice r={result} />
+      <section className="cab__card">
+        <h2 className="h3">Счётчик на сайте</h2>
+        <form action={action} className="admin__row">
+          <input name="sold" type="number" min={0} defaultValue={sold} key={sold} aria-label="Продано книг" />
+          <button type="submit" className="pill" disabled={pending}>Сохранить</button>
+        </form>
+        <p className="small">Сколько книг продано, видно в админке на Mac.</p>
+      </section>
+      <form action={adminLogout}>
+        <button type="submit" className="pill">Выйти</button>
+      </form>
+    </>
   );
 }
 
@@ -76,15 +91,7 @@ export function AdminPanel({ data }: { data: Overview }) {
     <>
       <Notice r={result} />
 
-      <section className="cab__card">
-        <h2 className="h3">Счётчик на сайте</h2>
-        <form action={action} className="admin__row">
-          <input type="hidden" name="action" value="sold" />
-          <input name="sold" type="number" min={0} defaultValue={data.sold} key={data.sold} aria-label="Продано книг" />
-          <button type="submit" className="pill" disabled={pending}>Сохранить</button>
-        </form>
-        <p className="small">Оплачено заказов на {data.paid_books} книг (по этой базе).</p>
-      </section>
+      <p className="body">Оплачено книг: {data.paid_books}. Это число внесите в счётчик на ozgerim.com/admin/promo.</p>
 
       <section className="cab__card">
         <h2 className="h3">Новый заказ</h2>
@@ -104,16 +111,11 @@ export function AdminPanel({ data }: { data: Overview }) {
         <h2 className="h3">Реестр для розыгрыша</h2>
         <p className="small">
           {data.registry_made_at
-            ? `Сформирован ${new Date(data.registry_made_at).toLocaleString("ru-RU", { timeZone: "Asia/Almaty" })}, номеров: ${data.registry_count}. ${data.registry_public ? "Опубликован на сайте." : "На сайте не опубликован."}`
+            ? `Сформирован ${new Date(data.registry_made_at).toLocaleString("ru-RU", { timeZone: "Asia/Almaty" })}, номеров: ${data.registry_count}. Чтобы опубликовать на сайте, скачайте CSV и передайте разработчику.`
             : "Ещё не формировался."}
         </p>
         <div className="admin__row">
-          {button("registry", "Сформировать реестр для розыгрыша", {}, "Сформировать новый реестр? Старый заменится и снимется с публикации.")}
-          {data.registry_made_at
-            ? data.registry_public
-              ? button("publish", "Снять с публикации", { public: "0" })
-              : button("publish", "Опубликовать на сайте", { public: "1" }, "Реестр увидят все посетители сайта. Опубликовать?")
-            : null}
+          {button("registry", "Сформировать реестр для розыгрыша")}
           <a className="pill" href="/admin/promo/export?type=registry">Реестр CSV</a>
           <a className="pill" href="/admin/promo/export?type=participants">Участники CSV</a>
         </div>
@@ -145,15 +147,11 @@ export function AdminPanel({ data }: { data: Overview }) {
             <li key={p.id}>
               <p><b>{p.name}</b> · +{p.phone}{p.city ? ` · ${p.city}` : ""} · код {p.code} · друзей: {p.friends}</p>
               <p className="small">Номера: {p.numbers.join(", ") || "нет"}</p>
-              <div className="admin__row">{button("code", "Новый код входа", { id: p.id })}</div>
             </li>
           ))}
         </ul>
       </section>
 
-      <form action={adminLogout}>
-        <button type="submit" className="pill">Выйти</button>
-      </form>
     </>
   );
 }
