@@ -3,6 +3,7 @@ import Image from "next/image";
 import { company } from "@/lib/data";
 import { bookNewEraKz, tetradKz as book } from "@/lib/books-kz";
 import { OfferPrice } from "@/components/book-offer";
+import { Sapnum } from "@/components/sapnum";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { FounderShort } from "@/components/founder-short";
@@ -66,6 +67,8 @@ export default function BookPageKz() {
             </div>
           </div>
         </section>
+
+        <Sapnum lang="kk" />
 
         <section id="buy" className="section section--soft">
           <div className="wrap buy">

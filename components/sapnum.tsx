@@ -1,17 +1,67 @@
 import Image from "next/image";
 
-const starters = [
-  { title: "Помощь на старте", text: "Поддержка, пока вы открываете своё дело." },
-  { title: "Выход на инвесторов", text: "Показываете свой проект тем, кто готов вложиться." },
-  { title: "Реклама вашего дела", text: "Про ваш бизнес узнают пользователи SAPNUM." },
-];
+type Lang = "ru" | "kk";
 
-const owners = [
-  { title: "Ваш бизнес на платформе 12 месяцев", text: "Профиль компании видят предприниматели и клиенты SAPNUM." },
-  { title: "Аналитика бизнеса", text: "Цифры по вашему делу в одном месте." },
-  { title: "Рекламные возможности", text: "Продвижение среди пользователей платформы." },
-  { title: "Общение с предпринимателями", text: "Новые знакомства и обмен опытом." },
-];
+const content = {
+  ru: {
+    title: "Купите книгу и получите доступ к международной платформе SAPNUM",
+    lead: "Здесь предприниматели находят инвесторов, партнёров и заказы. Что вы получите, зависит от того, начинаете вы своё дело или уже ведёте его.",
+    startersKicker: "Если вы только начинаете",
+    startersTitle: "Обучение бизнесу на SAPNUM по методике Айбара Абилова",
+    startersPrice: "Обычно 450 000 ₸, с книгой бесплатно",
+    startersNote: "Раздел запускается, доступ у вас будет с первого дня.",
+    starters: [
+      { title: "Помощь на старте", text: "Поддержка, пока вы открываете своё дело." },
+      { title: "Выход на инвесторов", text: "Показываете свой проект тем, кто готов вложиться." },
+      { title: "Реклама вашего дела", text: "Про ваш бизнес узнают пользователи SAPNUM." },
+    ],
+    ownersKicker: "Если у вас уже есть бизнес",
+    ownersTitle: "Год на SAPNUM в подарок",
+    ownersPrice: "Обычно размещение стоит 144 000 ₸",
+    owners: [
+      { title: "Ваш бизнес на платформе 12 месяцев", text: "Профиль компании видят предприниматели и клиенты SAPNUM." },
+      { title: "Аналитика бизнеса", text: "Цифры по вашему делу в одном месте." },
+      { title: "Рекламные возможности", text: "Продвижение среди пользователей платформы." },
+      { title: "Общение с предпринимателями", text: "Новые знакомства и обмен опытом." },
+    ],
+    shots: {
+      feed: ["Лента SAPNUM: посты компаний, темы, ИИ-ассистент и чат", "Лента: компании публикуют товары, услуги и кейсы"],
+      catalog: ["Каталог товаров и услуг компаний на SAPNUM", "Каталог товаров и услуг участников"],
+      companies: ["Список компаний, зарегистрированных на SAPNUM", "Компании, которые уже зарегистрированы"],
+    },
+    insideAlt: "Раздел «Что внутри» на sapnum.com: профиль компании, дашборд метрик, аналитик и обсуждения",
+    insideCaption: "Что внутри платформы. Подробнее на",
+  },
+  kk: {
+    title: "Кітапты сатып алып, SAPNUM халықаралық платформасына қол жеткізіңіз",
+    lead: "Мұнда кәсіпкерлер инвестор, серіктес және тапсырыс табады. Сізге не берілетіні ісіңізді енді бастап жатқаныңызға немесе жүргізіп отырғаныңызға байланысты.",
+    startersKicker: "Егер енді бастап жатсаңыз",
+    startersTitle: "SAPNUM-да Айбар Әбіловтің әдістемесі бойынша бизнесті оқыту",
+    startersPrice: "Әдетте 450 000 ₸, кітаппен бірге тегін",
+    startersNote: "Бөлім іске қосылып жатыр, сізге алғашқы күннен ашық болады.",
+    starters: [
+      { title: "Бастапқы көмек", text: "Өз ісіңізді ашып жатқанда қолдау көрсетіледі." },
+      { title: "Инвесторларға шығу", text: "Жобаңызды қаражат салуға дайын адамдарға көрсетесіз." },
+      { title: "Ісіңіздің жарнамасы", text: "Бизнесіңізді SAPNUM қолданушылары біледі." },
+    ],
+    ownersKicker: "Егер бизнесіңіз бар болса",
+    ownersTitle: "SAPNUM-да бір жыл сыйлыққа",
+    ownersPrice: "Әдетте орналастыру 144 000 ₸ тұрады",
+    owners: [
+      { title: "Бизнесіңіз платформада 12 ай", text: "Компания профилін SAPNUM кәсіпкерлері мен клиенттері көреді." },
+      { title: "Бизнес аналитикасы", text: "Ісіңіз бойынша сандар бір жерде." },
+      { title: "Жарнама мүмкіндіктері", text: "Платформа қолданушылары арасында ілгерілету." },
+      { title: "Кәсіпкерлермен байланыс", text: "Жаңа таныстықтар мен тәжірибе алмасу." },
+    ],
+    shots: {
+      feed: ["SAPNUM лентасы: компаниялардың жазбалары, тақырыптар, ЖИ-көмекші және чат", "Лента: компаниялар тауарлары, қызметтері мен кейстерін жариялайды"],
+      catalog: ["SAPNUM-дағы компаниялардың тауарлары мен қызметтерінің каталогы", "Қатысушылардың тауарлары мен қызметтерінің каталогы"],
+      companies: ["SAPNUM-да тіркелген компаниялар тізімі", "Тіркеліп үлгерген компаниялар"],
+    },
+    insideAlt: "sapnum.com сайтындағы платформаның ішкі бөлімдері: компания профилі, көрсеткіштер тақтасы, талдаушы және талқылаулар",
+    insideCaption: "Платформаның ішінде не бар. Толығырақ:",
+  },
+};
 
 function List({ items }: { items: { title: string; text: string }[] }) {
   return (
@@ -27,49 +77,41 @@ function List({ items }: { items: { title: string; text: string }[] }) {
 }
 
 // Бонус к «Тетради в клетку»: доступ к платформе SAPNUM.
-export function Sapnum() {
+export function Sapnum({ lang = "ru" }: { lang?: Lang }) {
+  const t = content[lang];
   return (
     <section id="sapnum" className="section">
       <div className="wrap">
-        <h2 className="h2">Купите книгу и получите доступ к международной платформе SAPNUM</h2>
-        <p className="body sapnum__lead">
-          Здесь предприниматели находят инвесторов, партнёров и заказы. Что вы получите, зависит от того,
-          начинаете вы своё дело или уже ведёте его.
-        </p>
+        <h2 className="h2">{t.title}</h2>
+        <p className="body sapnum__lead">{t.lead}</p>
 
         <div className="sapnum__cards">
           <article className="sapnum__card">
-            <p className="small">Если вы только начинаете</p>
-            <h3 className="h3">Обучение бизнесу на SAPNUM по методике Айбара Абилова</h3>
-            <p className="sapnum__price">Обычно 450 000 ₸, с книгой бесплатно</p>
-            <p className="small">Раздел запускается, доступ у вас будет с первого дня.</p>
-            <List items={starters} />
+            <p className="small">{t.startersKicker}</p>
+            <h3 className="h3">{t.startersTitle}</h3>
+            <p className="sapnum__price">{t.startersPrice}</p>
+            <p className="small">{t.startersNote}</p>
+            <List items={t.starters} />
           </article>
           <article className="sapnum__card">
-            <p className="small">Если у вас уже есть бизнес</p>
-            <h3 className="h3">Год на SAPNUM в подарок</h3>
-            <p className="sapnum__price">Обычно размещение стоит 144 000 ₸</p>
-            <List items={owners} />
+            <p className="small">{t.ownersKicker}</p>
+            <h3 className="h3">{t.ownersTitle}</h3>
+            <p className="sapnum__price">{t.ownersPrice}</p>
+            <List items={t.owners} />
           </article>
         </div>
 
         <div className="sapnum__shots">
+          {(["feed", "catalog", "companies"] as const).map((k) => (
+            <figure key={k}>
+              <Image src={`/images/sapnum/${k}.jpg`} width={1600} height={1075} alt={t.shots[k][0]} sizes="(max-width: 860px) 100vw, 640px" />
+              <figcaption className="small">{t.shots[k][1]}</figcaption>
+            </figure>
+          ))}
           <figure>
-            <Image src="/images/sapnum/feed.jpg" width={1600} height={1075} alt="Лента SAPNUM: посты компаний, темы, ИИ-ассистент и чат" sizes="(max-width: 860px) 100vw, 640px" />
-            <figcaption className="small">Лента: компании публикуют товары, услуги и кейсы</figcaption>
-          </figure>
-          <figure>
-            <Image src="/images/sapnum/catalog.jpg" width={1600} height={1075} alt="Каталог товаров и услуг компаний на SAPNUM" sizes="(max-width: 860px) 100vw, 640px" />
-            <figcaption className="small">Каталог товаров и услуг участников</figcaption>
-          </figure>
-          <figure>
-            <Image src="/images/sapnum/companies.jpg" width={1600} height={1075} alt="Список компаний, зарегистрированных на SAPNUM" sizes="(max-width: 860px) 100vw, 640px" />
-            <figcaption className="small">Компании, которые уже зарегистрированы</figcaption>
-          </figure>
-          <figure>
-            <Image src="/images/sapnum/inside.jpg" width={1600} height={660} alt="Раздел «Что внутри» на sapnum.com: профиль компании, дашборд метрик, аналитик и обсуждения" sizes="(max-width: 860px) 100vw, 640px" />
+            <Image src="/images/sapnum/inside.jpg" width={1600} height={660} alt={t.insideAlt} sizes="(max-width: 860px) 100vw, 640px" />
             <figcaption className="small">
-              Что внутри платформы. Подробнее на{" "}
+              {t.insideCaption}{" "}
               <a href="https://sapnum.com/feed" target="_blank" rel="noopener noreferrer">sapnum.com/feed</a>
             </figcaption>
           </figure>
