@@ -3,9 +3,10 @@
 export const PRICE_REGULAR = 10000;
 export const PRICE_SALE = 6000;
 export const DISCOUNT_PERCENT = Math.round((1 - PRICE_SALE / PRICE_REGULAR) * 100); // 40
-// У «Тетради в клетку» своя цена: 7 500 ₸ вместо 15 000 ₸, до той же даты.
+// У «Тетради в клетку» своя цена: 15 000 ₸ без скидки. Чтобы вернуть скидку,
+// поставьте TETRAD_PRICE_SALE меньше обычной цены.
 export const TETRAD_PRICE_REGULAR = 15000;
-export const TETRAD_PRICE_SALE = 7500;
+export const TETRAD_PRICE_SALE: number = 15000;
 export const PROMO_END = Date.parse("2026-12-31T23:59:59+05:00");
 
 // Сколько секунд осталось до конца акции (0 и меньше — акция закончилась).

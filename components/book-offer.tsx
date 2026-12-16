@@ -42,12 +42,13 @@ const text = {
   kk: { label: "Жаңажылдық жеңілдік 31 желтоқсанға дейін, қалды", sale: "жеңілдік", day: "күн" },
 };
 
-// Цена со скидкой, старая цена и отсчёт до 31 декабря. После этой даты показывается только обычная цена.
+// Цена со скидкой, старая цена и отсчёт до 31 декабря. После этой даты, а также когда скидки нет,
+// показывается только обычная цена.
 export function OfferPrice({ lang = "ru", suffix, tetrad }: { lang?: "ru" | "kk"; suffix?: ReactNode; tetrad?: boolean }) {
   const { regular, sale, percent } = prices(tetrad);
   const left = useSecondsLeft();
   const t = text[lang];
-  if (left <= 0) {
+  if (left <= 0 || sale >= regular) {
     return (
       <>
         {formatTenge(regular)} {suffix}
@@ -73,7 +74,7 @@ export function OfferPrice({ lang = "ru", suffix, tetrad }: { lang?: "ru" | "kk"
 export function OfferInline({ tetrad }: { tetrad?: boolean }) {
   const { regular, sale } = prices(tetrad);
   const left = useSecondsLeft();
-  if (left <= 0) return <>{formatTenge(regular)}</>;
+  if (left <= 0 || sale >= regular) return <>{formatTenge(regular)}</>;
   return (
     <>
       <b>{formatTenge(sale)}</b> <s className="offer__old">{formatTenge(regular)}</s>
