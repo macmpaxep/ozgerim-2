@@ -19,6 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
+    { url: `${company.site}/promo`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${company.site}/kz/promo`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${company.site}/ess`, changeFrequency: "monthly", priority: 0.9 },
     ...directions.map((d) => ({
       url: `${company.site}/directions/${d.slug}`,

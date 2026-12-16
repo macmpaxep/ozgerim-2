@@ -18,7 +18,7 @@ const dayMonth = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long
 );
 const fullDate = `${dayMonth} ${bonuses.endDate.slice(0, 4)} года`;
 
-export function BookBonuses({ title, first }: { title: string; first?: string }) {
+export function BookBonuses({ title, first, subtitle = texts.subtitle }: { title: string; first?: string; subtitle?: string }) {
   const answer = useAnswerActive();
 
   const items = [
@@ -36,7 +36,7 @@ export function BookBonuses({ title, first }: { title: string; first?: string })
   return (
     <aside className="bonuses" aria-label={texts.title}>
       <h2 className="h3">{texts.title}</h2>
-      <p className="small bonuses__lead">{texts.subtitle}</p>
+      <p className="small bonuses__lead">{subtitle}</p>
       <ul>
         {items.map(({ Icon, text }) => (
           <li key={text} className="small">

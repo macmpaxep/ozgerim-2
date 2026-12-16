@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { book, bookNewEra, bookOrderUrl, company } from "@/lib/data";
 import { BookBonuses } from "@/components/book-bonuses";
 import { Included, Sapnum } from "@/components/sapnum";
@@ -51,8 +52,11 @@ export default function BookPage() {
                   <TrackedLink event="Contact" withValue={false} href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="pill pill--glass">
                     Заказать книгу
                   </TrackedLink>
+                  <Link href="/promo" className="pill pill--glass">
+                    Розыгрыш квартиры в Астане
+                  </Link>
                 </div>
-                <BookBonuses title={book.title} first="Доступ к платформе SAPNUM: обучение для начинающих или год размещения для действующего бизнеса." />
+                <BookBonuses title={book.title} subtitle="Эти бонусы получает каждый покупатель." first="Доступ к платформе SAPNUM: обучение для начинающих или год размещения для действующего бизнеса." />
               </div>
               <div className="photo bookhero__photo bookhero__photo--cover bookhero__photo--mock" data-enter>
                 <Image

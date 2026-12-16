@@ -1571,3 +1571,45 @@ a:hover .photo img,
 @media (max-width: 860px) {
   .sapnum__cards, .sapnum__shots { grid-template-columns: 1fr; }
 }
+
+/* /promo — розыгрыш. Базовые стили мобильные, колонки добавляются на широких экранах */
+.promo__hero { padding-block: 112px 64px; }
+.promo__kicker, .promo__hero .small, .promo__hero .body { color: rgba(255, 255, 255, 0.82); }
+.promo__title { margin-top: 12px; max-width: 16em; font-size: clamp(2.2rem, 6vw, 5rem); line-height: 1.05; }
+.promo__lead { margin-top: 18px; max-width: 30em; }
+.promo__counter { margin-top: 32px; max-width: 640px; padding: 20px; border-radius: 10px; background: rgba(255, 255, 255, 0.08); }
+.promo__bar { height: 12px; margin: 14px 0 10px; border-radius: 6px; background: rgba(255, 255, 255, 0.18); overflow: hidden; }
+.promo__bar span { display: block; height: 100%; border-radius: 6px; background: var(--dot); }
+.promo__actions { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+.promo__actions .pill { justify-content: center; min-height: 52px; }
+.section--soft .promo__actions .pill { background: #fff; }
+.promo__main { display: flex; flex-direction: column; gap: 20px; padding: 24px; border: 1px solid var(--line); border-radius: 10px; }
+.promo__main .h2, .promo__main .body { margin-top: 10px; }
+.promo__else { margin-top: 14px; font-weight: 700; }
+.promo__subtitle { margin-top: 56px; }
+.promo__prizes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; list-style: none; padding: 0; }
+.promo__prizes li { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 18px; border-radius: 10px; background: var(--soft); overflow-wrap: anywhere; }
+.promo__prizes svg { margin-bottom: 16px; }
+.promo__prizes li .small { margin-top: auto; }
+.promo__steps { display: grid; gap: 24px; margin-top: 28px; list-style: none; padding: 0; }
+.promo__steps li { padding-top: 18px; border-top: 1px solid var(--line); }
+.promo__no { display: block; margin-bottom: 8px; font-size: 0.95rem; color: var(--text); }
+.promo__steps .small { margin-top: 8px; }
+.promo__steps a { text-decoration: underline; text-underline-offset: 3px; }
+.promo__rules { border-block: 1px solid var(--line); }
+.promo__rules summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; cursor: pointer; list-style: none; }
+.promo__rules summary::-webkit-details-marker { display: none; }
+.promo__rules summary svg { flex: none; transition: transform 0.2s ease; }
+.promo__rules[open] summary svg { transform: rotate(180deg); }
+.promo__rules p { margin-bottom: 16px; max-width: 46em; }
+.promo__meta { margin-top: 28px; font-size: 0.8rem; color: var(--text); }
+@media (min-width: 640px) {
+  .promo__actions { flex-direction: row; flex-wrap: wrap; }
+  .promo__prizes { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 861px) {
+  .promo__prizes { grid-template-columns: repeat(5, 1fr); }
+  .promo__hero { padding-block: 148px 96px; }
+  .promo__main { flex-direction: row; gap: 32px; padding: 40px; }
+  .promo__steps { grid-template-columns: repeat(3, 1fr); }
+}

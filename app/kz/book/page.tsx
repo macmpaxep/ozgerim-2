@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { company } from "@/lib/data";
 import { bookNewEraKz, tetradKz as book } from "@/lib/books-kz";
 import { OfferPrice } from "@/components/book-offer";
@@ -52,6 +53,9 @@ export default function BookPageKz() {
                   <TrackedLink event="Contact" withValue={false} href={orderUrl} target="_blank" rel="noopener noreferrer" className="pill pill--glass">
                     Кітапқа тапсырыс беру
                   </TrackedLink>
+                  <Link href="/kz/promo" className="pill pill--glass">
+                    Астанадағы пәтер ұтысы
+                  </Link>
                 </div>
               </div>
               <div className="photo bookhero__photo" data-enter>
