@@ -1,6 +1,9 @@
 // Розыгрыш для покупателей комплекта (три книги, SAPNUM и академия). Это бонус к покупке.
 // Всё, что меняется вручную, — здесь. После правки нужно закоммитить и задеплоить сайт.
 export const promo = {
+  // Главный приз, ₸. Только для отображения на /promo; условия — в правилах.
+  mainPrize: 5000000,
+
   // 30 поощрительных призов. icon: phone, laptop, tablet, watch, headphones, vacuum, speaker, band, card
   prizes: [
     { ru: "iPhone 17 256 ГБ", kk: "iPhone 17 256 ГБ", count: 1, icon: "phone" },

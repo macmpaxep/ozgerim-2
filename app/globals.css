@@ -1577,15 +1577,11 @@ a:hover .photo img,
 .promo__kicker, .promo__hero .small, .promo__hero .body { color: rgba(255, 255, 255, 0.82); }
 .promo__title { margin-top: 12px; max-width: 16em; font-size: clamp(2.2rem, 6vw, 5rem); line-height: 1.05; }
 .promo__lead { margin-top: 18px; max-width: 30em; }
-.promo__counter { margin-top: 32px; max-width: 640px; padding: 20px; border-radius: 10px; background: rgba(255, 255, 255, 0.08); }
-.promo__bar { height: 12px; margin: 14px 0 10px; border-radius: 6px; background: rgba(255, 255, 255, 0.18); overflow: hidden; }
-.promo__bar span { display: block; height: 100%; border-radius: 6px; background: var(--dot); }
 .promo__actions { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
 .promo__actions .pill { justify-content: center; min-height: 52px; }
 .section--soft .promo__actions .pill { background: #fff; }
 .promo__main { display: flex; flex-direction: column; gap: 20px; padding: 24px; border: 1px solid var(--line); border-radius: 10px; }
 .promo__main .h2, .promo__main .body { margin-top: 10px; }
-.promo__else { margin-top: 14px; font-weight: 700; }
 .promo__subtitle { margin-top: 56px; }
 .promo__prizes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; list-style: none; padding: 0; }
 .promo__prizes li { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 18px; border-radius: 10px; background: var(--soft); overflow-wrap: anywhere; }
@@ -1655,3 +1651,159 @@ a:hover .photo img,
 .admin__list li { padding: 14px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
 .admin__notice { position: sticky; top: 8px; z-index: 5; padding: 14px 16px; border-radius: 8px; background: var(--soft); }
 .admin__notice a { text-decoration: underline; }
+
+/* /promo: редакционная подача. Классы pr-*, чтобы не трогать правила, кабинет и реестр (promo__*). */
+.pr { --serif: var(--font-serif), Georgia, "Times New Roman", serif; overflow-x: clip; }
+.pr-kicker { letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.8rem; }
+.pr-h1, .pr-h2, .pr-main__sum, .pr-main__title, .pr-card__title, .pr-price__now, .pr-steps__no, .pr-dates b {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.pr-h1 { margin-top: 14px; font-size: clamp(2.5rem, 9vw, 5.6rem); line-height: 1.02; text-wrap: balance; }
+.pr-h2 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.06; text-wrap: balance; }
+.pr-sub-h { margin-top: clamp(56px, 8vw, 96px); }
+.pr-lead { margin-top: 20px; max-width: 28em; }
+
+/* кнопки */
+.pr-btn, .pr-ghost {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 56px; padding: 0 28px; border-radius: 8px; font-size: 1rem; font-weight: 500;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+.pr-btn { background: var(--dot); color: #fff; box-shadow: 0 10px 30px -12px rgba(238, 138, 94, 0.7); }
+.pr-btn::after { content: "→"; transition: transform 0.25s ease; }
+.pr-btn:hover { background: #f19a72; transform: translateY(-2px); }
+.pr-btn:hover::after { transform: translateX(4px); }
+.pr-btn:active { transform: translateY(0); }
+.pr-btn--dark { background: var(--ink); box-shadow: none; }
+.pr-btn--dark:hover { background: #24495d; }
+.pr-ghost { color: inherit; border: 1px solid rgba(255, 255, 255, 0.35); }
+.pr-ghost:hover { background: rgba(255, 255, 255, 0.1); }
+.pr-ghost--dark { margin-top: 28px; border-color: rgba(23, 53, 69, 0.3); color: var(--ink); }
+.pr-ghost--dark:hover { background: rgba(23, 53, 69, 0.06); }
+.pr-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; }
+.pr-actions > * { width: 100%; }
+
+/* первый экран */
+.pr-hero { padding-block: 104px 72px; overflow: hidden; }
+.pr-hero__grid { display: grid; gap: 40px; }
+.pr-hero .pr-kicker { color: rgba(255, 255, 255, 0.7); }
+.pr-hero .pr-lead { color: rgba(255, 255, 255, 0.82); }
+.pr-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
+.pr-facts li { padding: 7px 14px; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 999px; font-size: 0.9rem; color: rgba(255, 255, 255, 0.9); }
+.pr-price { display: flex; flex-direction: column; gap: 4px; margin-top: 32px; }
+.pr-price__now { font-size: clamp(3rem, 11vw, 5.4rem); line-height: 1; }
+.pr-price__old { font-size: 1rem; color: rgba(255, 255, 255, 0.78); }
+.pr-books { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; align-items: end; }
+.pr-books li { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; box-shadow: 0 28px 50px -28px rgba(0, 0, 0, 0.7); transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.pr-books li:nth-child(2) { transform: translateY(-7%); }
+.pr-books img { width: 100%; height: 100%; object-fit: cover; }
+.pr-books li:hover { transform: translateY(-10px); }
+.pr-books li:nth-child(2):hover { transform: translateY(calc(-7% - 10px)); }
+
+/* комплект */
+.pr-kit .pr-sub { margin-top: 12px; }
+.pr-cards { display: grid; gap: 40px; margin: clamp(40px, 6vw, 72px) 0 0; padding: 0; list-style: none; }
+.pr-card { display: flex; flex-direction: column; gap: 8px; }
+.pr-card__photo { display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 8px; background: var(--soft); }
+.pr-card__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.pr-card:hover .pr-card__photo img { transform: scale(1.04); }
+.pr-card__no { margin-top: 12px; font-size: 0.85rem; color: var(--text); letter-spacing: 0.08em; }
+.pr-card__title { font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1.12; }
+.pr-card__author { color: var(--ink); }
+.pr-card__link { display: block; margin-top: 8px; font-size: 0.95rem; color: var(--ink); }
+.pr-card__link span[aria-hidden] { display: inline-block; transition: transform 0.25s ease; }
+.pr-card__link:hover span[aria-hidden] { transform: translateX(4px); }
+.pr-card__url { display: block; margin-top: 2px; font-size: 0.8rem; color: var(--text); overflow-wrap: anywhere; }
+.pr-services { display: grid; gap: 16px; margin: 40px 0 0; padding: 0; list-style: none; }
+.pr-service { display: flex; flex-direction: column; gap: 8px; padding: 28px; border-radius: 10px; background: var(--deep); color: #fff; }
+.pr-service .small { color: rgba(255, 255, 255, 0.75); }
+.pr-buy { display: flex; flex-direction: column; gap: 24px; margin-top: 40px; padding: 32px 24px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.pr-buy .pr-price { margin-top: 0; }
+.pr-buy .pr-price__old { color: var(--text); }
+
+/* приз */
+.pr-main { display: flex; flex-direction: column; gap: 10px; padding: 36px 24px; border-radius: 12px; background: var(--deep); color: #fff; }
+.pr-main .small, .pr-main .body { color: rgba(255, 255, 255, 0.82); }
+.pr-main__sum { margin-top: 12px; font-size: clamp(3.2rem, 14vw, 8rem); line-height: 0.95; }
+.pr-main__title { font-size: clamp(1.6rem, 4vw, 2.6rem); line-height: 1.1; }
+.pr-main .body { max-width: 26em; }
+.pr-prizes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 28px 0 0; padding: 0; list-style: none; }
+.pr-prizes li { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 18px; border-radius: 10px; background: #fff; overflow-wrap: anywhere; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.pr-prizes li:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -20px rgba(23, 53, 69, 0.45); }
+.pr-prizes svg { margin-bottom: 14px; color: var(--ink); }
+.pr-prizes__name { line-height: 1.25; }
+.pr-prizes li .small { margin-top: auto; padding-top: 6px; }
+.pr-dates { display: grid; gap: 16px; margin: 40px 0 0; padding: 0; list-style: none; }
+.pr-dates li { display: flex; flex-direction: column; gap: 4px; padding-top: 16px; border-top: 1px solid rgba(23, 53, 69, 0.2); }
+.pr-dates b { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+
+/* как участвовать */
+.pr-steps { display: grid; gap: 28px; margin: 40px 0 0; padding: 0; list-style: none; }
+.pr-steps li { display: flex; flex-direction: column; gap: 8px; padding-top: 20px; border-top: 1px solid var(--line); }
+.pr-steps__no { font-size: clamp(3rem, 8vw, 4.6rem); line-height: 1; color: var(--dot); }
+
+/* доверие */
+.pr-trust__grid { display: grid; gap: 56px; }
+.pr-list { margin: 28px 0 0; padding: 0; list-style: none; }
+.pr-list li { position: relative; padding: 14px 0 14px 28px; border-top: 1px solid rgba(23, 53, 69, 0.16); color: var(--text); line-height: 1.45; font-size: 1rem; }
+.pr-list li::before { content: ""; position: absolute; left: 2px; top: 22px; width: 9px; height: 9px; border-radius: 50%; background: var(--dot); }
+.pr-trust__more { display: grid; gap: 40px; margin-top: 64px; }
+
+/* финал */
+.pr-close { padding-block: clamp(72px, 10vw, 140px); }
+.pr-close .pr-lead { color: rgba(255, 255, 255, 0.82); }
+.pr-meta { margin-top: 36px; font-size: 0.85rem; color: rgba(255, 255, 255, 0.65); }
+.promo ~ .footer { padding-bottom: 96px; }
+
+/* появление при прокрутке: только CSS, без JS; браузеры без поддержки показывают всё сразу */
+@keyframes pr-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .pr-reveal { animation: pr-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pr-btn, .pr-btn::after, .pr-ghost, .pr-books li, .pr-card__photo img, .pr-prizes li, .pr-card__link span { transition: none; }
+}
+
+@media (min-width: 640px) {
+  .pr-actions { flex-direction: row; flex-wrap: wrap; }
+  .pr-actions > * { width: auto; }
+  .pr-prizes { grid-template-columns: repeat(3, 1fr); }
+  .pr-services, .pr-dates, .pr-steps { grid-template-columns: repeat(2, 1fr); }
+  .pr-steps { grid-template-columns: repeat(3, 1fr); }
+  .pr-buy { flex-direction: row; align-items: center; justify-content: space-between; padding-inline: 0; }
+  .pr-cards { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .pr-trust__more { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 861px) {
+  .pr-hero { padding-block: 144px 104px; }
+  .pr-hero__grid { grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: center; }
+  .pr-books { gap: 18px; }
+  .pr-books li:nth-child(2) { transform: translateY(-12%); }
+  .pr-books li:nth-child(2):hover { transform: translateY(calc(-12% - 10px)); }
+  .pr-main { padding: 56px 56px 60px; }
+  .pr-prizes { grid-template-columns: repeat(5, 1fr); }
+  .pr-trust__grid { grid-template-columns: 1fr 1fr; gap: 80px; }
+  .promo ~ .footer { padding-bottom: 0; }
+}
+
+/* мобильный первый экран: книги сразу под заголовком, цена и кнопка следом */
+@media (max-width: 860px) {
+  .pr-hero__grid { display: flex; flex-direction: column; gap: 0; }
+  .pr-hero__text { display: contents; }
+  .pr-kicker, .pr-h1, .pr-hero .pr-lead { order: 1; }
+  .pr-books { order: 2; margin-top: 36px; margin-bottom: 8px; }
+  .pr-facts, .pr-hero .pr-price, .pr-hero .pr-actions { order: 3; }
+}
+
+/* мобильные карточки книг: обложка слева, текст справа */
+@media (max-width: 639px) {
+  .pr-cards { gap: 32px; }
+  .pr-card { display: grid; grid-template-columns: 38% 1fr; column-gap: 18px; align-content: start; }
+  .pr-card > * { grid-column: 2; }
+  .pr-card__photo { grid-column: 1; grid-row: 1 / span 6; }
+  .pr-card__no { margin-top: 0; }
+}
