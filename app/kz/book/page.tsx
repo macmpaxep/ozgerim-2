@@ -51,7 +51,7 @@ export default function BookPageKz() {
                   <BundlePrice lang="kk" suffix={<span>· кітаптарды бүкіл Қазақстан бойынша жеткізу</span>} />
                 </p>
                 <div className="bookhero__cta">
-                  <TrackedLink event="Contact" withValue={false} href={orderUrl} target="_blank" rel="noopener noreferrer" className="pill pill--glass">
+                  <TrackedLink event="InitiateCheckout" href={orderUrl} target="_blank" rel="noopener noreferrer" className="pill pill--glass">
                     Топтаманы 27 000 ₸-ге сатып алу
                   </TrackedLink>
                 </div>
@@ -84,7 +84,7 @@ export default function BookPageKz() {
               <p className="body">Тапсырыс беру үшін бізге WhatsApp-қа жазыңыз.</p>
             </div>
             <div className="buy__pay">
-              <TrackedLink event="Contact" withValue={false} href={orderUrl} target="_blank" rel="noopener noreferrer" className="pill">
+              <TrackedLink event="InitiateCheckout" href={orderUrl} target="_blank" rel="noopener noreferrer" className="pill">
                 Топтаманы 27 000 ₸-ге сатып алу
               </TrackedLink>
             </div>
@@ -120,7 +120,7 @@ export default function BookPageKz() {
             <p className="body">Бізге WhatsApp-қа жазыңыз — топтаманы рәсімдеп береміз.</p>
             <p className="bookend__price"><BundlePrice lang="kk" /></p>
             <div className="bookend__actions">
-              <TrackedLink event="Contact" withValue={false} href={orderUrl} target="_blank" rel="noopener noreferrer" className="pill">
+              <TrackedLink event="InitiateCheckout" href={orderUrl} target="_blank" rel="noopener noreferrer" className="pill">
                 Топтаманы сатып алу
               </TrackedLink>
             </div>
@@ -128,7 +128,7 @@ export default function BookPageKz() {
         </section>
       </main>
       <Footer lang="kk" />
-      <TrackedLink event="Contact" withValue={false} href={orderUrl} target="_blank" rel="noopener noreferrer" className="sticky-cta">
+      <TrackedLink event="InitiateCheckout" href={orderUrl} target="_blank" rel="noopener noreferrer" className="sticky-cta">
         WhatsApp-та топтаманы сатып алу
       </TrackedLink>
     </>

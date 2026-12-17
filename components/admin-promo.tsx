@@ -8,7 +8,7 @@ export type Overview = {
   registry_made_at: string | null;
   registry_count: number;
   participants: { id: number; name: string; phone: string; city: string; code: string; numbers: number[]; friends: number }[];
-  orders: { id: number; name: string; phone: string; qty: number; status: "pending" | "paid" | "refunded"; ref_code: string | null; created_at: string }[];
+  orders: { id: number; name: string; phone: string; qty: number; status: "pending" | "paid" | "refunded"; capi_sent: boolean; ref_code: string | null; created_at: string }[];
 };
 
 const statusText = { pending: "ждёт оплаты", paid: "оплачен", refunded: "отменён" };
@@ -20,6 +20,7 @@ function Notice({ r }: { r: Result }) {
   return (
     <div className="admin__notice" role="status">
       <p>Готово.{r.numbers?.length ? ` ID участника: ${r.numbers.join(", ")}. Промокод: ${r.code}.` : ""}</p>
+      {r.meta ? <p className="small">{r.meta}</p> : null}
       {r.numbers?.length ? (
         <p>
           <a href={`https://wa.me/${r.phone}?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer">
@@ -96,6 +97,7 @@ export function AdminPanel({ data }: { data: Overview }) {
               <p><b>#{o.id} {o.name}</b> · +{o.phone} · комплектов: {o.qty} · {statusText[o.status]}{o.ref_code ? ` · по коду ${o.ref_code}` : ""}</p>
               <div className="admin__row">
                 {o.status === "pending" ? button("confirm", "Подтвердить оплату", { id: o.id }) : null}
+                {o.status === "paid" && !o.capi_sent ? button("capi", "Отправить покупку в Meta", { id: o.id }) : null}
                 {o.status !== "refunded"
                   ? button("refund", o.status === "paid" ? "Возврат" : "Отменить", { id: o.id }, `Отменить заказ #${o.id}? Его ID аннулируются.`)
                   : null}

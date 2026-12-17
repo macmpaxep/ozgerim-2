@@ -36,7 +36,7 @@ export function Book() {
               {book.authorsLine}
             </p>
             <div style={{ marginTop: 32 }}>
-              <TrackedLink event="Contact" withValue={false} href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="pill">
+              <TrackedLink event="InitiateCheckout" href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="pill">
                 Заказать книгу
               </TrackedLink>
             </div>

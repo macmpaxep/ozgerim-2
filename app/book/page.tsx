@@ -50,7 +50,7 @@ export default function BookPage() {
                   <BundlePrice lang="ru" suffix={<span>· доставка книг по всему Казахстану</span>} />
                 </p>
                 <div className="bookhero__cta">
-                  <TrackedLink event="Contact" withValue={false} href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="pill pill--glass">
+                  <TrackedLink event="InitiateCheckout" href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="pill pill--glass">
                     Купить комплект за 27 000 ₸
                   </TrackedLink>
                 </div>
@@ -85,7 +85,7 @@ export default function BookPage() {
             </div>
             <div className="buy__pay">
               <Included />
-              <TrackedLink event="Contact" withValue={false} href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="pill">
+              <TrackedLink event="InitiateCheckout" href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="pill">
                 Купить комплект за 27 000 ₸
               </TrackedLink>
             </div>
@@ -107,7 +107,7 @@ export default function BookPage() {
             <p className="body">Напишите нам в WhatsApp — оформим комплект.</p>
             <p className="bookend__price"><BundlePrice lang="ru" /></p>
             <div className="bookend__actions">
-              <TrackedLink event="Contact" withValue={false} href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="pill">
+              <TrackedLink event="InitiateCheckout" href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="pill">
                 Купить комплект
               </TrackedLink>
             </div>
@@ -115,7 +115,7 @@ export default function BookPage() {
         </section>
       </main>
       <Footer />
-      <TrackedLink event="Contact" withValue={false} href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="sticky-cta">
+      <TrackedLink event="InitiateCheckout" href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="sticky-cta">
         Купить комплект в WhatsApp
       </TrackedLink>
     </>

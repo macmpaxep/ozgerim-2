@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { Gift, Globe, MessageCircle, Percent, Users } from "lucide-react";
 import { bonuses } from "@/config/bonuses";
-import { track } from "@/lib/pixel";
+import { bookValue, track } from "@/lib/pixel";
 
 const { texts } = bonuses;
 
@@ -64,7 +64,10 @@ export function BookBonuses({
         target="_blank"
         rel="noopener noreferrer"
         className="pill pill--glass"
-        onClick={() => track("Contact", { content_name: title })}
+        onClick={() => {
+          if (/комплект|топтама/i.test(button)) track("InitiateCheckout", bookValue());
+          track("Contact");
+        }}
       >
         {button}
       </a>

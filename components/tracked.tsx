@@ -16,22 +16,19 @@ export function TrackedLink({
     <a
       {...props}
       onClick={(e) => {
-        track(event, withValue ? { ...bookValue(), content_name: "Тетрадь в клетку" } : undefined);
+        track(event, withValue ? bookValue() : undefined);
+        // нажатие «Купить» открывает WhatsApp: это и начало оформления, и обращение
+        if (event === "InitiateCheckout") track("Contact");
         onClick?.(e);
       }}
     />
   );
 }
 
-// Отправляет ViewContent при открытии страницы книги.
+// Отправляет ViewContent при открытии страницы комплекта (/book, /promo и их kz-версий).
 export function TrackBookView() {
   useEffect(() => {
-    track("ViewContent", {
-      ...bookValue(),
-      content_name: "Тетрадь в клетку",
-      content_type: "product",
-      content_ids: ["tetrad-v-kletku"],
-    });
+    track("ViewContent", bookValue());
   }, []);
   return null;
 }

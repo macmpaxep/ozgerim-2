@@ -3,12 +3,20 @@ export const META_PIXEL_ID = "1846697113191453";
 
 import { currentPrice } from "./offer";
 
-// Цена комплекта уходит в события как ценность конверсии.
+// Один и тот же набор параметров для ViewContent, InitiateCheckout и серверного Purchase.
+// Личных данных здесь нет.
 export function bookValue() {
-  return { value: currentPrice(), currency: "KZT" } as const;
+  return {
+    value: currentPrice(),
+    currency: "KZT",
+    content_name: "Комплект: 3 книги + SAPNUM + академия",
+    content_type: "product",
+    content_ids: ["komplekt-27000"],
+    num_items: 1,
+  } as const;
 }
 
-type FbqParams = Record<string, string | number | boolean | string[]>;
+type FbqParams = Record<string, string | number | boolean | readonly string[]>;
 
 declare global {
   interface Window {
@@ -26,7 +34,7 @@ export function track(event: string, params?: FbqParams, attempt = 0) {
     return;
   }
   try {
-    if (params) window.fbq("track", event, params);
+    if (params) window.fbq("track", event, { ...params });
     else window.fbq("track", event);
   } catch {
     /* молча игнорируем: аналитика не должна ломать страницу */

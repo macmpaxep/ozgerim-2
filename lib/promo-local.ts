@@ -11,7 +11,7 @@ const DIR = process.env.PROMO_DATA_DIR || path.join(homedir(), "OzgerimData");
 const FILE = path.join(DIR, "promo.json");
 
 type Participant = { id: number; phone: string; name: string; city: string; code: string };
-type Order = { id: number; participant: number; qty: number; ref: number | null; status: "pending" | "paid" | "refunded"; created_at: string; paid_at: string | null };
+type Order = { id: number; participant: number; qty: number; ref: number | null; status: "pending" | "paid" | "refunded"; capi_sent_at?: string | null; created_at: string; paid_at: string | null };
 type Num = { number: number; participant: number; order: number; kind: "book" | "ref"; friend: number | null; void: boolean };
 type Db = {
   participants: Participant[];
@@ -95,7 +95,7 @@ function confirm(db: Db, id: number): Result {
   }
   grantRef(db, o);
   const p = db.participants.find((x) => x.id === o.participant)!;
-  return { ok: true, numbers, phone: p.phone, code: p.code };
+  return { ok: true, numbers, phone: p.phone, code: p.code, order: { id: o.id, qty: o.qty } };
 }
 
 export function addOrder(input: { name: string; phone: string; city: string; qty: number; ref: string; paid: boolean }) {
@@ -120,6 +120,21 @@ export function addOrder(input: { name: string; phone: string; city: string; qty
 }
 
 export const confirmOrder = (id: number) => change((db) => confirm(db, id));
+
+// Данные оплаченного заказа для отправки покупки в Meta.
+export async function paidOrderForCapi(id: number) {
+  const db = await load();
+  const o = db.orders.find((x) => x.id === id);
+  const p = o && db.participants.find((x) => x.id === o.participant);
+  return o && p && o.status === "paid" ? { id: o.id, qty: o.qty, phone: p.phone, sent: !!o.capi_sent_at } : null;
+}
+
+export const markCapiSent = (id: number) =>
+  change((db) => {
+    const o = db.orders.find((x) => x.id === id);
+    if (o) o.capi_sent_at = new Date().toISOString();
+    return { ok: true };
+  });
 
 export function refundOrder(id: number) {
   return change((db) => {
@@ -166,6 +181,7 @@ export async function overview(): Promise<Overview> {
       phone: byId.get(o.participant)!.phone,
       qty: o.qty,
       status: o.status,
+      capi_sent: !!o.capi_sent_at,
       ref_code: o.ref ? byId.get(o.ref)!.code : null,
       created_at: o.created_at,
     })),

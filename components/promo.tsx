@@ -11,6 +11,7 @@ import { booksAuthorKz, getCatalogBookKz, tetradKz } from "@/lib/books-kz";
 import { BUNDLE_PRICE, BUNDLE_SEPARATE_FROM, formatTenge } from "@/lib/offer";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { TrackBookView } from "@/components/tracked";
 
 type Lang = "ru" | "kk";
 
@@ -168,6 +169,7 @@ export function PromoPage({ lang = "ru" }: { lang?: Lang }) {
 
   return (
     <>
+      <TrackBookView />
       <Header lang={lang} />
       <main id="main" lang={lang} className={`${serif.variable} promo pr`}>
         <section className="section--deep pr-hero">

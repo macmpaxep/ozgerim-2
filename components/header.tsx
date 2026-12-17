@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import { track } from "@/lib/pixel";
+import { bookValue, track } from "@/lib/pixel";
 
 const links = [
   { href: "/#directions", label: "Направления" },
@@ -46,7 +46,10 @@ export function Header({ action, lang = "ru" }: { action?: { href: string; label
               {...(action.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className="pill pill--glass"
               onClick={() => {
-                if (action.href.includes("wa.me")) track("Contact");
+                if (action.href.includes("wa.me")) {
+                  if (/комплект|топтама/i.test(action.label)) track("InitiateCheckout", bookValue());
+                  track("Contact");
+                }
               }}
             >
               {action.label}
