@@ -26,7 +26,7 @@ export function LoginForm() {
 }
 
 // Картинка 1080×1920 для сторис.
-function drawStory(code: string, counter: string, font: string): HTMLCanvasElement {
+function drawStory(code: string, font: string): HTMLCanvasElement {
   const c = document.createElement("canvas");
   c.width = 1080;
   c.height = 1920;
@@ -52,15 +52,15 @@ function drawStory(code: string, counter: string, font: string): HTMLCanvasEleme
   };
 
   write("özgerim", 160, 64, "#fff", 500);
-  write("Я участвую в розыгрыше квартиры от ÖZGERIM", 420, 96, "#fff");
+  write("Я участвую в розыгрыше 5 000 000 ₸ от ÖZGERIM", 420, 96, "#fff");
   write("Мой код", 1000, 48, "rgba(255,255,255,0.75)");
   write(code, 1070, 190, "#ee8a5e", 500);
-  write(counter.replace(/ /g, " "), 1420, 52, "#fff");
+  write("Три книги, SAPNUM и академия — 27 000 ₸", 1420, 52, "#fff");
   write("ozgerim.com/promo", 1700, 44, "rgba(255,255,255,0.75)");
   return c;
 }
 
-export function ShareTools({ code, link, counter }: { code: string; link: string; counter: string }) {
+export function ShareTools({ code, link }: { code: string; link: string }) {
   const [copied, setCopied] = useState(false);
   const file = useRef<File | null>(null);
   const [ready, setReady] = useState(false);
@@ -69,7 +69,7 @@ export function ShareTools({ code, link, counter }: { code: string; link: string
   useEffect(() => {
     let alive = true;
     document.fonts.ready.then(() => {
-      drawStory(code, counter, getComputedStyle(document.body).fontFamily).toBlob((blob) => {
+      drawStory(code, getComputedStyle(document.body).fontFamily).toBlob((blob) => {
         if (!blob || !alive) return;
         file.current = new File([blob], `ozgerim-${code}.png`, { type: "image/png" });
         setReady(true);
@@ -78,7 +78,7 @@ export function ShareTools({ code, link, counter }: { code: string; link: string
     return () => {
       alive = false;
     };
-  }, [code, counter]);
+  }, [code]);
 
   async function share() {
     const f = file.current;

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { book, bookNewEra, bookOrderUrl, company } from "@/lib/data";
 import { BookBonuses } from "@/components/book-bonuses";
 import { Included, Sapnum } from "@/components/sapnum";
-import { OfferPrice } from "@/components/book-offer";
+import { BundlePrice } from "@/components/book-offer";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Questions } from "@/components/book";
@@ -12,12 +12,12 @@ import { FounderShort } from "@/components/founder-short";
 import { Press } from "@/components/press";
 import { TrackBookView, TrackedLink } from "@/components/tracked";
 
-const title = "Книга «Тетрадь в клетку» — Айбар Абилов и Каныш Абилов";
+const title = "Три книги, SAPNUM и академия — 27 000 ₸";
 const description =
-  "Роман-дневник казахского бизнесмена Каныша Рахмановича: от мешка сахара в 1992-м до международного бизнеса. Основано на реальных событиях.";
+  "Комплект за 27 000 ₸: «Тетрадь в клетку» (роман, который дядя и племянник Абиловы написали вместе), «Бог и ментальность бизнесмена», «Код денег номадов», год размещения компании на SAPNUM и год в академии SAPNUM.";
 
 export const metadata: Metadata = {
-  title: "Книга «Тетрадь в клетку»",
+  title: "Комплект: три книги, SAPNUM и академия",
   description,
   alternates: { canonical: `${company.site}/book` },
   openGraph: {
@@ -26,44 +26,45 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ru_RU",
     url: `${company.site}/book`,
-    images: [{ url: "/images/tetrad-mockup-v2.jpg", width: 928, height: 1152, alt: "Книга «Тетрадь в клетку»" }],
+    images: [{ url: "/images/tetrad-mockup-v2.jpg", width: 928, height: 1152, alt: "Комплект: книга «Тетрадь в клетку», SAPNUM и академия" }],
   },
 };
 
 export default function BookPage() {
   return (
     <>
-      <Header action={{ href: bookOrderUrl, label: "Заказать книгу" }} />
+      <Header action={{ href: bookOrderUrl, label: "Купить комплект" }} />
       <TrackBookView />
       <main id="main" className="bookpage">
         <section className="bookhero">
           <div className="wrap">
             <div className="bookhero__grid">
               <div data-enter>
-                <p className="small bookhero__kicker">Роман-дневник · Издательство Özgerim</p>
-                <h1 className="h1">Тетрадь в клетку</h1>
-                <p className="body bookhero__lead">{book.subtitle}</p>
-                <p className="small bookhero__note">{book.note}</p>
-                <p className="small bookhero__note">Авторы: {book.authors}</p>
+                <p className="small bookhero__kicker">Комплект · Издательство Özgerim</p>
+                <h1 className="h1">Три книги, SAPNUM и академия</h1>
+                <p className="body bookhero__lead">
+                  Три книги: «Тетрадь в клетку», «Бог и ментальность бизнесмена» и «Код денег номадов». Год размещения вашей компании на SAPNUM и год в академии SAPNUM.
+                </p>
+                <p className="small bookhero__note">{book.authorsLine}</p>
                 <p className="bookhero__price">
-                  <OfferPrice tetrad lang="ru" suffix={<span>· доставка по всему Казахстану</span>} />
+                  <BundlePrice lang="ru" suffix={<span>· доставка книг по всему Казахстану</span>} />
                 </p>
                 <div className="bookhero__cta">
                   <TrackedLink event="Contact" withValue={false} href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="pill pill--glass">
-                    Заказать книгу
+                    Купить комплект за 27 000 ₸
                   </TrackedLink>
-                  <Link href="/promo" className="pill pill--glass">
-                    Розыгрыш квартиры в Астане
-                  </Link>
                 </div>
-                <BookBonuses title={book.title} subtitle="Эти бонусы получает каждый покупатель." first="Доступ к платформе SAPNUM: обучение для начинающих или год размещения для действующего бизнеса." />
+                <p className="small bookhero__note">
+                  Среди покупателей — 5 000 000 ₸ на первый взнос за квартиру и 30 призов. Правила: <Link href="/promo">ozgerim.com/promo</Link>
+                </p>
+                <BookBonuses title={book.title} heading="Что вы получите вместе с комплектом" button="Купить комплект в WhatsApp" message="Здравствуйте! Хочу купить комплект за 27 000 ₸ (три книги, SAPNUM и академия). Расскажите, пожалуйста, про бонусы." subtitle="Эти бонусы получает каждый покупатель." first="В комплекте: год размещения компании на SAPNUM и год в академии SAPNUM." />
               </div>
               <div className="photo bookhero__photo bookhero__photo--cover bookhero__photo--mock" data-enter>
                 <Image
                   src="/images/tetrad-mockup-v2.jpg"
                   width={928}
                   height={1152}
-                  alt="Обложка книги «Тетрадь в клетку» — Айбар Абилов и Каныш Абилов"
+                  alt="Обложка книги «Тетрадь в клетку» из комплекта — Айбар Абилов и Каныш Абилов"
                   priority
                   sizes="(max-width: 860px) 340px, 480px"
                 />
@@ -77,15 +78,15 @@ export default function BookPage() {
         <section id="buy" className="section section--soft">
           <div className="wrap buy">
             <div className="buy__head">
-              <h2 className="h2">Как купить книгу</h2>
-              <p className="buy__price"><OfferPrice tetrad lang="ru" /></p>
-              <p className="body">Доставка по всему Казахстану.</p>
+              <h2 className="h2">Как купить комплект</h2>
+              <p className="buy__price"><BundlePrice lang="ru" /></p>
+              <p className="body">Доставка книг по всему Казахстану.</p>
               <p className="body">Чтобы заказать, напишите нам в WhatsApp.</p>
             </div>
             <div className="buy__pay">
               <Included />
               <TrackedLink event="Contact" withValue={false} href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="pill">
-                Заказать книгу
+                Купить комплект за 27 000 ₸
               </TrackedLink>
             </div>
           </div>
@@ -102,12 +103,12 @@ export default function BookPage() {
 
         <section className="section section--deep">
           <div className="wrap bookend">
-            <h2 className="h2">Хотите прочитать «Тетрадь в клетку»?</h2>
-            <p className="body">Напишите нам в WhatsApp — подскажем, как купить книгу.</p>
-            <p className="bookend__price"><OfferPrice tetrad lang="ru" /></p>
+            <h2 className="h2">Три книги, SAPNUM и академия — 27 000 ₸</h2>
+            <p className="body">Напишите нам в WhatsApp — оформим комплект.</p>
+            <p className="bookend__price"><BundlePrice lang="ru" /></p>
             <div className="bookend__actions">
               <TrackedLink event="Contact" withValue={false} href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="pill">
-                Заказать книгу
+                Купить комплект
               </TrackedLink>
             </div>
           </div>
@@ -115,7 +116,7 @@ export default function BookPage() {
       </main>
       <Footer />
       <TrackedLink event="Contact" withValue={false} href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="sticky-cta">
-        Заказать книгу в WhatsApp
+        Купить комплект в WhatsApp
       </TrackedLink>
     </>
   );

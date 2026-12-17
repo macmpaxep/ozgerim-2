@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { company } from "@/lib/data";
 import { PromoPage } from "@/components/promo";
 
-const title = "Розыгрыш квартиры в Астане";
-const description = "Купите книгу «Тетрадь в клетку» и участвуйте в розыгрыше: квартира на левом берегу Астаны и ещё 30 призов.";
+const title = "Три книги, SAPNUM и академия — 27 000 ₸";
+const description = "Комплект за 27 000 ₸: три книги, год размещения компании на SAPNUM и год в академии SAPNUM. Бонус для покупателей: 5 000 000 ₸ на первый взнос за свою квартиру и ещё 30 призов.";
 
 export const metadata: Metadata = {
   title,

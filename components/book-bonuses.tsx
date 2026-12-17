@@ -18,7 +18,21 @@ const dayMonth = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long
 );
 const fullDate = `${dayMonth} ${bonuses.endDate.slice(0, 4)} года`;
 
-export function BookBonuses({ title, first, subtitle = texts.subtitle }: { title: string; first?: string; subtitle?: string }) {
+export function BookBonuses({
+  title,
+  first,
+  subtitle = texts.subtitle,
+  heading = texts.title,
+  button = texts.button,
+  message = texts.message.replace("{title}", title),
+}: {
+  title: string;
+  first?: string;
+  subtitle?: string;
+  heading?: string;
+  button?: string;
+  message?: string;
+}) {
   const answer = useAnswerActive();
 
   const items = [
@@ -31,11 +45,11 @@ export function BookBonuses({ title, first, subtitle = texts.subtitle }: { title
 
   if (items.length === 0) return null;
 
-  const url = `https://wa.me/${bonuses.whatsapp}?text=${encodeURIComponent(texts.message.replace("{title}", title))}`;
+  const url = `https://wa.me/${bonuses.whatsapp}?text=${encodeURIComponent(message)}`;
 
   return (
-    <aside className="bonuses" aria-label={texts.title}>
-      <h2 className="h3">{texts.title}</h2>
+    <aside className="bonuses" aria-label={heading}>
+      <h2 className="h3">{heading}</h2>
       <p className="small bonuses__lead">{subtitle}</p>
       <ul>
         {items.map(({ Icon, text }) => (
@@ -52,7 +66,7 @@ export function BookBonuses({ title, first, subtitle = texts.subtitle }: { title
         className="pill pill--glass"
         onClick={() => track("Contact", { content_name: title })}
       >
-        {texts.button}
+        {button}
       </a>
     </aside>
   );

@@ -1638,6 +1638,9 @@ a:hover .photo img,
 .cab__share .pill, .field-form > .pill { justify-content: center; min-height: 52px; border: 0; cursor: pointer; }
 .cab__link { overflow-wrap: anywhere; color: var(--text); }
 .cab__registry { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; list-style: none; padding: 0; }
+.cab__table { width: 100%; max-width: 480px; border-collapse: collapse; }
+.cab__table th, .cab__table td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+.cab__table th { font-weight: 600; }
 .field-form { display: flex; flex-direction: column; gap: 14px; }
 .field-form label { display: flex; flex-direction: column; gap: 6px; font-size: 0.95rem; }
 .field-form input, .admin__row input, .admin__search { min-height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; font: inherit; color: var(--ink); background: #fff; }

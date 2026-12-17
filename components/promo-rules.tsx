@@ -4,8 +4,8 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 
 const t = {
-  ru: { title: "Правила рекламной акции «Розыгрыш ÖZGERIM»", toc: "Разделы", back: "← К розыгрышу", href: "/promo", pcs: "шт." },
-  kk: { title: "«ÖZGERIM ұтыс ойыны» жарнамалық акциясының ережелері", toc: "Бөлімдер", back: "← Ұтыс ойынына", href: "/kz/promo", pcs: "дана" },
+  ru: { title: "Правила рекламной акции «Розыгрыш ÖZGERIM»", toc: "Разделы", back: "← К розыгрышу", href: "/promo" },
+  kk: { title: "«ÖZGERIM ұтыс ойыны» жарнамалық акциясының ережелері", toc: "Бөлімдер", back: "← Ұтыс ойынына", href: "/kz/promo" },
 };
 
 export function PromoRules({ lang = "ru" }: { lang?: "ru" | "kk" }) {
@@ -32,14 +32,6 @@ export function PromoRules({ lang = "ru" }: { lang?: "ru" | "kk" }) {
                 <section key={r.title} id={`p${i + 1}`}>
                   <h2 className="h3">{r.title}</h2>
                   <p>{r.text}</p>
-                  {/* в разделе «Призы» есть ссылка на «список на этой странице» */}
-                  {i === 5 && (
-                    <ul>
-                      {promo.prizes.map((p) => (
-                        <li key={p.ru}>{p[lang]} — {p.count} {l.pcs}</li>
-                      ))}
-                    </ul>
-                  )}
                 </section>
               ))}
             </div>

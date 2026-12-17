@@ -3,7 +3,7 @@ import { company } from "@/lib/data";
 import { PromoRules } from "@/components/promo-rules";
 
 export const metadata: Metadata = {
-  title: "Правила розыгрыша",
+  title: "Правила акции «Розыгрыш ÖZGERIM»",
   alternates: { canonical: `${company.site}/promo/rules` },
 };
 

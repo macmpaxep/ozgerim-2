@@ -3,10 +3,9 @@
 export const PRICE_REGULAR = 10000;
 export const PRICE_SALE = 6000;
 export const DISCOUNT_PERCENT = Math.round((1 - PRICE_SALE / PRICE_REGULAR) * 100); // 40
-// У «Тетради в клетку» своя цена: 15 000 ₸ без скидки. Чтобы вернуть скидку,
-// поставьте TETRAD_PRICE_SALE меньше обычной цены.
-export const TETRAD_PRICE_REGULAR = 15000;
-export const TETRAD_PRICE_SALE: number = 15000;
+// Комплект: три книги, год размещения компании на SAPNUM и год в академии SAPNUM. Один вариант, без тарифов.
+export const BUNDLE_PRICE = 27000;
+export const BUNDLE_SEPARATE_FROM = 600000;
 export const PROMO_END = Date.parse("2026-12-31T23:59:59+05:00");
 
 // Сколько секунд осталось до конца акции (0 и меньше — акция закончилась).
@@ -14,9 +13,9 @@ export function secondsLeft(): number {
   return Math.floor((PROMO_END - Date.now()) / 1000);
 }
 
-// Цена «Тетради в клетку» — уходит в события Meta Pixel.
+// Цена комплекта — уходит в события Meta Pixel.
 export function currentPrice(): number {
-  return secondsLeft() > 0 ? TETRAD_PRICE_SALE : TETRAD_PRICE_REGULAR;
+  return BUNDLE_PRICE;
 }
 
 export function formatTenge(n: number): string {

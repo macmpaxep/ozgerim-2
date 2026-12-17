@@ -2,89 +2,109 @@ import Link from "next/link";
 import { Activity, Bot, Building2, CreditCard, Headphones, Laptop, Smartphone, Speaker, Tablet, Watch } from "lucide-react";
 import { promo } from "@/config/promo";
 import registry from "@/config/registry.json";
-import { publicStats } from "@/lib/promo-db";
-import { leftText } from "@/lib/promo-text";
+import rankingData from "@/config/ranking.json";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 
 type Lang = "ru" | "kk";
 
+const ranking = rankingData as { name: string; friends: number }[];
+
 const icons = { phone: Smartphone, laptop: Laptop, tablet: Tablet, watch: Watch, headphones: Headphones, vacuum: Bot, speaker: Speaker, band: Activity, card: CreditCard };
 
 const content = {
   ru: {
-    kicker: "Айбар Абилов · ÖZGERIM",
-    title: "Купи книгу — участвуй в розыгрыше квартиры в Астане",
-    lead: "Книга «Тетрадь в клетку». В пакете: книга, год SAPNUM и доступ в академию.",
-    buy: "Купить книгу",
+    kicker: "ÖZGERIM",
+    title: "Три книги, SAPNUM и академия — 27 000 ₸",
+    lead: "Бонус для покупателей: 5 000 000 ₸ на первый взнос за свою квартиру и ещё 30 призов",
+    buy: "Купить комплект",
     bookHref: "/book",
+    kitTitle: "Комплект за 27 000 ₸",
+    kitSeparate: "по отдельности — от 600 000 ₸",
+    kit: [
+      { title: "«Тетрадь в клетку»", text: "Роман, который дядя и племянник Абиловы написали вместе." },
+      { title: "«Бог и ментальность бизнесмена»", text: "Айбар Абилов.", href: "/books/god-and-businessman", link: "ozgerim.com/books/god-and-businessman" },
+      { title: "«Код денег номадов»", text: "Айбар Абилов.", href: "/books/nomad-money-code", link: "ozgerim.com/books/nomad-money-code" },
+      { title: "Год размещения компании на SAPNUM", text: "Профиль вашей компании на международной платформе." },
+      { title: "Год в академии SAPNUM", text: "Обучение бизнесу по методике Айбара Абилова." },
+    ],
+    bonusKicker: "Бонус для покупателей",
     mainKicker: "Главный приз",
-    mainTitle: "1-комнатная квартира от 35 м² на левом берегу Астаны",
-    mainText: "Есиль или Нура, с ремонтом, без обременений. Разыгрывается при продаже 5 000 книг до 01.05.2027.",
-    mainElse: "Если порог не набран — запасной главный приз 1 200 000 ₸.",
+    mainTitle: "5 000 000 ₸ на покупку жилья",
+    mainText: "Первый взнос за свою квартиру. Деньги перечисляются на банковский счёт победителя.",
     prizesTitle: "30 поощрительных призов",
     pcs: "шт.",
     datesTitle: "Даты",
-    dates: [["до 01.05.2027", "Покупки"], ["12.05.2027", "Розыгрыш мелких призов"], ["12.05.2027", "Розыгрыш главного приза"]],
+    dates: [["до 01.05.2027", "Покупки"], ["12.05.2027", "Розыгрыш в прямом эфире"]],
     howTitle: "Как участвовать",
     steps: [
-      { title: "Купи книгу", text: "Каждый оплаченный заказ даёт номер участника: 3 книги — 3 номера." },
-      { title: "Получи личный промокод", text: "Менеджер пришлёт его в WhatsApp после оплаты." },
-      { title: "Пригласи друзей", text: "Каждый друг, купивший по твоему коду, даёт тебе ещё один номер." },
+      { title: "Купите комплект", text: "Один оплаченный комплект — один ID участника (идентификатор, который присваивается оплаченному заказу). 2 комплекта — 2 ID." },
+      { title: "Получите личный промокод", text: "Менеджер пришлёт его и ссылку для друзей после оплаты." },
+      { title: "Пригласите друзей", text: "+1 ID за каждого друга с оплаченным заказом. Топ-10 пригласивших (от 3 покупок) получают AirPods 4." },
     ],
-    fairTitle: "Честность",
+    fairTitle: "Прозрачность",
     fair: [
-      "Розыгрыш идёт в прямом эфире Instagram @ozgerim_, победителей выбирает независимый генератор случайных чисел.",
-      "До эфира публикуется нотариально заверенный реестр: номер участника и последние 4 цифры телефона.",
+      "До эфира публикуется реестр: ID участника и последние 4 цифры телефона.",
+      "Розыгрыш идёт в прямом эфире Instagram @ozgerim_ с записью. Победителей выбирает независимый генератор случайных чисел.",
+      "Вручение призов снимаем на видео и публикуем.",
     ],
     registry: "Реестр участников",
+    rankingTitle: "Рейтинг приглашений",
+    rankingUnit: "друзей с оплаченным комплектом",
+    rankingNote: "Топ-10 пригласивших (от 3 покупок) получают AirPods 4.",
     winnersTitle: "Победители",
-    winnersEmpty: "Имена появятся после розыгрыша 12 мая 2027 года.",
     rules: "Правила акции",
     rulesHref: "/promo/rules",
-    meta: "Акция не организована и не спонсируется Meta Platforms, Inc. (Instagram, Facebook).",
-    questions: "Вопросы:",
+    meta: "Instagram и Meta не являются организаторами акции.",
   },
   kk: {
-    kicker: "Айбар Әбілов · ÖZGERIM",
-    title: "Кітап сатып ал — Астанадағы пәтер ұтысына қатыс",
-    lead: "«Торкөз дәптер» кітабы. Топтамада: кітап, SAPNUM-ға бір жыл және академияға қолжетімділік.",
-    buy: "Кітап сатып алу",
+    kicker: "ÖZGERIM",
+    title: "Үш кітап, SAPNUM және академия — 27 000 ₸",
+    lead: "Сатып алушыларға бонус: өз пәтеріңіздің алғашқы жарнасына 5 000 000 ₸ және тағы 30 жүлде",
+    buy: "Топтаманы сатып алу",
     bookHref: "/kz/book",
+    kitTitle: "Топтама — 27 000 ₸",
+    kitSeparate: "бөлек — 600 000 ₸-ден бастап",
+    kit: [
+      { title: "«Торкөз дәптер»", text: "Қаныш Әбілов пен Айбар Әбілов бірге жазған роман." },
+      { title: "«Құдай және кәсіпкердің менталитеті»", text: "Айбар Әбілов.", href: "/kz/books/god-and-businessman", link: "ozgerim.com/kz/books/god-and-businessman" },
+      { title: "«Көшпенділердің ақша коды»", text: "Айбар Әбілов.", href: "/kz/books/nomad-money-code", link: "ozgerim.com/kz/books/nomad-money-code" },
+      { title: "Компанияның SAPNUM-да бір жыл орналасуы", text: "Компанияңыздың халықаралық платформадағы профилі." },
+      { title: "SAPNUM академиясында бір жыл", text: "Айбар Әбіловтің әдістемесі бойынша бизнесті оқыту." },
+    ],
+    bonusKicker: "Сатып алушыларға бонус",
     mainKicker: "Бас жүлде",
-    mainTitle: "Астананың сол жағалауындағы ауданы 35 м²-ден басталатын бір бөлмелі пәтер",
-    mainText: "Есіл немесе Нұра ауданы, жөндеуі бар, ауыртпалықсыз. 01.05.2027 дейін 5 000 кітап сатылса, ойнатылады.",
-    mainElse: "Межеге жетпесе — қосымша бас жүлде 1 200 000 ₸.",
-    prizesTitle: "30 ынталандыру жүлдесі",
+    mainTitle: "Тұрғын үй сатып алуға 5 000 000 ₸",
+    mainText: "Өз пәтеріңіздің алғашқы жарнасы. Ақша жеңімпаздың банк шотына аударылады.",
+    prizesTitle: "30 көтермелеу жүлдесі",
     pcs: "дана",
     datesTitle: "Мерзімдер",
-    dates: [["01.05.2027 дейін", "Сатып алу"], ["12.05.2027", "Ұсақ жүлделер ойыны"], ["12.05.2027", "Бас жүлде ойыны"]],
+    dates: [["01.05.2027 дейін", "Сатып алу"], ["12.05.2027", "Тікелей эфирдегі ойын"]],
     howTitle: "Қалай қатысуға болады",
     steps: [
-      { title: "Кітап сатып ал", text: "Төленген әр тапсырыс қатысушы нөмірін береді: 3 кітап — 3 нөмір." },
-      { title: "Жеке промокод ал", text: "Төлемнен кейін оны менеджер WhatsApp арқылы жібереді." },
-      { title: "Достарыңды шақыр", text: "Сенің кодыңмен кітап алған әр дос саған тағы бір нөмір қосады." },
+      { title: "Топтаманы сатып алыңыз", text: "Төленген бір топтама — бір қатысушы ID (төленген тапсырысқа берілетін идентификатор). 2 топтама — 2 ID." },
+      { title: "Жеке промокод алыңыз", text: "Төлемнен кейін оны және достарға арналған сілтемені менеджер жібереді." },
+      { title: "Достарыңызды шақырыңыз", text: "Төленген тапсырысы бар әр дос үшін +1 ID. Ең көп шақырған 10 адам (кемінде 3 сатып алу) AirPods 4 алады." },
     ],
-    fairTitle: "Әділдік",
+    fairTitle: "Ашықтық",
     fair: [
-      "Ұтыс ойыны Instagram @ozgerim_ тікелей эфирінде өтеді, жеңімпаздарды тәуелсіз кездейсоқ сандар генераторы таңдайды.",
-      "Эфирге дейін нотариалды түрде куәландырылған тізілім жарияланады: қатысушы нөмірі және телефонның соңғы 4 цифры.",
+      "Эфирге дейін тізілім жарияланады: қатысушы ID және телефонның соңғы 4 цифры.",
+      "Ойын Instagram @ozgerim_ тікелей эфирінде жазбамен өтеді. Жеңімпаздарды тәуелсіз кездейсоқ сандар генераторы таңдайды.",
+      "Жүлдені тапсыруды бейнеге түсіріп, жариялаймыз.",
     ],
     registry: "Қатысушылар тізілімі",
+    rankingTitle: "Шақырулар рейтингі",
+    rankingUnit: "төленген топтамасы бар дос",
+    rankingNote: "Ең көп шақырған 10 адам (кемінде 3 сатып алу) AirPods 4 алады.",
     winnersTitle: "Жеңімпаздар",
-    winnersEmpty: "Есімдер 2027 жылғы 12 мамырдағы ойыннан кейін шығады.",
     rules: "Акция ережелері",
     rulesHref: "/kz/promo/rules",
-    meta: "Акцияны Meta Platforms, Inc. (Instagram, Facebook) ұйымдастырмайды және демеушілік етпейді.",
-    questions: "Сұрақтар:",
+    meta: "Instagram мен Meta акцияның ұйымдастырушылары емес.",
   },
 };
 
-export async function PromoPage({ lang = "ru" }: { lang?: Lang }) {
+export function PromoPage({ lang = "ru" }: { lang?: Lang }) {
   const t = content[lang];
-  const stats = await publicStats();
-  const sold = stats?.sold;
-  const percent = Math.min(100, ((sold ?? 0) / promo.goal) * 100);
 
   return (
     <>
@@ -95,16 +115,6 @@ export async function PromoPage({ lang = "ru" }: { lang?: Lang }) {
             <p className="small promo__kicker">{t.kicker}</p>
             <h1 className="h1 promo__title">{t.title}</h1>
             <p className="body promo__lead">{t.lead}</p>
-
-            {sold !== undefined && (
-              <div className="promo__counter">
-                <p className="h3">{leftText(lang, sold)}</p>
-                <div className="promo__bar" role="progressbar" aria-label={leftText(lang, sold)} aria-valuemin={0} aria-valuemax={promo.goal} aria-valuenow={Math.min(sold, promo.goal)}>
-                  <span style={{ width: `${percent}%` }} />
-                </div>
-              </div>
-            )}
-
             <div className="promo__actions">
               <Link href={t.bookHref} className="pill">{t.buy}</Link>
             </div>
@@ -113,13 +123,35 @@ export async function PromoPage({ lang = "ru" }: { lang?: Lang }) {
 
         <section className="section">
           <div className="wrap">
+            <h2 className="h2">{t.kitTitle}</h2>
+            <p className="body promo__gap">{t.kitSeparate}</p>
+            <ul className="promo__fair">
+              {t.kit.map((k) => (
+                <li key={k.title} className="small">
+                  <b>{k.title}</b> {k.text}
+                  {k.href ? (
+                    <>
+                      {" "}
+                      <Link href={k.href}>{k.link}</Link>
+                    </>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+            <div className="promo__actions">
+              <Link href={t.bookHref} className="pill">{t.buy}</Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="section section--soft">
+          <div className="wrap">
             <article className="promo__main">
               <Building2 size={40} strokeWidth={1.25} aria-hidden />
               <div>
-                <p className="small">{t.mainKicker}</p>
+                <p className="small">{t.bonusKicker} · {t.mainKicker}</p>
                 <h2 className="h2">{t.mainTitle}</h2>
                 <p className="body">{t.mainText}</p>
-                <p className="promo__else">{t.mainElse}</p>
               </div>
             </article>
 
@@ -149,7 +181,7 @@ export async function PromoPage({ lang = "ru" }: { lang?: Lang }) {
           </div>
         </section>
 
-        <section className="section section--soft">
+        <section className="section">
           <div className="wrap">
             <h2 className="h2">{t.howTitle}</h2>
             <ol className="promo__steps">
@@ -161,13 +193,10 @@ export async function PromoPage({ lang = "ru" }: { lang?: Lang }) {
                 </li>
               ))}
             </ol>
-            <div className="promo__actions">
-              <Link href={t.bookHref} className="pill">{t.buy}</Link>
-            </div>
           </div>
         </section>
 
-        <section className="section">
+        <section className="section section--soft">
           <div className="wrap">
             <div>
               <h2 className="h2">{t.fairTitle}</h2>
@@ -178,37 +207,42 @@ export async function PromoPage({ lang = "ru" }: { lang?: Lang }) {
               </ul>
               {registry.length ? <Link href="/promo/registry" className="pill promo__gap">{t.registry}</Link> : null}
             </div>
-          </div>
-        </section>
-
-        <section className="section section--soft">
-          <div className="wrap">
-            <h2 className="h2">{t.winnersTitle}</h2>
+            {ranking.length ? (
+              <>
+                <h2 className="h2 promo__subtitle">{t.rankingTitle}</h2>
+                <p className="small promo__gap">{t.rankingNote}</p>
+                <ol className="promo__top">
+                  {ranking.map((r, i) => (
+                    <li key={`${r.name}-${i}`}>
+                      <span>{i + 1}. {r.name}</span>
+                      <span className="small">{r.friends} {t.rankingUnit}</span>
+                    </li>
+                  ))}
+                </ol>
+              </>
+            ) : null}
             {promo.winners.length ? (
-              <ul className="promo__top">
-                {promo.winners.map((w) => (
-                  <li key={`${w.prize}-${w.number}`}>
-                    <span>{w.prize}</span>
-                    <span className="small">{w.name} · № {w.number}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="body promo__gap">{t.winnersEmpty}</p>
-            )}
+              <>
+                <h2 className="h2 promo__subtitle">{t.winnersTitle}</h2>
+                <ul className="promo__top">
+                  {promo.winners.map((w) => (
+                    <li key={`${w.prize}-${w.id}`}>
+                      <span>{w.prize}</span>
+                      <span className="small">{w.name} · ID {w.id}</span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
           </div>
         </section>
 
         <section className="section">
           <div className="wrap">
             <div className="promo__actions">
-              <Link href={t.bookHref} className="pill">{t.buy}</Link>
               <Link href={t.rulesHref} className="pill">{t.rules}</Link>
             </div>
-            <p className="promo__meta">
-              {t.meta} {t.questions}{" "}
-              <a href="https://wa.me/77753928056" target="_blank" rel="noopener noreferrer">wa.me/77753928056</a>
-            </p>
+            <p className="promo__meta">{t.meta}</p>
           </div>
         </section>
       </main>

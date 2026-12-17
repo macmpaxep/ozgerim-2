@@ -1,4 +1,4 @@
-// Участники, заказы и номера в файле на Mac: ~/OzgerimData/promo.json.
+// Участники, заказы и ID участников в файле на Mac: ~/OzgerimData/promo.json.
 // Правила те же, что в supabase/schema.sql. Перед первым изменением за день делается копия в backups/.
 import { copyFile, mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
@@ -73,7 +73,7 @@ function newCode(db: Db) {
 const isActive = (db: Db, id: number) => db.numbers.some((n) => n.participant === id && n.kind === "book" && !n.void);
 const validNumbers = (db: Db) => db.numbers.filter((n) => !n.void && isActive(db, n.participant));
 
-// один бонусный номер за одного друга
+// один бонусный ID за одного друга
 function grantRef(db: Db, o: Order) {
   if (!o.ref || o.status !== "paid" || o.ref === o.participant || !isActive(db, o.ref)) return;
   if (db.numbers.some((n) => n.kind === "ref" && !n.void && n.participant === o.ref && n.friend === o.participant)) return;
@@ -104,7 +104,7 @@ export function addOrder(input: { name: string; phone: string; city: string; qty
     const code = input.ref.trim().toUpperCase();
     if (input.name.trim().length < 2) return { error: "Укажите имя" };
     if (phone.length < 11) return { error: "Укажите телефон с кодом страны" };
-    if (!(input.qty >= 1 && input.qty <= 100)) return { error: "Количество книг — от 1 до 100" };
+    if (!(input.qty >= 1 && input.qty <= 100)) return { error: "Количество комплектов — от 1 до 100" };
     const ref = code ? db.participants.find((p) => p.code === code) : undefined;
     if (code && !ref) return { error: "Промокод не найден" };
     let p = db.participants.find((x) => x.phone === phone);
@@ -127,7 +127,7 @@ export function refundOrder(id: number) {
     if (!o || o.status === "refunded") return { error: "Заказ не найден или уже отменён" };
     o.status = "refunded";
     db.numbers.filter((n) => n.order === o.id).forEach((n) => (n.void = true));
-    // если друг купил по коду ещё раз, бонусный номер переходит на другой его заказ
+    // если друг купил по коду ещё раз, бонусный ID переходит на другой его заказ
     db.orders.filter((x) => x.participant === o.participant && x.status === "paid").forEach((x) => grantRef(db, x));
     return { ok: true };
   });
@@ -152,7 +152,6 @@ export async function overview(): Promise<Overview> {
   const valid = validNumbers(db);
   const byId = new Map(db.participants.map((p) => [p.id, p]));
   return {
-    sold: 0,
     paid_books: db.orders.filter((o) => o.status === "paid").reduce((sum, o) => sum + o.qty, 0),
     registry_made_at: db.registry_made_at,
     registry_count: db.registry.length,

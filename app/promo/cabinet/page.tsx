@@ -6,7 +6,6 @@ import { Footer } from "@/components/footer";
 import { LoginForm, ShareTools } from "@/components/cabinet";
 import { company } from "@/lib/data";
 import { rpc } from "@/lib/promo-db";
-import { leftText } from "@/lib/promo-text";
 import { logout } from "./actions";
 
 export const metadata: Metadata = { title: "Личный кабинет участника", robots: { index: false, follow: false } };
@@ -16,10 +15,9 @@ const CABINET_ENABLED = false;
 type Cabinet = {
   name: string;
   code: string;
-  numbers: { number: number; kind: "book" | "ref" }[];
+  numbers: { number: number; kind: "book" | "ref" }[]; // number — это ID участника
   friends: number;
   rank: number | null;
-  sold: number;
 };
 
 export default async function CabinetPage() {
@@ -46,27 +44,27 @@ export default async function CabinetPage() {
             ) : (
               <>
                 <div className="cab__card">
-                  <h2 className="h3">Мои номера участника</h2>
+                  <h2 className="h3">Мои ID участника</h2>
                   {me.numbers.length ? (
                     <ul className="cab__numbers">
                       {me.numbers.map((n) => (
                         <li key={n.number}>
-                          № {n.number}
+                          ID {n.number}
                           {n.kind === "ref" ? <span className="small">за друга</span> : null}
                         </li>
                       ))}
                     </ul>
                   ) : (
-                    <p className="small promo__gap">Действующих номеров нет: заказ возвращён или ещё не оплачен.</p>
+                    <p className="small promo__gap">Действующих ID нет: заказ возвращён или ещё не оплачен.</p>
                   )}
                 </div>
 
                 <div className="cab__card">
                   <h2 className="h3">Мой промокод</h2>
                   <p className="cab__code">{me.code}</p>
-                  <p className="small">Друзей купили по коду: {me.friends}</p>
+                  <p className="small">Друзей оплатили комплект по коду: {me.friends}</p>
                   <p className="small">Место в рейтинге: {me.rank ?? "появится после первого друга"}</p>
-                  <ShareTools code={me.code} link={`${company.site}/?ref=${me.code}`} counter={leftText("ru", me.sold)} />
+                  <ShareTools code={me.code} link={`${company.site}/?ref=${me.code}`} />
                 </div>
 
                 <form action={logout}>

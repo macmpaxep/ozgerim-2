@@ -20,7 +20,7 @@ export function RefCapture() {
       if (!a || !saved) return;
       const url = new URL(a.href);
       const text = url.searchParams.get("text") ?? "";
-      if (!/книг|кітап|кітаб/i.test(text) || text.includes(saved)) return;
+      if (!/книг|комплект|кітап|кітаб|топтама/i.test(text) || text.includes(saved)) return;
       a.href = `https://wa.me/77753928056?text=${encodeURIComponent(`${text}\nПромокод друга: ${saved}`)}`;
     };
     document.addEventListener("click", addCode, true);

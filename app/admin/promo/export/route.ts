@@ -11,11 +11,23 @@ export async function GET(request: Request) {
   const host = request.headers.get("host") ?? "";
   if (!isLocalAdmin() || !/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host)) return new Response("Не найдено", { status: 404 });
 
-  const isRegistry = new URL(request.url).searchParams.get("type") === "registry";
+  const type = new URL(request.url).searchParams.get("type");
+  // Рейтинг приглашений для config/ranking.json: топ-10, имя скрыто («А***»). При равенстве выше тот, кто зарегистрирован раньше.
+  if (type === "ranking") {
+    const top = (await overview()).participants
+      .filter((p) => p.friends > 0)
+      .sort((a, b) => b.friends - a.friends || a.id - b.id)
+      .slice(0, 10)
+      .map((p) => ({ name: `${Array.from(p.name.trim())[0] ?? ""}***`, friends: p.friends }));
+    return new Response(JSON.stringify(top, null, 2), {
+      headers: { "Content-Type": "application/json; charset=utf-8", "Content-Disposition": 'attachment; filename="ranking.json"', "Cache-Control": "no-store" },
+    });
+  }
+  const isRegistry = type === "registry";
   const rows: unknown[][] = isRegistry
-    ? [["Номер участника", "Последние 4 цифры"], ...(await registry())]
+    ? [["ID участника", "Последние 4 цифры"], ...(await registry())]
     : [
-        ["Имя", "Телефон", "Город", "Промокод", "Друзей", "Номера"],
+        ["Имя", "Телефон", "Город", "Промокод", "Друзей", "ID участника"],
         ...(await overview()).participants.map((p) => [p.name, p.phone, p.city, p.code, p.friends, p.numbers.join(" ")]),
       ];
   // BOM и «;» — чтобы Excel открыл кириллицу и столбцы без настройки

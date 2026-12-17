@@ -1,14 +1,7 @@
 "use client";
 
 import { useSyncExternalStore, type ReactNode } from "react";
-import {
-  PRICE_REGULAR,
-  PRICE_SALE,
-  formatTenge,
-  secondsLeft,
-  TETRAD_PRICE_REGULAR,
-  TETRAD_PRICE_SALE,
-} from "@/lib/offer";
+import { BUNDLE_PRICE, BUNDLE_SEPARATE_FROM, PRICE_REGULAR, PRICE_SALE, formatTenge, secondsLeft } from "@/lib/offer";
 
 function subscribe(cb: () => void) {
   const id = setInterval(cb, 1000);
@@ -22,10 +15,8 @@ function useSecondsLeft() {
   return useSyncExternalStore(subscribe, secondsLeft, () => UNKNOWN);
 }
 
-function prices(tetrad?: boolean) {
-  const regular = tetrad ? TETRAD_PRICE_REGULAR : PRICE_REGULAR;
-  const sale = tetrad ? TETRAD_PRICE_SALE : PRICE_SALE;
-  return { regular, sale, percent: Math.round((1 - sale / regular) * 100) };
+function prices() {
+  return { regular: PRICE_REGULAR, sale: PRICE_SALE, percent: Math.round((1 - PRICE_SALE / PRICE_REGULAR) * 100) };
 }
 
 const two = (n: number) => String(n).padStart(2, "0");
@@ -44,8 +35,8 @@ const text = {
 
 // Цена со скидкой, старая цена и отсчёт до 31 декабря. После этой даты, а также когда скидки нет,
 // показывается только обычная цена.
-export function OfferPrice({ lang = "ru", suffix, tetrad }: { lang?: "ru" | "kk"; suffix?: ReactNode; tetrad?: boolean }) {
-  const { regular, sale, percent } = prices(tetrad);
+export function OfferPrice({ lang = "ru", suffix }: { lang?: "ru" | "kk"; suffix?: ReactNode }) {
+  const { regular, sale, percent } = prices();
   const left = useSecondsLeft();
   const t = text[lang];
   if (left <= 0 || sale >= regular) {
@@ -70,14 +61,26 @@ export function OfferPrice({ lang = "ru", suffix, tetrad }: { lang?: "ru" | "kk"
   );
 }
 
-// Короткая цена для списков и подписей.
-export function OfferInline({ tetrad }: { tetrad?: boolean }) {
-  const { regular, sale } = prices(tetrad);
+// Короткая цена для списков и подписей. bundle — «Тетрадь в клетку», которая продаётся только в комплекте.
+export function OfferInline({ bundle, lang = "ru" }: { bundle?: boolean; lang?: "ru" | "kk" }) {
+  const { regular, sale } = prices();
   const left = useSecondsLeft();
+  if (bundle) return <>{lang === "kk" ? `топтамада ${formatTenge(BUNDLE_PRICE)}` : `в комплекте за ${formatTenge(BUNDLE_PRICE)}`}</>;
   if (left <= 0 || sale >= regular) return <>{formatTenge(regular)}</>;
   return (
     <>
       <b>{formatTenge(sale)}</b> <s className="offer__old">{formatTenge(regular)}</s>
+    </>
+  );
+}
+
+// Цена комплекта и «по отдельности — от 600 000 ₸». Скидок и таймера нет.
+export function BundlePrice({ lang = "ru", suffix }: { lang?: "ru" | "kk"; suffix?: ReactNode }) {
+  const separate = lang === "kk" ? `бөлек — ${formatTenge(BUNDLE_SEPARATE_FROM)}-ден бастап` : `по отдельности — от ${formatTenge(BUNDLE_SEPARATE_FROM)}`;
+  return (
+    <>
+      {formatTenge(BUNDLE_PRICE)} <span>· {separate}</span>
+      {suffix ? <> {suffix}</> : null}
     </>
   );
 }

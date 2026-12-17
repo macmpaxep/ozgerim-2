@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { company } from "@/lib/data";
 import { bookNewEraKz, tetradKz as book } from "@/lib/books-kz";
-import { OfferPrice } from "@/components/book-offer";
+import { BundlePrice } from "@/components/book-offer";
 import { Sapnum } from "@/components/sapnum";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
@@ -11,12 +11,12 @@ import { FounderShort } from "@/components/founder-short";
 import { Press } from "@/components/press";
 import { TrackBookView, TrackedLink } from "@/components/tracked";
 
-const title = "«Торкөз дәптер» кітабы — Айбар Әбілов пен Қаныш Әбілов";
+const title = "Үш кітап, SAPNUM және академия — 27 000 ₸";
 const description =
-  "Роман-дневник казахского бизнесмена Каныша Рахмановича: от мешка сахара в 1992-м до международного бизнеса. Основано на реальных событиях.";
+  "27 000 ₸ топтама: «Торкөз дәптер» (Қаныш Әбілов пен Айбар Әбілов бірге жазған роман), «Құдай және кәсіпкердің менталитеті», «Көшпенділердің ақша коды», компанияңыздың SAPNUM-да бір жыл орналасуы және SAPNUM академиясында бір жыл.";
 
 export const metadata: Metadata = {
-  title: "«Торкөз дәптер» кітабы",
+  title: "Топтама: үш кітап, SAPNUM және академия",
   description,
   alternates: { canonical: `${company.site}/kz/book` },
   openGraph: {
@@ -25,45 +25,46 @@ export const metadata: Metadata = {
     type: "website",
     locale: "kk_KZ",
     url: `${company.site}/kz/book`,
-    images: [{ url: book.cover, width: 1024, height: 1024, alt: "«Торкөз дәптер» кітабы" }],
+    images: [{ url: book.cover, width: 1024, height: 1024, alt: "Топтама: «Торкөз дәптер» кітабы, SAPNUM және академия" }],
   },
 };
 
-const orderUrl = `https://wa.me/77753928056?text=${encodeURIComponent("«Торкөз дәптер» кітабына тапсырыс бергім келеді")}`;
+const orderUrl = `https://wa.me/77753928056?text=${encodeURIComponent("Сайттан жазып отырмын: 27 000 ₸ топтаманы (үш кітап, SAPNUM және академия) сатып алғым келеді")}`;
 
 export default function BookPageKz() {
   return (
     <>
-      <Header lang="kk" action={{ href: orderUrl, label: "Тапсырыс беру" }} />
+      <Header lang="kk" action={{ href: orderUrl, label: "Топтаманы сатып алу" }} />
       <TrackBookView />
       <main id="main" lang="kk" className="bookpage">
         <section className="bookhero">
           <div className="wrap">
             <div className="bookhero__grid">
               <div data-enter>
-                <p className="small bookhero__kicker">Роман-күнделік · Özgerim баспасы</p>
-                <h1 className="h1">Торкөз дәптер</h1>
-                <p className="body bookhero__lead">{book.subtitle}</p>
-                <p className="small bookhero__note">{book.note}</p>
-                <p className="small bookhero__note">Авторлары: {book.authors}</p>
+                <p className="small bookhero__kicker">Топтама · Özgerim баспасы</p>
+                <h1 className="h1">Үш кітап, SAPNUM және академия</h1>
+                <p className="body bookhero__lead">
+                  Үш кітап: «Торкөз дәптер», «Құдай және кәсіпкердің менталитеті» және «Көшпенділердің ақша коды». Компанияңыздың SAPNUM-да бір жыл орналасуы және SAPNUM академиясында бір жыл.
+                </p>
+                <p className="small bookhero__note">{book.authorsLine}</p>
                 <p className="bookhero__price">
-                  <OfferPrice tetrad lang="kk" suffix={<span>· бүкіл Қазақстан бойынша жеткізу</span>} />
+                  <BundlePrice lang="kk" suffix={<span>· кітаптарды бүкіл Қазақстан бойынша жеткізу</span>} />
                 </p>
                 <div className="bookhero__cta">
                   <TrackedLink event="Contact" withValue={false} href={orderUrl} target="_blank" rel="noopener noreferrer" className="pill pill--glass">
-                    Кітапқа тапсырыс беру
+                    Топтаманы 27 000 ₸-ге сатып алу
                   </TrackedLink>
-                  <Link href="/kz/promo" className="pill pill--glass">
-                    Астанадағы пәтер ұтысы
-                  </Link>
                 </div>
+                <p className="small bookhero__note">
+                  Сатып алушылар арасында — пәтердің алғашқы жарнасына 5 000 000 ₸ және 30 жүлде. Ережелер: <Link href="/kz/promo">ozgerim.com/kz/promo</Link>
+                </p>
               </div>
               <div className="photo bookhero__photo" data-enter>
                 <Image
                   src={book.cover}
                   width={1024}
                   height={1024}
-                  alt="Жұмыс үстеліндегі «Торкөз дәптер» кітабы"
+                  alt="Топтамаға кіретін «Торкөз дәптер» кітабы жұмыс үстелінде"
                   priority
                   sizes="(max-width: 860px) 100vw, 480px"
                 />
@@ -77,14 +78,14 @@ export default function BookPageKz() {
         <section id="buy" className="section section--soft">
           <div className="wrap buy">
             <div className="buy__head">
-              <h2 className="h2">Кітапты қалай сатып алуға болады</h2>
-              <p className="buy__price"><OfferPrice tetrad lang="kk" /></p>
-              <p className="body">Бүкіл Қазақстан бойынша жеткізу.</p>
+              <h2 className="h2">Топтаманы қалай сатып алуға болады</h2>
+              <p className="buy__price"><BundlePrice lang="kk" /></p>
+              <p className="body">Кітаптарды бүкіл Қазақстан бойынша жеткізу.</p>
               <p className="body">Тапсырыс беру үшін бізге WhatsApp-қа жазыңыз.</p>
             </div>
             <div className="buy__pay">
               <TrackedLink event="Contact" withValue={false} href={orderUrl} target="_blank" rel="noopener noreferrer" className="pill">
-                Тапсырыс беру
+                Топтаманы 27 000 ₸-ге сатып алу
               </TrackedLink>
             </div>
           </div>
@@ -115,12 +116,12 @@ export default function BookPageKz() {
 
         <section className="section section--deep">
           <div className="wrap bookend">
-            <h2 className="h2">«Торкөз дәптер» кітабын оқығыңыз келе ме?</h2>
-            <p className="body">Бізге WhatsApp-қа жазыңыз — кітапты қалай сатып алуға болатынын айтамыз.</p>
-            <p className="bookend__price"><OfferPrice tetrad lang="kk" /></p>
+            <h2 className="h2">Үш кітап, SAPNUM және академия — 27 000 ₸</h2>
+            <p className="body">Бізге WhatsApp-қа жазыңыз — топтаманы рәсімдеп береміз.</p>
+            <p className="bookend__price"><BundlePrice lang="kk" /></p>
             <div className="bookend__actions">
               <TrackedLink event="Contact" withValue={false} href={orderUrl} target="_blank" rel="noopener noreferrer" className="pill">
-                Кітапқа тапсырыс беру
+                Топтаманы сатып алу
               </TrackedLink>
             </div>
           </div>
@@ -128,7 +129,7 @@ export default function BookPageKz() {
       </main>
       <Footer lang="kk" />
       <TrackedLink event="Contact" withValue={false} href={orderUrl} target="_blank" rel="noopener noreferrer" className="sticky-cta">
-        WhatsApp-та тапсырыс беру
+        WhatsApp-та топтаманы сатып алу
       </TrackedLink>
     </>
   );

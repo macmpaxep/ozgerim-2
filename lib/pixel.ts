@@ -3,7 +3,7 @@ export const META_PIXEL_ID = "1846697113191453";
 
 import { currentPrice } from "./offer";
 
-// Текущая цена книги (со скидкой или без) уходит в события как ценность конверсии.
+// Цена комплекта уходит в события как ценность конверсии.
 export function bookValue() {
   return { value: currentPrice(), currency: "KZT" } as const;
 }

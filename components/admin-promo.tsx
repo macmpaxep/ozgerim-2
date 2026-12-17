@@ -1,10 +1,9 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { adminAction, adminLogin, adminLogout, setSold, type Result } from "@/app/admin/promo/actions";
+import { adminAction, type Result } from "@/app/admin/promo/actions";
 
 export type Overview = {
-  sold: number;
   paid_books: number;
   registry_made_at: string | null;
   registry_count: number;
@@ -14,27 +13,13 @@ export type Overview = {
 
 const statusText = { pending: "ждёт оплаты", paid: "оплачен", refunded: "отменён" };
 
-export function AdminLogin() {
-  const [state, action, pending] = useActionState(adminLogin, {} as Result);
-  return (
-    <form action={action} className="cab__card field-form">
-      <label>
-        Пароль
-        <input name="password" type="password" autoComplete="current-password" required />
-      </label>
-      {state.error ? <p className="field-form__error" role="alert">{state.error}</p> : null}
-      <button type="submit" className="pill" disabled={pending}>Войти</button>
-    </form>
-  );
-}
-
 function Notice({ r }: { r: Result }) {
   if (r.error) return <p className="admin__notice field-form__error" role="alert">{r.error}</p>;
   if (!r.ok) return null;
-  const message = `Спасибо за покупку! Ваши номера участника: ${r.numbers?.join(", ")}. Ваш промокод: ${r.code}. Ссылка для друзей: https://ozgerim.com/?ref=${r.code}`;
+  const message = `Спасибо за покупку! Ваши ID участника: ${r.numbers?.join(", ")}. Ваш промокод: ${r.code}. Ссылка для друзей: https://ozgerim.com/?ref=${r.code}`;
   return (
     <div className="admin__notice" role="status">
-      <p>Готово.{r.numbers?.length ? ` Номера участника: ${r.numbers.join(", ")}. Промокод: ${r.code}.` : ""}</p>
+      <p>Готово.{r.numbers?.length ? ` ID участника: ${r.numbers.join(", ")}. Промокод: ${r.code}.` : ""}</p>
       {r.numbers?.length ? (
         <p>
           <a href={`https://wa.me/${r.phone}?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer">
@@ -43,27 +28,6 @@ function Notice({ r }: { r: Result }) {
         </p>
       ) : null}
     </div>
-  );
-}
-
-// Админка на сайте: только число на счётчике, без данных покупателей.
-export function CounterPanel({ sold }: { sold: number }) {
-  const [result, action, pending] = useActionState(setSold, {} as Result);
-  return (
-    <>
-      <Notice r={result} />
-      <section className="cab__card">
-        <h2 className="h3">Счётчик на сайте</h2>
-        <form action={action} className="admin__row">
-          <input name="sold" type="number" min={0} defaultValue={sold} key={sold} aria-label="Продано книг" />
-          <button type="submit" className="pill" disabled={pending}>Сохранить</button>
-        </form>
-        <p className="small">Сколько книг продано, видно в админке на Mac.</p>
-      </section>
-      <form action={adminLogout}>
-        <button type="submit" className="pill">Выйти</button>
-      </form>
-    </>
   );
 }
 
@@ -91,7 +55,7 @@ export function AdminPanel({ data }: { data: Overview }) {
     <>
       <Notice r={result} />
 
-      <p className="body">Оплачено книг: {data.paid_books}. Это число внесите в счётчик на ozgerim.com/admin/promo.</p>
+      <p className="body">Оплачено комплектов: {data.paid_books}.</p>
 
       <section className="cab__card">
         <h2 className="h3">Новый заказ</h2>
@@ -100,7 +64,7 @@ export function AdminPanel({ data }: { data: Overview }) {
           <label>Имя<input name="name" required /></label>
           <label>Телефон<input name="phone" type="tel" required /></label>
           <label>Город<input name="city" /></label>
-          <label>Количество книг<input name="qty" type="number" min={1} max={100} defaultValue={1} required /></label>
+          <label>Количество комплектов<input name="qty" type="number" min={1} max={100} defaultValue={1} required /></label>
           <label>Промокод друга (если есть)<input name="ref" maxLength={6} /></label>
           <label className="field-form__check"><input name="paid" type="checkbox" /> Оплата уже подтверждена</label>
           <button type="submit" className="pill" disabled={pending}>Добавить</button>
@@ -111,12 +75,13 @@ export function AdminPanel({ data }: { data: Overview }) {
         <h2 className="h3">Реестр для розыгрыша</h2>
         <p className="small">
           {data.registry_made_at
-            ? `Сформирован ${new Date(data.registry_made_at).toLocaleString("ru-RU", { timeZone: "Asia/Almaty" })}, номеров: ${data.registry_count}. Чтобы опубликовать на сайте, скачайте CSV и передайте разработчику.`
+            ? `Сформирован ${new Date(data.registry_made_at).toLocaleString("ru-RU", { timeZone: "Asia/Almaty" })}, ID в реестре: ${data.registry_count}. Чтобы опубликовать на сайте, скачайте CSV и передайте разработчику.`
             : "Ещё не формировался."}
         </p>
         <div className="admin__row">
           {button("registry", "Сформировать реестр для розыгрыша")}
           <a className="pill" href="/admin/promo/export?type=registry">Реестр CSV</a>
+          <a className="pill" href="/admin/promo/export?type=ranking">Рейтинг приглашений</a>
           <a className="pill" href="/admin/promo/export?type=participants">Участники CSV</a>
         </div>
       </section>
@@ -128,11 +93,11 @@ export function AdminPanel({ data }: { data: Overview }) {
         <ul className="admin__list">
           {data.orders.filter(match).map((o) => (
             <li key={o.id}>
-              <p><b>#{o.id} {o.name}</b> · +{o.phone} · книг: {o.qty} · {statusText[o.status]}{o.ref_code ? ` · по коду ${o.ref_code}` : ""}</p>
+              <p><b>#{o.id} {o.name}</b> · +{o.phone} · комплектов: {o.qty} · {statusText[o.status]}{o.ref_code ? ` · по коду ${o.ref_code}` : ""}</p>
               <div className="admin__row">
                 {o.status === "pending" ? button("confirm", "Подтвердить оплату", { id: o.id }) : null}
                 {o.status !== "refunded"
-                  ? button("refund", o.status === "paid" ? "Возврат" : "Отменить", { id: o.id }, `Отменить заказ #${o.id}? Его номера аннулируются.`)
+                  ? button("refund", o.status === "paid" ? "Возврат" : "Отменить", { id: o.id }, `Отменить заказ #${o.id}? Его ID аннулируются.`)
                   : null}
               </div>
             </li>
@@ -146,7 +111,7 @@ export function AdminPanel({ data }: { data: Overview }) {
           {data.participants.filter(match).map((p) => (
             <li key={p.id}>
               <p><b>{p.name}</b> · +{p.phone}{p.city ? ` · ${p.city}` : ""} · код {p.code} · друзей: {p.friends}</p>
-              <p className="small">Номера: {p.numbers.join(", ") || "нет"}</p>
+              <p className="small">ID участника: {p.numbers.join(", ") || "нет"}</p>
             </li>
           ))}
         </ul>

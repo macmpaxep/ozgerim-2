@@ -33,7 +33,7 @@ export function Book() {
               {book.note}
             </p>
             <p className="small" style={{ marginTop: 16 }}>
-              Авторы: {book.authors}
+              {book.authorsLine}
             </p>
             <div style={{ marginTop: 32 }}>
               <TrackedLink event="Contact" withValue={false} href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="pill">
