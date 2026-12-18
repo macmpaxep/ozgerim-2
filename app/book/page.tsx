@@ -71,7 +71,6 @@ const authors = [
     focus: "50% 50%",
     short:
       "Президент холдинга Özgerim Holding и венчурный инвестор. Под его руководством холдинг объединяет шесть направлений: хедж-фонды, венчурные инвестиции, недвижимость, строительство, благотворительность и издание книг.",
-    full: person.bio,
   },
   {
     name: coauthor.name,
@@ -79,7 +78,6 @@ const authors = [
     photo: coauthor.photo,
     focus: "62% 38%",
     short: sentences(coauthor.text).slice(0, 2).join(" "),
-    full: [coauthor.text],
   },
 ];
 
@@ -211,14 +209,6 @@ export default function BookPage() {
                     </div>
                   </div>
                   <p className="bk-text">{a.short}</p>
-                  <details className="bk-more">
-                    <summary>Читать полностью</summary>
-                    {a.full.map((p) => (
-                      <p key={p.slice(0, 24)} className="bk-text">
-                        {p}
-                      </p>
-                    ))}
-                  </details>
                 </article>
               ))}
             </div>
@@ -290,7 +280,7 @@ export default function BookPage() {
           </div>
         </section>
       </main>
-      <Footer />
+      <Footer minimal />
       <StickyBuy />
     </div>
   );

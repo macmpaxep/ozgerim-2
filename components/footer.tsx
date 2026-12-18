@@ -10,7 +10,7 @@ const directionsKk: Record<string, string> = {
   publishing: "Кітап басып шығару",
 };
 
-export function Footer({ lang = "ru" }: { lang?: "ru" | "kk" }) {
+export function Footer({ lang = "ru", minimal = false }: { lang?: "ru" | "kk"; minimal?: boolean }) {
   const kk = lang === "kk";
   return (
     <footer className="footer">
@@ -22,6 +22,8 @@ export function Footer({ lang = "ru" }: { lang?: "ru" | "kk" }) {
               {kk ? "Қорлар, жылжымайтын мүлік, құрылыс, әлеуметтік жобалар және баспа." : "Фонды, недвижимость, строительство, социальные проекты и издательство."}
             </p>
           </div>
+          {minimal ? null : (
+            <>
           <div>
             <h4>{kk ? "Бағыттар" : "Направления"}</h4>
             <ul>
@@ -48,6 +50,8 @@ export function Footer({ lang = "ru" }: { lang?: "ru" | "kk" }) {
               </li>
             </ul>
           </div>
+            </>
+          )}
         </div>
         <p className="footer__credit">
           © {new Date().getFullYear()} Özgerim Holding. {kk ? photoCredits.replace("Фото:", "Фотосуреттер:") : photoCredits}
