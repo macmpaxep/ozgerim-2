@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import { bookValue, track } from "@/lib/pixel";
+import { bookValue, tetradValue, track } from "@/lib/pixel";
 
 const links = [
   { href: "/#directions", label: "Направления" },
@@ -27,7 +27,17 @@ export function Logo() {
   return <span className="logo">özgerim</span>;
 }
 
-export function Header({ action, lang = "ru" }: { action?: { href: string; label: string }; lang?: "ru" | "kk" }) {
+export function Header({
+  action,
+  lang = "ru",
+  actionClassName = "pill pill--glass",
+  actionProduct,
+}: {
+  action?: { href: string; label: string };
+  lang?: "ru" | "kk";
+  actionClassName?: string;
+  actionProduct?: "tetrad";
+}) {
   const kk = lang === "kk";
   const items = kk ? linksKk : links;
   const [open, setOpen] = useState(false);
@@ -44,9 +54,15 @@ export function Header({ action, lang = "ru" }: { action?: { href: string; label
             <a
               href={action.href}
               {...(action.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="pill pill--glass"
+              className={actionClassName}
+              data-tracked="1"
               onClick={() => {
                 if (action.href.includes("wa.me")) {
+                  if (actionProduct === "tetrad") {
+                    track("InitiateCheckout", tetradValue());
+                    track("Contact", tetradValue());
+                    return;
+                  }
                   if (/комплект|топтама/i.test(action.label)) track("InitiateCheckout", bookValue());
                   track("Contact");
                 }

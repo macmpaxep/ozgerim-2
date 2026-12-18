@@ -16,10 +16,11 @@ export function TrackedLink({
   return (
     <a
       {...props}
+      data-tracked="1"
       onClick={(e) => {
         track(event, withValue ? (product === "tetrad" ? tetradValue() : bookValue()) : undefined);
         // нажатие «Купить» открывает WhatsApp: это и начало оформления, и обращение
-        if (event === "InitiateCheckout") track("Contact");
+        if (event === "InitiateCheckout") track("Contact", product === "tetrad" ? tetradValue() : undefined);
         onClick?.(e);
       }}
     />
