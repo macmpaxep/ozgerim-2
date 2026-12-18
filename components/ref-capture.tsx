@@ -11,7 +11,7 @@ export function RefCapture() {
     if (code && /^[A-Z0-9]{6}$/.test(code)) {
       document.cookie = `ref=${code}; max-age=${30 * 24 * 3600}; path=/; samesite=lax`;
       // с главной ведём друга сразу к книге
-      if (location.pathname === "/") location.replace("/book");
+      if (location.pathname === "/") location.replace("/bundle");
     }
 
     const addCode = (e: MouseEvent) => {

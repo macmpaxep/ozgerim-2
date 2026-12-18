@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, type AnchorHTMLAttributes } from "react";
-import { bookValue, track } from "@/lib/pixel";
+import { bookValue, tetradValue, track } from "@/lib/pixel";
 
 type PixelEvent = "Contact" | "Purchase" | "InitiateCheckout" | "Lead";
 
@@ -9,14 +9,15 @@ type PixelEvent = "Contact" | "Purchase" | "InitiateCheckout" | "Lead";
 export function TrackedLink({
   event,
   withValue = true,
+  product = "bundle",
   onClick,
   ...props
-}: AnchorHTMLAttributes<HTMLAnchorElement> & { event: PixelEvent; withValue?: boolean }) {
+}: AnchorHTMLAttributes<HTMLAnchorElement> & { event: PixelEvent; withValue?: boolean; product?: "bundle" | "tetrad" }) {
   return (
     <a
       {...props}
       onClick={(e) => {
-        track(event, withValue ? bookValue() : undefined);
+        track(event, withValue ? (product === "tetrad" ? tetradValue() : bookValue()) : undefined);
         // нажатие «Купить» открывает WhatsApp: это и начало оформления, и обращение
         if (event === "InitiateCheckout") track("Contact");
         onClick?.(e);
@@ -25,10 +26,10 @@ export function TrackedLink({
   );
 }
 
-// Отправляет ViewContent при открытии страницы комплекта (/book, /promo и их kz-версий).
-export function TrackBookView() {
+// Отправляет ViewContent при открытии страницы: комплекта (/bundle, /promo) или книги (/book).
+export function TrackBookView({ product = "bundle" }: { product?: "bundle" | "tetrad" }) {
   useEffect(() => {
-    track("ViewContent", bookValue());
-  }, []);
+    track("ViewContent", product === "tetrad" ? tetradValue() : bookValue());
+  }, [product]);
   return null;
 }

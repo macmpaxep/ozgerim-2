@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: company.site, changeFrequency: "monthly", priority: 1 },
     { url: `${company.site}/book`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${company.site}/bundle`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${company.site}/books`, changeFrequency: "monthly", priority: 0.9 },
     ...catalog.map((b) => ({
       url: `${company.site}/books/${b.slug}`,
@@ -14,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { url: `${company.site}/kz/books`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${company.site}/kz/book`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${company.site}/kz/bundle`, changeFrequency: "monthly", priority: 0.8 },
     ...catalog.map((b) => ({
       url: `${company.site}/kz/books/${b.slug}`,
       changeFrequency: "monthly" as const,

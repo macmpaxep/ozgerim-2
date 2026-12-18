@@ -33,10 +33,10 @@ export function Book() {
               {book.note}
             </p>
             <p className="small" style={{ marginTop: 16 }}>
-              {book.authorsLine}
+              Авторы: {book.authors}
             </p>
             <div style={{ marginTop: 32 }}>
-              <TrackedLink event="InitiateCheckout" href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="pill">
+              <TrackedLink event="InitiateCheckout" product="tetrad" href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="pill">
                 Заказать книгу
               </TrackedLink>
             </div>

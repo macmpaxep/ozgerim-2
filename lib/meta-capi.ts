@@ -24,7 +24,7 @@ export async function sendPurchase(order: { id: number; phone: string; qty: numb
         event_time: Math.floor(Date.now() / 1000),
         event_id: String(order.id),
         action_source: "chat",
-        event_source_url: `${company.site}/book`,
+        event_source_url: `${company.site}/bundle`,
         user_data: { ph: [sha256(digits)], country: [sha256("kz")] },
         custom_data: {
           value: BUNDLE_PRICE * order.qty,

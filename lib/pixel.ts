@@ -1,7 +1,7 @@
 // Meta Pixel: набор данных «xread — Тетрадь в клетку» (рекламный аккаунт 528039634416858).
 export const META_PIXEL_ID = "1846697113191453";
 
-import { currentPrice } from "./offer";
+import { currentPrice, tetradPrice } from "./offer";
 
 // Один и тот же набор параметров для ViewContent, InitiateCheckout и серверного Purchase.
 // Личных данных здесь нет.
@@ -12,6 +12,18 @@ export function bookValue() {
     content_name: "Комплект: 3 книги + SAPNUM + академия",
     content_type: "product",
     content_ids: ["komplekt-27000"],
+    num_items: 1,
+  } as const;
+}
+
+// Параметры для «Тетради в клетку» отдельно (страница /book).
+export function tetradValue() {
+  return {
+    value: tetradPrice(),
+    currency: "KZT",
+    content_name: "Тетрадь в клетку",
+    content_type: "product",
+    content_ids: ["tetrad-v-kletku"],
     num_items: 1,
   } as const;
 }

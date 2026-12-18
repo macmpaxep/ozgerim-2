@@ -65,6 +65,24 @@ const content = {
   },
 };
 
+// Страница книги /book: к «Тетради в клетку» дарится только год размещения на SAPNUM.
+const bookContent = {
+  ru: {
+    title: "Купите книгу и получите год размещения вашей компании на SAPNUM",
+    lead: "Здесь предприниматели находят инвесторов, партнёров и заказы. Покупателям книги мы дарим год размещения их компании на платформе.",
+    ownersKicker: "Подарок к книге",
+    ownersTitle: "Год размещения вашей компании на SAPNUM",
+    ownersPrice: "Обычно размещение стоит 144 000 ₸, с книгой бесплатно",
+  },
+  kk: {
+    title: "Кітапты сатып алып, компанияңыздың SAPNUM-да бір жыл орналасуын алыңыз",
+    lead: "Мұнда кәсіпкерлер инвестор, серіктес және тапсырыс табады. Кітап сатып алушыларға компанияңызды платформада бір жыл орналастыруды сыйға береміз.",
+    ownersKicker: "Кітапқа сыйлық",
+    ownersTitle: "Компанияңыздың SAPNUM-да бір жыл орналасуы",
+    ownersPrice: "Әдетте орналастыру 144 000 ₸ тұрады, кітаппен бірге тегін",
+  },
+};
+
 function List({ items }: { items: { title: string; text: ReactNode }[] }) {
   return (
     <ul className="sapnum__list">
@@ -78,23 +96,25 @@ function List({ items }: { items: { title: string; text: ReactNode }[] }) {
   );
 }
 
-// Часть комплекта: год размещения компании на SAPNUM и год в академии SAPNUM.
-export function Sapnum({ lang = "ru" }: { lang?: Lang }) {
-  const t = content[lang];
+// bundle: комплект (год в академии и год размещения). Без него: бонус к книге, только год размещения.
+export function Sapnum({ lang = "ru", bundle = false }: { lang?: Lang; bundle?: boolean }) {
+  const t = bundle ? content[lang] : { ...content[lang], ...bookContent[lang] };
   return (
     <section id="sapnum" className="section">
       <div className="wrap">
         <h2 className="h2">{t.title}</h2>
         <p className="body sapnum__lead">{t.lead}</p>
 
-        <div className="sapnum__cards">
-          <article className="sapnum__card">
-            <p className="small">{t.startersKicker}</p>
-            <h3 className="h3">{t.startersTitle}</h3>
-            <p className="sapnum__price">{t.startersPrice}</p>
-            <p className="small">{t.startersNote}</p>
-            <List items={t.starters} />
-          </article>
+        <div className={bundle ? "sapnum__cards" : "sapnum__cards sapnum__cards--one"}>
+          {bundle ? (
+            <article className="sapnum__card">
+              <p className="small">{t.startersKicker}</p>
+              <h3 className="h3">{t.startersTitle}</h3>
+              <p className="sapnum__price">{t.startersPrice}</p>
+              <p className="small">{t.startersNote}</p>
+              <List items={t.starters} />
+            </article>
+          ) : null}
           <article className="sapnum__card">
             <p className="small">{t.ownersKicker}</p>
             <h3 className="h3">{t.ownersTitle}</h3>
@@ -123,6 +143,13 @@ export function Sapnum({ lang = "ru" }: { lang?: Lang }) {
   );
 }
 
+const includedBook = [
+  { title: "Книга «Тетрадь в клетку»", text: "Роман-дневник бизнесмена с доставкой по Казахстану" },
+  { title: "Год размещения вашей компании на SAPNUM", text: "Обычно 144 000 ₸" },
+  { title: "Письмо автора и QR-код", text: "Бонусы, которых нет в открытом доступе" },
+  { title: "Личный ответ автора", text: "На ваш вопрос о бизнесе, для покупателей до 31 декабря" },
+];
+
 const included = [
   { title: "Книга «Тетрадь в клетку»", text: "Роман, который дядя и племянник Абиловы написали вместе" },
   {
@@ -139,11 +166,11 @@ const included = [
   { title: "Личный ответ автора", text: "На ваш вопрос о бизнесе, для покупателей до 31 декабря" },
 ];
 
-export function Included() {
+export function Included({ bundle = false }: { bundle?: boolean }) {
   return (
     <div className="included">
-      <p className="small">Всё это за 27 000 ₸ — по отдельности от 600 000 ₸</p>
-      <List items={included} />
+      <p className="small">{bundle ? "Всё это за 27 000 ₸ — по отдельности от 600 000 ₸" : "Всё это за одну книгу"}</p>
+      <List items={bundle ? included : includedBook} />
       <p className="small">10% с продаж идёт нуждающимся и приютам для животных.</p>
     </div>
   );
