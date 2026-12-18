@@ -88,12 +88,6 @@ export function SapnumTabs() {
       <details className="bk-more">
         <summary>Как выглядит платформа</summary>
         <Image src="/images/sapnum/feed.jpg" width={1600} height={1075} alt="Лента SAPNUM: посты компаний, темы, ИИ-ассистент и чат" sizes="(max-width: 760px) 92vw, 640px" loading="lazy" />
-        <p className="bk-small">
-          Подробнее на{" "}
-          <a href="https://sapnum.com/feed" target="_blank" rel="noopener noreferrer">
-            sapnum.com/feed
-          </a>
-        </p>
       </details>
     </div>
   );
