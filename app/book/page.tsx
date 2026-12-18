@@ -53,7 +53,7 @@ export default function BookPage() {
                     Купить книгу
                   </TrackedLink>
                 </div>
-                <BookBonuses title={book.title} subtitle="Эти бонусы получает каждый покупатель." first="Год размещения вашей компании на платформе SAPNUM в подарок." />
+                <BookBonuses title={book.title} subtitle="Эти бонусы получает каждый покупатель." first="Доступ к платформе SAPNUM: обучение для начинающих или год размещения для действующего бизнеса." />
               </div>
               <div className="photo bookhero__photo bookhero__photo--cover bookhero__photo--mock" data-enter>
                 <Image

@@ -1558,7 +1558,6 @@ a:hover .photo img,
 /* Бонус SAPNUM на странице /book */
 .sapnum__lead { margin-top: 16px; max-width: 640px; }
 .sapnum__cards, .sapnum__shots { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; align-items: start; }
-.sapnum__cards--one { grid-template-columns: minmax(0, 640px); }
 .sapnum__card { padding: clamp(20px, 3vw, 32px); border: 1px solid var(--line); border-radius: 10px; }
 .sapnum__card .h3 { margin-top: 8px; }
 .sapnum__price { margin: 14px 0 6px; font-size: 1.15rem; font-weight: 700; color: var(--ink); }

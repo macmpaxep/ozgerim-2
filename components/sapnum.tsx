@@ -65,21 +65,27 @@ const content = {
   },
 };
 
-// Страница книги /book: к «Тетради в клетку» дарится только год размещения на SAPNUM.
+// Страница книги /book: бонус к «Тетради в клетку», обе карточки SAPNUM, как было до комплекта.
 const bookContent = {
   ru: {
-    title: "Купите книгу и получите год размещения вашей компании на SAPNUM",
-    lead: "Здесь предприниматели находят инвесторов, партнёров и заказы. Покупателям книги мы дарим год размещения их компании на платформе.",
-    ownersKicker: "Подарок к книге",
-    ownersTitle: "Год размещения вашей компании на SAPNUM",
-    ownersPrice: "Обычно размещение стоит 144 000 ₸, с книгой бесплатно",
+    title: "Купите книгу и получите доступ к международной платформе SAPNUM",
+    lead: "Здесь предприниматели находят инвесторов, партнёров и заказы. Что вы получите, зависит от того, начинаете вы своё дело или уже ведёте его.",
+    startersKicker: "Если вы только начинаете",
+    startersTitle: "Академия SAPNUM: практическое обучение бизнесу: продажи, финансы, команда и масштабирование на реальных международных кейсах",
+    startersPrice: "Обычно 450 000 ₸, с книгой бесплатно",
+    ownersKicker: "Если у вас уже есть бизнес",
+    ownersTitle: "Год на SAPNUM в подарок",
+    ownersPrice: "Обычно размещение стоит 144 000 ₸",
   },
   kk: {
-    title: "Кітапты сатып алып, компанияңыздың SAPNUM-да бір жыл орналасуын алыңыз",
-    lead: "Мұнда кәсіпкерлер инвестор, серіктес және тапсырыс табады. Кітап сатып алушыларға компанияңызды платформада бір жыл орналастыруды сыйға береміз.",
-    ownersKicker: "Кітапқа сыйлық",
-    ownersTitle: "Компанияңыздың SAPNUM-да бір жыл орналасуы",
-    ownersPrice: "Әдетте орналастыру 144 000 ₸ тұрады, кітаппен бірге тегін",
+    title: "Кітапты сатып алып, SAPNUM халықаралық платформасына қол жеткізіңіз",
+    lead: "Мұнда кәсіпкерлер инвестор, серіктес және тапсырыс табады. Сізге не берілетіні ісіңізді енді бастап жатқаныңызға немесе жүргізіп отырғаныңызға байланысты.",
+    startersKicker: "Егер енді бастап жатсаңыз",
+    startersTitle: "SAPNUM академиясы: бизнесті практикалық оқыту: сату, қаржы, команда және масштабтау нақты халықаралық кейстерде",
+    startersPrice: "Әдетте 450 000 ₸, кітаппен бірге тегін",
+    ownersKicker: "Егер бизнесіңіз бар болса",
+    ownersTitle: "SAPNUM-да бір жыл сыйлыққа",
+    ownersPrice: "Әдетте орналастыру 144 000 ₸ тұрады",
   },
 };
 
@@ -105,16 +111,14 @@ export function Sapnum({ lang = "ru", bundle = false }: { lang?: Lang; bundle?: 
         <h2 className="h2">{t.title}</h2>
         <p className="body sapnum__lead">{t.lead}</p>
 
-        <div className={bundle ? "sapnum__cards" : "sapnum__cards sapnum__cards--one"}>
-          {bundle ? (
-            <article className="sapnum__card">
-              <p className="small">{t.startersKicker}</p>
-              <h3 className="h3">{t.startersTitle}</h3>
-              <p className="sapnum__price">{t.startersPrice}</p>
-              <p className="small">{t.startersNote}</p>
-              <List items={t.starters} />
-            </article>
-          ) : null}
+        <div className="sapnum__cards">
+          <article className="sapnum__card">
+            <p className="small">{t.startersKicker}</p>
+            <h3 className="h3">{t.startersTitle}</h3>
+            <p className="sapnum__price">{t.startersPrice}</p>
+            <p className="small">{t.startersNote}</p>
+            <List items={t.starters} />
+          </article>
           <article className="sapnum__card">
             <p className="small">{t.ownersKicker}</p>
             <h3 className="h3">{t.ownersTitle}</h3>
@@ -145,7 +149,8 @@ export function Sapnum({ lang = "ru", bundle = false }: { lang?: Lang; bundle?: 
 
 const includedBook = [
   { title: "Книга «Тетрадь в клетку»", text: "Роман-дневник бизнесмена с доставкой по Казахстану" },
-  { title: "Год размещения вашей компании на SAPNUM", text: "Обычно 144 000 ₸" },
+  { title: "Начинающим: академия SAPNUM", text: "Практическое обучение бизнесу: продажи, финансы, команда и масштабирование на реальных международных кейсах. Обычно 450 000 ₸" },
+  { title: "Действующим: год размещения на SAPNUM", text: "Обычно 144 000 ₸" },
   { title: "Письмо автора и QR-код", text: "Бонусы, которых нет в открытом доступе" },
   { title: "Личный ответ автора", text: "На ваш вопрос о бизнесе, для покупателей до 31 декабря" },
 ];
