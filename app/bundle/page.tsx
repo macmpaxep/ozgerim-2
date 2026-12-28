@@ -55,7 +55,7 @@ export default function BundlePage() {
                   </TrackedLink>
                 </div>
                 <p className="small bookhero__note">
-                  Среди покупателей — 5 000 000 ₸ на первый взнос за квартиру и 30 призов. Правила: <Link href="/promo">ozgerim.com/promo</Link>
+                  Среди покупателей — 5 000 000 ₸ на своё дело и 30 призов. Правила: <Link href="/promo">ozgerim.com/promo</Link>
                 </p>
                 <BookBonuses title={book.title} heading="Что вы получите вместе с комплектом" button="Купить комплект в WhatsApp" message="Здравствуйте! Хочу купить комплект за 27 000 ₸ (три книги, SAPNUM и академия). Расскажите, пожалуйста, про бонусы." subtitle="Эти бонусы получает каждый покупатель." first="В комплекте: год размещения компании на SAPNUM и год в академии SAPNUM." />
               </div>

@@ -125,7 +125,7 @@ export default function BookPageKz() {
               </TrackedLink>
             </div>
             <p className="small bookend__raffle">
-              Топтама сатып алушыларға: алғашқы жарнаға 5 000 000 ₸ пәтер ұтысы. <Link href="/kz/promo">Ұтыс туралы толығырақ</Link>
+              Топтама сатып алушыларға: өз ісіңізге 5 000 000 ₸ ұтысы. <Link href="/kz/promo">Ұтыс туралы толығырақ</Link>
             </p>
           </div>
         </section>

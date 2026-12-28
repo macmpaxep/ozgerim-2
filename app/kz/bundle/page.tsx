@@ -56,7 +56,7 @@ export default function BundlePageKz() {
                   </TrackedLink>
                 </div>
                 <p className="small bookhero__note">
-                  Сатып алушылар арасында — пәтердің алғашқы жарнасына 5 000 000 ₸ және 30 жүлде. Ережелер: <Link href="/kz/promo">ozgerim.com/kz/promo</Link>
+                  Сатып алушылар арасында — өз ісіңізге 5 000 000 ₸ және 30 жүлде. Ережелер: <Link href="/kz/promo">ozgerim.com/kz/promo</Link>
                 </p>
               </div>
               <div className="photo bookhero__photo" data-enter>
