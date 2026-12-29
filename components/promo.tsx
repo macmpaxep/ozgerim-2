@@ -180,7 +180,8 @@ export function PromoPage({ lang = "ru" }: { lang?: Lang }) {
   return (
     <>
       <TrackBookView />
-      <Header lang={lang} />
+      {/* Без пунктов меню: из рекламы не уводим на другие страницы (просьба Магжана 29.12.2026). */}
+      <Header lang={lang} action={{ href: t.bookHref, label: t.buy }} />
       <main id="main" lang={lang} className={`${serif.variable} promo pr`}>
         <section className="section--deep pr-hero">
           <div className="wrap pr-hero__grid">
