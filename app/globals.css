@@ -1852,4 +1852,5 @@ a:hover .photo img,
 .gr-about .small { color: rgba(255, 255, 255, 0.86); }
 .gr-about__t { margin-bottom: 4px; font-weight: 500; }
 @media (min-width: 640px) { .gr-grid { grid-template-columns: repeat(2, 1fr); } .gr-grid--3 { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 900px) { .gr-grid--4 { grid-template-columns: repeat(4, 1fr); } }
 @media (min-width: 861px) { .gr-two { grid-template-columns: 1fr 1fr; } }
