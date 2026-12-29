@@ -8,7 +8,9 @@ import { booksAuthorKz, getCatalogBookKz, tetradKz } from "@/lib/books-kz";
 import { BUNDLE_PRICE, formatTenge } from "@/lib/offer";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { LeadForm } from "@/components/lead-form";
 import { TrackBookView, TrackedLink } from "@/components/tracked";
+import { leadsReady } from "@/lib/leads";
 
 type Lang = "ru" | "kk";
 
@@ -49,7 +51,7 @@ const content = {
       { kicker: "Академия", title: "Год в академии SAPNUM", text: "Практическое обучение бизнесу: продажи, финансы, команда и масштабирование на реальных международных кейсах." },
     ],
     aboutTitle: "Что такое SAPNUM",
-    about: "Международная бизнес-платформа, где предприниматели ищут партнёров, заказчиков и инвесторов",
+    about: "Площадка, где предприниматели рассказывают о своём бизнесе и ищут партнёров, заказчиков и инвесторов. На год у вашей компании появится там своя страница с товарами и услугами.",
     gainTitle: "Что вам даёт год на SAPNUM",
     gain: [
       { title: "Реклама бизнеса", text: "Профиль компании, товары и услуги в каталоге на 12 месяцев." },
@@ -111,7 +113,7 @@ const content = {
       { kicker: "Академия", title: "SAPNUM академиясында бір жыл", text: "Бизнесті практикалық оқыту: сату, қаржы, команда және масштабтау нақты халықаралық кейстерде." },
     ],
     aboutTitle: "SAPNUM деген не",
-    about: "Кәсіпкерлер серіктестерді, тапсырыс берушілерді және инвесторларды іздейтін халықаралық бизнес-платформа",
+    about: "Кәсіпкерлер өз бизнесі туралы айтып, серіктестерді, тапсырыс берушілерді және инвесторларды іздейтін алаң. Онда компанияңыздың тауарлары мен қызметтері бар өз парақшасы бір жыл тұрады.",
     gainTitle: "SAPNUM‑дағы бір жыл сізге не береді",
     gain: [
       { title: "Бизнес жарнамасы", text: "Компания профилі, тауарлар мен қызметтер каталогта 12 ай тұрады." },
@@ -297,6 +299,9 @@ export function PromoPage({ lang = "ru" }: { lang?: Lang }) {
                 </li>
               ))}
             </ul>
+
+            {/* форма появляется, только когда на хостинге задан бот: иначе заявка никуда не дойдёт */}
+            {leadsReady() ? <LeadForm lang={lang} /> : null}
           </div>
         </section>
 

@@ -1,0 +1,62 @@
+import { sendToTelegram } from "@/lib/leads";
+
+export const dynamic = "force-dynamic";
+
+// простая защита от спама: не больше 5 заявок за 10 минут с одного адреса
+const WINDOW = 10 * 60 * 1000;
+const hits = new Map<string, number[]>();
+function limited(ip: string) {
+  const now = Date.now();
+  if (hits.size > 5000) hits.clear();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW);
+  recent.push(now);
+  hits.set(ip, recent);
+  return recent.length > 5;
+}
+
+const clean = (v: unknown, max: number) =>
+  typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, " ").trim().slice(0, max) : "";
+
+// 8 7XX… и 7XX… приводим к +7 7XX…; номера других стран оставляем как есть
+function normalizePhone(raw: string) {
+  let d = raw.replace(/\D/g, "");
+  if (d.length === 11 && d.startsWith("8")) d = `7${d.slice(1)}`;
+  if (d.length === 10) d = `7${d}`;
+  return d.length >= 11 && d.length <= 15 ? d : null;
+}
+
+// Ответ содержит только код ошибки: тексты на двух языках лежат в форме.
+const fail = (code: "bad" | "name" | "phone" | "limit" | "send", status: number) => Response.json({ error: code }, { status });
+
+export async function POST(request: Request) {
+  let body: Record<string, unknown>;
+  try {
+    body = await request.json();
+    if (!body || typeof body !== "object") throw new Error();
+  } catch {
+    return fail("bad", 400);
+  }
+
+  // скрытое поле-ловушка для ботов: делаем вид, что всё хорошо
+  if (clean(body.website, 100)) return Response.json({ ok: true });
+
+  const name = clean(body.name, 80);
+  const phone = normalizePhone(clean(body.phone, 40));
+  if (name.length < 2) return fail("name", 400);
+  if (!phone) return fail("phone", 400);
+
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
+  if (limited(ip)) return fail("limit", 429);
+
+  const time = new Date().toLocaleString("ru-RU", { timeZone: "Asia/Almaty", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+  const text = [
+    "Новая заявка: комплект за 27 000 ₸",
+    `Имя: ${name}`,
+    `Телефон: +${phone}`,
+    `Написать в WhatsApp: https://wa.me/${phone}`,
+    `Страница: ${body.lang === "kk" ? "/kz/promo (казахская)" : "/promo (русская)"}`,
+    `Время: ${time}`,
+  ].join("\n");
+
+  return (await sendToTelegram(text)) ? Response.json({ ok: true }) : fail("send", 502);
+}
