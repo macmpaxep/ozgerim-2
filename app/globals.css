@@ -1712,10 +1712,14 @@ a:hover .photo img,
 .pr-card__no { margin-top: 12px; font-size: 0.85rem; color: var(--text); letter-spacing: 0.08em; }
 .pr-card__title { font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1.12; }
 .pr-card__author { color: var(--ink); }
-.pr-card__link { display: block; margin-top: 8px; font-size: 0.95rem; color: var(--ink); }
-.pr-card__link span[aria-hidden] { display: inline-block; transition: transform 0.25s ease; }
-.pr-card__link:hover span[aria-hidden] { transform: translateX(4px); }
-.pr-card__url { display: block; margin-top: 2px; font-size: 0.8rem; color: var(--text); overflow-wrap: anywhere; }
+.pr-more summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; font-size: 0.95rem; color: var(--ink); list-style: none; }
+.pr-more summary::-webkit-details-marker { display: none; }
+.pr-more summary::after { content: ""; width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform 0.25s ease; }
+.pr-more[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.pr-more summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 4px; }
+.pr-more__text { display: grid; gap: 10px; padding: 4px 0 8px; }
+.pr-more__label { color: var(--ink); font-weight: 500; }
+.pr-more ul { display: grid; gap: 8px; margin: 0; padding-left: 18px; list-style: disc; }
 .pr-services { display: grid; gap: 16px; margin: 40px 0 0; padding: 0; list-style: none; }
 .pr-service { display: flex; flex-direction: column; gap: 8px; padding: 28px; border-radius: 10px; background: var(--deep); color: #fff; }
 .pr-service .small { color: rgba(255, 255, 255, 0.75); }
@@ -1768,7 +1772,7 @@ a:hover .photo img,
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pr-btn, .pr-btn::after, .pr-ghost, .pr-books li, .pr-card__photo img, .pr-prizes li, .pr-card__link span { transition: none; }
+  .pr-btn, .pr-btn::after, .pr-ghost, .pr-books li, .pr-card__photo img, .pr-prizes li, .pr-more summary::after { transition: none; }
 }
 
 @media (min-width: 640px) {

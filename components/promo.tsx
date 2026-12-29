@@ -5,13 +5,13 @@ import { Activity, Bot, CreditCard, Headphones, Laptop, Smartphone, Speaker, Tab
 import { promo } from "@/config/promo";
 import registry from "@/config/registry.json";
 import rankingData from "@/config/ranking.json";
-import { book, company } from "@/lib/data";
+import { book, bundleOrderUrl } from "@/lib/data";
 import { getCatalogBook, booksAuthor } from "@/lib/books";
 import { booksAuthorKz, getCatalogBookKz, tetradKz } from "@/lib/books-kz";
 import { BUNDLE_PRICE, BUNDLE_SEPARATE_FROM, formatTenge } from "@/lib/offer";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { TrackBookView } from "@/components/tracked";
+import { TrackBookView, TrackedLink } from "@/components/tracked";
 
 type Lang = "ru" | "kk";
 
@@ -31,6 +31,9 @@ const price = formatTenge(BUNDLE_PRICE);
 const separate = formatTenge(BUNDLE_SEPARATE_FROM);
 const mainPrize = formatTenge(promo.mainPrize);
 
+// Кнопки «Купить» ведут сразу в WhatsApp, нажатие отправляет в Meta InitiateCheckout и Contact.
+const orderUrlKk = `https://wa.me/77753928056?text=${encodeURIComponent("Сайттан жазып отырмын: 27 000 ₸ топтаманы (үш кітап, SAPNUM және академия) сатып алғым келеді")}`;
+
 const content = {
   ru: {
     kicker: "Издательство ÖZGERIM",
@@ -44,13 +47,13 @@ const content = {
       { title: "Рассрочка на 12 месяцев", text: "Комплект можно оплатить в рассрочку Kaspi на 12 месяцев." },
     ],
     buy: "Купить комплект",
-    bookHref: "/bundle",
+    orderUrl: bundleOrderUrl,
     seeKit: "Что в комплекте",
     kitKicker: "В комплекте",
     kitTitle: `Комплект за ${price}`,
     booksLabel: "Книги",
     bookLink: "Подробнее о книге",
-    booksBase: "/books",
+    bookInside: "Что в книге",
     services: [
       { kicker: "SAPNUM", title: "Год размещения компании на SAPNUM", text: "Профиль вашей компании на международной платформе." },
       { kicker: "Академия", title: "Год в академии SAPNUM", text: "Практическое обучение бизнесу: продажи, финансы, команда и масштабирование на реальных международных кейсах." },
@@ -103,13 +106,13 @@ const content = {
       { title: "12 айға бөліп төлеу", text: "Топтаманы Kaspi арқылы 12 айға бөліп төлеуге болады." },
     ],
     buy: "Топтаманы сатып алу",
-    bookHref: "/kz/bundle",
+    orderUrl: orderUrlKk,
     seeKit: "Топтамада не бар",
     kitKicker: "Топтамада",
     kitTitle: `Топтама — ${price}`,
     booksLabel: "Кітаптар",
     bookLink: "Кітап туралы толығырақ",
-    booksBase: "/kz/books",
+    bookInside: "Кітапта не бар",
     services: [
       { kicker: "SAPNUM", title: "Компанияның SAPNUM-да бір жыл орналасуы", text: "Компанияңыздың халықаралық платформадағы профилі." },
       { kicker: "Академия", title: "SAPNUM академиясында бір жыл", text: "Бизнесті практикалық оқыту: сату, қаржы, команда және масштабтау нақты халықаралық кейстерде." },
@@ -153,35 +156,35 @@ const content = {
 };
 
 // Три книги комплекта: обложки и описания берутся из каталога, ничего не дублируется.
+// Отрывки (excerpt) сюда не выводим: они сочинены без рукописей.
 function kitBooks(lang: Lang) {
   if (lang === "kk") {
     const god = getCatalogBookKz("god-and-businessman")!;
     const nomad = getCatalogBookKz("nomad-money-code")!;
     return [
-      { slug: null, title: tetradKz.title, author: tetradKz.authors, text: tetradKz.subtitle, cover: tetradKz.cover, alt: `«${tetradKz.title}»` },
-      { slug: god.slug, title: god.title, author: booksAuthorKz, text: god.tagline, cover: god.cover, alt: god.alt },
-      { slug: nomad.slug, title: nomad.title, author: booksAuthorKz, text: nomad.tagline, cover: nomad.cover, alt: nomad.alt },
+      { title: tetradKz.title, author: tetradKz.authors, text: [tetradKz.subtitle, tetradKz.note], inside: tetradKz.questions.map((q) => q.title), cover: tetradKz.cover, alt: `«${tetradKz.title}»` },
+      { title: god.title, author: booksAuthorKz, text: [god.tagline], inside: [], cover: god.cover, alt: god.alt },
+      { title: nomad.title, author: booksAuthorKz, text: [nomad.tagline], inside: [], cover: nomad.cover, alt: nomad.alt },
     ];
   }
   const god = getCatalogBook("god-and-businessman")!;
   const nomad = getCatalogBook("nomad-money-code")!;
   return [
-    { slug: null, title: book.title, author: book.authors, text: book.subtitle, cover: "/images/tetrad-mockup-v2.jpg", alt: `Обложка книги «${book.title}»` },
-    { slug: god.slug, title: god.title, author: booksAuthor, text: god.tagline, cover: god.cover, alt: god.alt },
-    { slug: nomad.slug, title: nomad.title, author: booksAuthor, text: nomad.tagline, cover: nomad.cover, alt: nomad.alt },
+    { title: book.title, author: book.authors, text: [book.subtitle, book.note], inside: book.questions.map((q) => q.title), cover: "/images/tetrad-mockup-v2.jpg", alt: `Обложка книги «${book.title}»` },
+    { title: god.title, author: booksAuthor, text: [god.tagline], inside: [], cover: god.cover, alt: god.alt },
+    { title: nomad.title, author: booksAuthor, text: [nomad.tagline], inside: [], cover: nomad.cover, alt: nomad.alt },
   ];
 }
 
 export function PromoPage({ lang = "ru" }: { lang?: Lang }) {
   const t = content[lang];
   const books = kitBooks(lang);
-  const site = company.site.replace("https://", "");
 
   return (
     <>
       <TrackBookView />
       {/* Без пунктов меню: из рекламы не уводим на другие страницы (просьба Магжана 29.12.2026). */}
-      <Header lang={lang} action={{ href: t.bookHref, label: t.buy }} />
+      <Header lang={lang} action={{ href: t.orderUrl, label: t.buy }} />
       <main id="main" lang={lang} className={`${serif.variable} promo pr`}>
         <section className="section--deep pr-hero">
           <div className="wrap pr-hero__grid">
@@ -200,7 +203,7 @@ export function PromoPage({ lang = "ru" }: { lang?: Lang }) {
                 <span className="pr-price__pay">{t.installment}</span>
               </p>
               <div className="pr-actions">
-                <Link href={t.bookHref} className="pr-btn">{t.buy}</Link>
+                <TrackedLink event="InitiateCheckout" href={t.orderUrl} target="_blank" rel="noopener noreferrer" className="pr-btn">{t.buy}</TrackedLink>
                 <a href="#kit" className="pr-ghost">{t.seeKit}</a>
               </div>
             </div>
@@ -229,13 +232,24 @@ export function PromoPage({ lang = "ru" }: { lang?: Lang }) {
                   <span className="pr-card__no">0{i + 1}</span>
                   <h3 className="pr-card__title">{b.title}</h3>
                   <p className="small pr-card__author">{b.author}</p>
-                  <p className="small">{b.text}</p>
-                  {b.slug ? (
-                    <Link href={`${t.booksBase}/${b.slug}`} className="pr-card__link">
-                      {t.bookLink} <span aria-hidden>→</span>
-                      <span className="pr-card__url">{site}{t.booksBase}/{b.slug}</span>
-                    </Link>
-                  ) : null}
+                  <details className="pr-more">
+                    <summary>{t.bookLink}</summary>
+                    <div className="pr-more__text">
+                      {b.text.map((p) => (
+                        <p key={p} className="small">{p}</p>
+                      ))}
+                      {b.inside.length ? (
+                        <>
+                          <p className="small pr-more__label">{t.bookInside}</p>
+                          <ul>
+                            {b.inside.map((q) => (
+                              <li key={q} className="small">{q}</li>
+                            ))}
+                          </ul>
+                        </>
+                      ) : null}
+                    </div>
+                  </details>
                 </li>
               ))}
             </ul>
@@ -256,7 +270,7 @@ export function PromoPage({ lang = "ru" }: { lang?: Lang }) {
                 <span className="pr-price__old">{t.separate}</span>
                 <span className="pr-price__pay">{t.installment}</span>
               </p>
-              <Link href={t.bookHref} className="pr-btn">{t.buy}</Link>
+              <TrackedLink event="InitiateCheckout" href={t.orderUrl} target="_blank" rel="noopener noreferrer" className="pr-btn">{t.buy}</TrackedLink>
             </div>
 
             <ul className="pr-pay">
@@ -317,7 +331,7 @@ export function PromoPage({ lang = "ru" }: { lang?: Lang }) {
               ))}
             </ol>
             <div className="pr-actions pr-reveal">
-              <Link href={t.bookHref} className="pr-btn pr-btn--dark">{t.buy}</Link>
+              <TrackedLink event="InitiateCheckout" href={t.orderUrl} target="_blank" rel="noopener noreferrer" className="pr-btn pr-btn--dark">{t.buy}</TrackedLink>
             </div>
           </div>
         </section>
@@ -381,7 +395,7 @@ export function PromoPage({ lang = "ru" }: { lang?: Lang }) {
             <h2 className="pr-h2 pr-reveal">{t.closeTitle}</h2>
             <p className="body pr-lead pr-reveal">{t.lead}</p>
             <div className="pr-actions pr-reveal">
-              <Link href={t.bookHref} className="pr-btn">{t.buy}</Link>
+              <TrackedLink event="InitiateCheckout" href={t.orderUrl} target="_blank" rel="noopener noreferrer" className="pr-btn">{t.buy}</TrackedLink>
               <Link href={t.rulesHref} className="pr-ghost">{t.rules}</Link>
             </div>
             <p className="pr-meta">{t.meta}</p>
@@ -389,7 +403,7 @@ export function PromoPage({ lang = "ru" }: { lang?: Lang }) {
         </section>
       </main>
       <Footer lang={lang} />
-      <Link href={t.bookHref} className="sticky-cta">{t.buy} · {price}</Link>
+      <TrackedLink event="InitiateCheckout" href={t.orderUrl} target="_blank" rel="noopener noreferrer" className="sticky-cta">{t.buy} · {price}</TrackedLink>
     </>
   );
 }
