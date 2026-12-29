@@ -11,9 +11,9 @@ import { FounderShort } from "@/components/founder-short";
 import { Press } from "@/components/press";
 import { TrackBookView, TrackedLink } from "@/components/tracked";
 
-const title = "Три книги, SAPNUM и академия — 27 000 ₸";
+const title = "Три книги, SAPNUM и академия — 15 000 ₸";
 const description =
-  "Комплект за 27 000 ₸: «Тетрадь в клетку» (роман, который дядя и племянник Абиловы написали вместе), «Бог и ментальность бизнесмена», «Код денег номадов», год размещения компании на SAPNUM и год в академии SAPNUM.";
+  "Комплект за 15 000 ₸: «Тетрадь в клетку» (роман, который дядя и племянник Абиловы написали вместе), «Бог и ментальность бизнесмена», «Код денег номадов», год размещения компании на SAPNUM и год в академии SAPNUM.";
 
 export const metadata: Metadata = {
   title: "Комплект: три книги, SAPNUM и академия",
@@ -50,10 +50,10 @@ export default function BundlePage() {
                 </p>
                 <div className="bookhero__cta">
                   <TrackedLink event="InitiateCheckout" href={bundleOrderUrl} target="_blank" rel="noopener noreferrer" className="pill pill--glass">
-                    Купить комплект за 27 000 ₸
+                    Купить комплект за 15 000 ₸
                   </TrackedLink>
                 </div>
-                <BookBonuses title={book.title} heading="Что вы получите вместе с комплектом" button="Купить комплект в WhatsApp" message="Здравствуйте! Хочу купить комплект за 27 000 ₸ (три книги, SAPNUM и академия). Расскажите, пожалуйста, про бонусы." subtitle="Эти бонусы получает каждый покупатель." first="В комплекте: год размещения компании на SAPNUM и год в академии SAPNUM." />
+                <BookBonuses title={book.title} heading="Что вы получите вместе с комплектом" button="Купить комплект в WhatsApp" message="Здравствуйте! Хочу купить комплект за 15 000 ₸ (три книги, SAPNUM и академия). Расскажите, пожалуйста, про бонусы." subtitle="Эти бонусы получает каждый покупатель." first="В комплекте: год размещения компании на SAPNUM и год в академии SAPNUM." />
               </div>
               <div className="photo bookhero__photo bookhero__photo--cover bookhero__photo--mock" data-enter>
                 <Image
@@ -82,7 +82,7 @@ export default function BundlePage() {
             <div className="buy__pay">
               <Included bundle />
               <TrackedLink event="InitiateCheckout" href={bundleOrderUrl} target="_blank" rel="noopener noreferrer" className="pill">
-                Купить комплект за 27 000 ₸
+                Купить комплект за 15 000 ₸
               </TrackedLink>
             </div>
           </div>
@@ -99,7 +99,7 @@ export default function BundlePage() {
 
         <section className="section section--deep">
           <div className="wrap bookend">
-            <h2 className="h2">Три книги, SAPNUM и академия — 27 000 ₸</h2>
+            <h2 className="h2">Три книги, SAPNUM и академия — 15 000 ₸</h2>
             <p className="body">Напишите нам в WhatsApp — оформим комплект.</p>
             <p className="bookend__price"><BundlePrice lang="ru" /></p>
             <div className="bookend__actions">

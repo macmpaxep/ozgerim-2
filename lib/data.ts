@@ -114,7 +114,7 @@ export const bookReceiptUrl = `https://wa.me/77753928056?text=${encodeURICompone
 // Заказ книги «Тетрадь в клетку» и заказ комплекта идут в WhatsApp с разными сообщениями.
 export const bookOrderUrl = bookWhatsappUrl;
 export const bookQuestionUrl = `https://wa.me/77753928056?text=${encodeURIComponent("Здравствуйте! У меня вопрос по книге «Тетрадь в клетку»")}`;
-export const bundleOrderUrl = `https://wa.me/77753928056?text=${encodeURIComponent("Пишу из сайта, хочу купить комплект за 27 000 ₸: три книги, SAPNUM и академия")}`;
+export const bundleOrderUrl = `https://wa.me/77753928056?text=${encodeURIComponent("Пишу из сайта, хочу купить комплект за 15 000 ₸: три книги, SAPNUM и академия")}`;
 
 export const book = {
   title: "Тетрадь в клетку",

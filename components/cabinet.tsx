@@ -55,7 +55,7 @@ function drawStory(code: string, font: string): HTMLCanvasElement {
   write("Читаю книги ÖZGERIM и развиваю бизнес на SAPNUM", 420, 96, "#fff");
   write("Мой код", 1000, 48, "rgba(255,255,255,0.75)");
   write(code, 1070, 190, "#ee8a5e", 500);
-  write("Три книги, SAPNUM и академия — 27 000 ₸", 1420, 52, "#fff");
+  write("Три книги, SAPNUM и академия — 15 000 ₸", 1420, 52, "#fff");
   write("ozgerim.com/promo", 1700, 44, "rgba(255,255,255,0.75)");
   return c;
 }

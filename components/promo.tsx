@@ -25,7 +25,7 @@ const serif = Source_Serif_4({
 const price = formatTenge(BUNDLE_PRICE);
 
 // Кнопки «Купить» ведут сразу в WhatsApp, нажатие отправляет в Meta InitiateCheckout и Contact.
-const orderUrlKk = `https://wa.me/77753928056?text=${encodeURIComponent("Сайттан жазып отырмын: 27 000 ₸ топтаманы (үш кітап, SAPNUM және академия) сатып алғым келеді")}`;
+const orderUrlKk = `https://wa.me/77753928056?text=${encodeURIComponent("Сайттан жазып отырмын: 15 000 ₸ топтаманы (үш кітап, SAPNUM және академия) сатып алғым келеді")}`;
 
 const content = {
   ru: {

@@ -10,9 +10,9 @@ import { FounderShort } from "@/components/founder-short";
 import { Press } from "@/components/press";
 import { TrackBookView, TrackedLink } from "@/components/tracked";
 
-const title = "Үш кітап, SAPNUM және академия — 27 000 ₸";
+const title = "Үш кітап, SAPNUM және академия — 15 000 ₸";
 const description =
-  "27 000 ₸ топтама: «Торкөз дәптер» (Қаныш Әбілов пен Айбар Әбілов бірге жазған роман), «Құдай және кәсіпкердің менталитеті», «Көшпенділердің ақша коды», компанияңыздың SAPNUM-да бір жыл орналасуы және SAPNUM академиясында бір жыл.";
+  "15 000 ₸ топтама: «Торкөз дәптер» (Қаныш Әбілов пен Айбар Әбілов бірге жазған роман), «Құдай және кәсіпкердің менталитеті», «Көшпенділердің ақша коды», компанияңыздың SAPNUM-да бір жыл орналасуы және SAPNUM академиясында бір жыл.";
 
 export const metadata: Metadata = {
   title: "Топтама: үш кітап, SAPNUM және академия",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
 };
 
-const orderUrl = `https://wa.me/77753928056?text=${encodeURIComponent("Сайттан жазып отырмын: 27 000 ₸ топтаманы (үш кітап, SAPNUM және академия) сатып алғым келеді")}`;
+const orderUrl = `https://wa.me/77753928056?text=${encodeURIComponent("Сайттан жазып отырмын: 15 000 ₸ топтаманы (үш кітап, SAPNUM және академия) сатып алғым келеді")}`;
 
 export default function BundlePageKz() {
   return (
@@ -51,7 +51,7 @@ export default function BundlePageKz() {
                 </p>
                 <div className="bookhero__cta">
                   <TrackedLink event="InitiateCheckout" href={orderUrl} target="_blank" rel="noopener noreferrer" className="pill pill--glass">
-                    Топтаманы 27 000 ₸-ге сатып алу
+                    Топтаманы 15 000 ₸-ге сатып алу
                   </TrackedLink>
                 </div>
               </div>
@@ -81,7 +81,7 @@ export default function BundlePageKz() {
             </div>
             <div className="buy__pay">
               <TrackedLink event="InitiateCheckout" href={orderUrl} target="_blank" rel="noopener noreferrer" className="pill">
-                Топтаманы 27 000 ₸-ге сатып алу
+                Топтаманы 15 000 ₸-ге сатып алу
               </TrackedLink>
             </div>
           </div>
@@ -112,7 +112,7 @@ export default function BundlePageKz() {
 
         <section className="section section--deep">
           <div className="wrap bookend">
-            <h2 className="h2">Үш кітап, SAPNUM және академия — 27 000 ₸</h2>
+            <h2 className="h2">Үш кітап, SAPNUM және академия — 15 000 ₸</h2>
             <p className="body">Бізге WhatsApp-қа жазыңыз — топтаманы рәсімдеп береміз.</p>
             <p className="bookend__price"><BundlePrice lang="kk" /></p>
             <div className="bookend__actions">

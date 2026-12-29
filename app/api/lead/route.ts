@@ -52,7 +52,7 @@ export async function POST(request: Request) {
 
   const time = new Date().toLocaleString("ru-RU", { timeZone: "Asia/Almaty", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
   const text = [
-    "Новая заявка: комплект за 27 000 ₸",
+    "Новая заявка: комплект за 15 000 ₸",
     `Имя: ${name}`,
     `Телефон: +${phone}`,
     `Написать в WhatsApp: https://wa.me/${phone}`,
