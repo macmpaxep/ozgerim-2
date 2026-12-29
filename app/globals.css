@@ -1808,10 +1808,12 @@ a:hover .photo img,
 /* мобильные карточки книг: обложка слева, текст справа */
 @media (max-width: 639px) {
   .pr-cards { gap: 32px; }
-  .pr-card { display: grid; grid-template-columns: 38% 1fr; column-gap: 18px; align-content: start; }
-  .pr-card > * { grid-column: 2; }
-  .pr-card__photo { grid-column: 1; grid-row: 1 / span 6; }
-  .pr-card__no { margin-top: 0; }
+  /* обложка плавает слева, а раскрытое описание встаёт под ней на всю ширину */
+  .pr-card { display: flow-root; }
+  .pr-card__photo { float: left; width: 38%; }
+  .pr-card > :not(.pr-card__photo, .pr-more), .pr-more summary { display: block; margin: 0 0 8px calc(38% + 18px); }
+  .pr-more summary { display: flex; margin-bottom: 0; }
+  .pr-more__text { clear: left; padding-top: 14px; }
 }
 
 
