@@ -48,7 +48,10 @@ const text = {
 
 type ErrorCode = keyof (typeof text)["ru"]["errors"];
 
-export function LeadForm({ lang }: { lang: "ru" | "kk" }) {
+// Место формы на странице: приходит в сообщении Telegram вместе с заявкой.
+export type LeadPlace = "top" | "grant" | "bottom";
+
+export function LeadForm({ lang, place }: { lang: "ru" | "kk"; place: LeadPlace }) {
   const t = text[lang];
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState<ErrorCode | null>(null);
@@ -67,7 +70,7 @@ export function LeadForm({ lang }: { lang: "ru" | "kk" }) {
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, phone, website, lang }),
+        body: JSON.stringify({ name, phone, website, lang, place }),
       });
       if (!res.ok) {
         const code = ((await res.json().catch(() => null)) as { error?: string } | null)?.error;
@@ -76,7 +79,7 @@ export function LeadForm({ lang }: { lang: "ru" | "kk" }) {
         return;
       }
       // в Meta уходит только факт заявки, без имени и телефона
-      if (!website) track("Lead", { content_name: "Заявка на комплект /promo" });
+      if (!website) track("Lead", { content_name: "Заявка на комплект /promo", content_category: place });
       setStatus("done");
     } catch {
       setError("send");
@@ -85,7 +88,7 @@ export function LeadForm({ lang }: { lang: "ru" | "kk" }) {
   }
 
   return (
-    <div id="order" className="gr-card pr-lead-form">
+    <div id={`order-${place}`} className="gr-card pr-lead-form">
       {status === "done" ? (
         <div role="status">
           <h3 className="pr-main__title">{t.done}</h3>

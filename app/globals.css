@@ -1829,6 +1829,9 @@ a:hover .photo img,
 .gr-note { margin-top: 16px; max-width: 46em; }
 .gr .pr-steps li { border-color: rgba(23, 53, 69, 0.2); }
 .pr-lead-form { margin-top: 40px; gap: 12px; scroll-margin-top: 24px; }
+.gr .pr-lead-form { margin-top: clamp(40px, 6vw, 72px); }
+.gr .pr-lead-form, .pr-close .pr-lead-form { background: #fff; }
+.pr-close .pr-lead-form .small, .pr-close .pr-lead-form .body, .pr-close .pr-lead-form .field > span { color: var(--text); }
 .pr-lead-form form { display: grid; gap: 16px; margin-top: 12px; }
 .pr-lead-form .pr-btn { border: 0; font: inherit; cursor: pointer; }
 .pr-lead-form .pr-btn:disabled { opacity: 0.65; cursor: wait; }

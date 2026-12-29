@@ -8,7 +8,7 @@ import { booksAuthorKz, getCatalogBookKz, tetradKz } from "@/lib/books-kz";
 import { BUNDLE_PRICE, formatTenge } from "@/lib/offer";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { LeadForm } from "@/components/lead-form";
+import { LeadForm, type LeadPlace } from "@/components/lead-form";
 import { TrackBookView, TrackedLink } from "@/components/tracked";
 import { leadsReady } from "@/lib/leads";
 
@@ -189,6 +189,8 @@ function kitBooks(lang: Lang) {
 export function PromoPage({ lang = "ru" }: { lang?: Lang }) {
   const t = content[lang];
   const books = kitBooks(lang);
+  // форма появляется, только когда на хостинге задан бот: иначе заявка никуда не дойдёт
+  const form = (place: LeadPlace) => (leadsReady() ? <LeadForm lang={lang} place={place} /> : null);
 
   return (
     <>
@@ -272,6 +274,8 @@ export function PromoPage({ lang = "ru" }: { lang?: Lang }) {
               ))}
             </ul>
 
+            {form("top")}
+
             <h2 className="pr-h2 pr-sub-h pr-reveal">{t.gainTitle}</h2>
             <ul className="gr-grid">
               {t.gain.map((g) => (
@@ -299,9 +303,6 @@ export function PromoPage({ lang = "ru" }: { lang?: Lang }) {
                 </li>
               ))}
             </ul>
-
-            {/* форма появляется, только когда на хостинге задан бот: иначе заявка никуда не дойдёт */}
-            {leadsReady() ? <LeadForm lang={lang} /> : null}
           </div>
         </section>
 
@@ -332,6 +333,8 @@ export function PromoPage({ lang = "ru" }: { lang?: Lang }) {
                 </li>
               ))}
             </ol>
+
+            {form("grant")}
 
             <div className="gr-two">
               <div className="gr-card pr-reveal">
@@ -381,6 +384,7 @@ export function PromoPage({ lang = "ru" }: { lang?: Lang }) {
             <div className="pr-actions pr-reveal">
               <TrackedLink event="InitiateCheckout" href={t.orderUrl} target="_blank" rel="noopener noreferrer" className="pr-btn">{t.buy}</TrackedLink>
             </div>
+            {form("bottom")}
           </div>
         </section>
       </main>

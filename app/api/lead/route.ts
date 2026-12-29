@@ -25,6 +25,8 @@ function normalizePhone(raw: string) {
   return d.length >= 11 && d.length <= 15 ? d : null;
 }
 
+const PLACES: Record<string, string> = { top: "первая, после описания комплекта", grant: "вторая, в разделе про грант", bottom: "третья, внизу страницы" };
+
 // Ответ содержит только код ошибки: тексты на двух языках лежат в форме.
 const fail = (code: "bad" | "name" | "phone" | "limit" | "send", status: number) => Response.json({ error: code }, { status });
 
@@ -55,6 +57,7 @@ export async function POST(request: Request) {
     `Телефон: +${phone}`,
     `Написать в WhatsApp: https://wa.me/${phone}`,
     `Страница: ${body.lang === "kk" ? "/kz/promo (казахская)" : "/promo (русская)"}`,
+    `Форма: ${(typeof body.place === "string" && PLACES[body.place]) || "не указана"}`,
     `Время: ${time}`,
   ].join("\n");
 
