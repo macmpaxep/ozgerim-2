@@ -38,6 +38,11 @@ const content = {
     lead: `Бонус для покупателей: ${mainPrize} на запуск или развитие своего дела и ещё 30 призов`,
     facts: ["3 книги", "Год размещения компании на SAPNUM", "Год в академии SAPNUM"],
     separate: `по отдельности — от ${separate}`,
+    installment: "Можно в рассрочку Kaspi на 12 месяцев",
+    pay: [
+      { title: "Оплата через Kaspi", text: "Напишите нам в WhatsApp, и мы оформим заказ." },
+      { title: "Рассрочка на 12 месяцев", text: "Комплект можно оплатить в рассрочку Kaspi на 12 месяцев." },
+    ],
     buy: "Купить комплект",
     bookHref: "/bundle",
     seeKit: "Что в комплекте",
@@ -92,6 +97,11 @@ const content = {
     lead: `Сатып алушыларға бонус: өз ісіңізді ашуға немесе дамытуға ${mainPrize} және тағы 30 жүлде`,
     facts: ["3 кітап", "Компанияның SAPNUM-да бір жыл орналасуы", "SAPNUM академиясында бір жыл"],
     separate: `бөлек — ${separate}-ден бастап`,
+    installment: "Kaspi арқылы 12 айға бөліп төлеуге болады",
+    pay: [
+      { title: "Kaspi арқылы төлеу", text: "Бізге WhatsApp-қа жазыңыз, тапсырысты рәсімдейміз." },
+      { title: "12 айға бөліп төлеу", text: "Топтаманы Kaspi арқылы 12 айға бөліп төлеуге болады." },
+    ],
     buy: "Топтаманы сатып алу",
     bookHref: "/kz/bundle",
     seeKit: "Топтамада не бар",
@@ -186,6 +196,7 @@ export function PromoPage({ lang = "ru" }: { lang?: Lang }) {
               <p className="pr-price">
                 <span className="pr-price__now">{price}</span>
                 <span className="pr-price__old">{t.separate}</span>
+                <span className="pr-price__pay">{t.installment}</span>
               </p>
               <div className="pr-actions">
                 <Link href={t.bookHref} className="pr-btn">{t.buy}</Link>
@@ -242,9 +253,19 @@ export function PromoPage({ lang = "ru" }: { lang?: Lang }) {
               <p className="pr-price">
                 <span className="pr-price__now">{price}</span>
                 <span className="pr-price__old">{t.separate}</span>
+                <span className="pr-price__pay">{t.installment}</span>
               </p>
               <Link href={t.bookHref} className="pr-btn">{t.buy}</Link>
             </div>
+
+            <ul className="pr-pay">
+              {t.pay.map((p) => (
+                <li key={p.title} className="pr-reveal">
+                  <h3 className="pr-card__title">{p.title}</h3>
+                  <p className="small">{p.text}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

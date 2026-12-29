@@ -1722,6 +1722,9 @@ a:hover .photo img,
 .pr-buy { display: flex; flex-direction: column; gap: 24px; margin-top: 40px; padding: 32px 24px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .pr-buy .pr-price { margin-top: 0; }
 .pr-buy .pr-price__old { color: var(--text); }
+.pr-price__pay { margin-top: 6px; font-size: 1rem; font-weight: 500; }
+.pr-pay { display: grid; gap: 24px; margin: 32px 0 0; padding: 0; list-style: none; }
+.pr-pay li { display: flex; flex-direction: column; gap: 8px; }
 
 /* приз */
 .pr-main { display: flex; flex-direction: column; gap: 10px; padding: 36px 24px; border-radius: 12px; background: var(--deep); color: #fff; }
@@ -1772,7 +1775,7 @@ a:hover .photo img,
   .pr-actions { flex-direction: row; flex-wrap: wrap; }
   .pr-actions > * { width: auto; }
   .pr-prizes { grid-template-columns: repeat(3, 1fr); }
-  .pr-services, .pr-dates, .pr-steps { grid-template-columns: repeat(2, 1fr); }
+  .pr-services, .pr-dates, .pr-steps, .pr-pay { grid-template-columns: repeat(2, 1fr); }
   .pr-steps { grid-template-columns: repeat(3, 1fr); }
   .pr-buy { flex-direction: row; align-items: center; justify-content: space-between; padding-inline: 0; }
   .pr-cards { grid-template-columns: repeat(3, 1fr); gap: 24px; }
