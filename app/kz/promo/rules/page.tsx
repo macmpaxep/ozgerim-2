@@ -3,7 +3,7 @@ import { company } from "@/lib/data";
 import { PromoRules } from "@/components/promo-rules";
 
 export const metadata: Metadata = {
-  title: "«SAPNUM жобалары» байқауының ережелері",
+  title: "«Жеті жоба» байқауының ережелері",
   alternates: { canonical: `${company.site}/kz/promo/rules` },
 };
 
