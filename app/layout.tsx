@@ -3,6 +3,7 @@ import { Onest } from "next/font/google";
 import "./globals.css";
 import { company } from "@/lib/data";
 import { MetaPixel } from "@/components/meta-pixel";
+import { TestModeBadge } from "@/components/test-mode-badge";
 import { RefCapture } from "@/components/ref-capture";
 
 const sans = Onest({
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <MetaPixel />
         <RefCapture />
+        <TestModeBadge />
       </body>
     </html>
   );

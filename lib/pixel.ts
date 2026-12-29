@@ -2,6 +2,7 @@
 export const META_PIXEL_ID = "1846697113191453";
 
 import { bookOffer } from "@/config/book";
+import { isTestMode } from "./test-mode";
 import { currentPrice, tetradPrice } from "./offer";
 
 // Один и тот же набор параметров для ViewContent, InitiateCheckout и серверного Purchase.
@@ -41,7 +42,7 @@ declare global {
 // страницы срабатывает раньше скрипта), пробуем ещё несколько раз в течение ~6 секунд.
 // Если пиксель так и не появился (блокировщик рекламы и т.п.), просто ничего не делаем.
 export function track(event: string, params?: FbqParams, attempt = 0) {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined" || isTestMode()) return;
   if (typeof window.fbq !== "function") {
     if (attempt < 20) setTimeout(() => track(event, params, attempt + 1), 300);
     return;
