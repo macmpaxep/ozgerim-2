@@ -10,7 +10,6 @@ const links = [
   { href: "/#founder", label: "Президент" },
   { href: "/#portfolio", label: "Проекты" },
   { href: "/books", label: "Книги" },
-  { href: "/promo", label: "Розыгрыш" },
   { href: "/#contact", label: "Контакты" },
 ];
 
@@ -19,7 +18,6 @@ const linksKk = [
   { href: "/#founder", label: "Президент" },
   { href: "/#portfolio", label: "Жобалар" },
   { href: "/kz/books", label: "Кітаптар" },
-  { href: "/kz/promo", label: "Ұтыс ойыны" },
   { href: "/#contact", label: "Байланыс" },
 ];
 

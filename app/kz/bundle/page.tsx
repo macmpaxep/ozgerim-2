@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { company } from "@/lib/data";
 import { bookNewEraKz, tetradKz as book } from "@/lib/books-kz";
 import { BundlePrice } from "@/components/book-offer";
@@ -55,9 +54,6 @@ export default function BundlePageKz() {
                     Топтаманы 27 000 ₸-ге сатып алу
                   </TrackedLink>
                 </div>
-                <p className="small bookhero__note">
-                  Сатып алушылар арасында — өз ісіңізге 5 000 000 ₸ және 30 жүлде. Ережелер: <Link href="/kz/promo">ozgerim.com/kz/promo</Link>
-                </p>
               </div>
               <div className="photo bookhero__photo" data-enter>
                 <Image

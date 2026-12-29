@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { book, bookNewEra, bundleOrderUrl, company } from "@/lib/data";
 import { BookBonuses } from "@/components/book-bonuses";
 import { Included, Sapnum } from "@/components/sapnum";
@@ -54,9 +53,6 @@ export default function BundlePage() {
                     Купить комплект за 27 000 ₸
                   </TrackedLink>
                 </div>
-                <p className="small bookhero__note">
-                  Среди покупателей — 5 000 000 ₸ на своё дело и 30 призов. Правила: <Link href="/promo">ozgerim.com/promo</Link>
-                </p>
                 <BookBonuses title={book.title} heading="Что вы получите вместе с комплектом" button="Купить комплект в WhatsApp" message="Здравствуйте! Хочу купить комплект за 27 000 ₸ (три книги, SAPNUM и академия). Расскажите, пожалуйста, про бонусы." subtitle="Эти бонусы получает каждый покупатель." first="В комплекте: год размещения компании на SAPNUM и год в академии SAPNUM." />
               </div>
               <div className="photo bookhero__photo bookhero__photo--cover bookhero__photo--mock" data-enter>

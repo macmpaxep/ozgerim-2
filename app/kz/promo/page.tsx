@@ -3,7 +3,7 @@ import { company } from "@/lib/data";
 import { PromoPage } from "@/components/promo";
 
 const title = "Үш кітап, SAPNUM және академия — 27 000 ₸";
-const description = "27 000 ₸ топтама: үш кітап, компанияның SAPNUM-да бір жыл орналасуы және SAPNUM академиясында бір жыл. Сатып алушыларға бонус: өз ісіңізді ашуға немесе дамытуға 5 000 000 ₸ және тағы 30 жүлде.";
+const description = "27 000 ₸ топтама: үш кітап, компанияның SAPNUM-да бір жыл орналасуы және SAPNUM академиясында бір жыл. Kaspi арқылы төлеу, 12 айға бөліп төлеуге болады.";
 
 export const metadata: Metadata = {
   title,

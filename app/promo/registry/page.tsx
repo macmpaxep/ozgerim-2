@@ -37,7 +37,7 @@ export default function RegistryPage() {
                 </tbody>
               </table>
             ) : (
-              <p className="body">Реестр опубликуем перед прямым эфиром.</p>
+              <p className="body">Розыгрыш снят с сайта 29.12.2026, реестр не публикуется.</p>
             )}
           </div>
         </section>

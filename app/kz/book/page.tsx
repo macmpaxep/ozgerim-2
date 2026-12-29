@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { company } from "@/lib/data";
 import { bookNewEraKz, tetradKz as book } from "@/lib/books-kz";
 import { OfferPrice } from "@/components/book-offer";
@@ -124,9 +123,6 @@ export default function BookPageKz() {
                 WhatsApp-қа жазу
               </TrackedLink>
             </div>
-            <p className="small bookend__raffle">
-              Топтама сатып алушыларға: өз ісіңізге 5 000 000 ₸ ұтысы. <Link href="/kz/promo">Ұтыс туралы толығырақ</Link>
-            </p>
           </div>
         </section>
       </main>

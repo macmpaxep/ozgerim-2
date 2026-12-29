@@ -7,13 +7,20 @@ const renamedBooks = [
 
 const nextConfig: NextConfig = {
   async redirects() {
-    return renamedBooks.flatMap(([from, to]) =>
+    // Правил нового конкурса пока нет, поэтому старый адрес ведёт в архив. Появятся правила: уберите oldRules.
+    const oldRules = ["", "/kz"].map((prefix) => ({
+      source: `${prefix}/promo/rules`,
+      destination: `${prefix}/promo/rules/archive`,
+      permanent: false,
+    }));
+    const books = renamedBooks.flatMap(([from, to]) =>
       ["", "/kz"].map((prefix) => ({
         source: `${prefix}/books/${from}`,
         destination: `${prefix}/books/${to}`,
         permanent: true,
       })),
     );
+    return [...oldRules, ...books];
   },
   turbopack: {
     rules: {
