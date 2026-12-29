@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { promo } from "@/config/promo";
+import { contestRules } from "@/config/contest";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 
@@ -8,8 +9,15 @@ const t = {
   kk: { title: "«ÖZGERIM ұтыс ойыны» жарнамалық акциясының ережелері", toc: "Бөлімдер", back: "← Топтамаға", href: "/kz/promo", note: "Мұрағат. Ұтыс ойынының ережелері 16.12.2026 бастап 29.12.2026 дейін қолданылды. Ұтыс ойыны сайттан алынды, жаңа сатып алулар оған қатыспайды." },
 };
 
-export function PromoRules({ lang = "ru" }: { lang?: "ru" | "kk" }) {
-  const l = t[lang];
+const contest = {
+  ru: { title: "Правила конкурса «Семь проектов»", toc: "Разделы", back: "← К комплекту", href: "/promo", note: "Победителей выбирают судьи по баллам." },
+  kk: { title: "«Жеті жоба» байқауының ережелері", toc: "Бөлімдер", back: "← Топтамаға", href: "/kz/promo", note: "Жеңімпаздарды төрешілер ұпай бойынша таңдайды." },
+};
+
+// archive: старые правила розыгрыша; без него: правила конкурса проектов.
+export function PromoRules({ lang = "ru", archive = false }: { lang?: "ru" | "kk"; archive?: boolean }) {
+  const l = (archive ? t : contest)[lang];
+  const rules = (archive ? promo.rules : contestRules)[lang];
   return (
     <>
       <Header lang={lang} />
@@ -24,12 +32,12 @@ export function PromoRules({ lang = "ru" }: { lang?: "ru" | "kk" }) {
         <section className="section">
           <div className="wrap rules">
             <nav className="rules__toc" aria-label={l.toc}>
-              {promo.rules[lang].map((r, i) => (
+              {rules.map((r, i) => (
                 <a key={r.title} href={`#p${i + 1}`}>{r.title}</a>
               ))}
             </nav>
             <div className="rules__body">
-              {promo.rules[lang].map((r, i) => (
+              {rules.map((r, i) => (
                 <section key={r.title} id={`p${i + 1}`}>
                   <h2 className="h3">{r.title}</h2>
                   <p>{r.text}</p>

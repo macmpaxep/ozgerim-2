@@ -1,5 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Source_Serif_4 } from "next/font/google";
+import { judges, noJudges } from "@/config/contest";
 import { book, bundleOrderUrl } from "@/lib/data";
 import { getCatalogBook, booksAuthor } from "@/lib/books";
 import { booksAuthorKz, getCatalogBookKz, tetradKz } from "@/lib/books-kz";
@@ -76,7 +78,6 @@ const content = {
     score: [["Польза и спрос", 25], ["Расчёты", 25], ["План", 20], ["На что пойдёт грант", 15], ["Готовность автора", 15]] as [string, number][],
     scoreNote: "Всего 100 баллов. Если баллы равны, выше проект с лучшими расчётами. Жребий не используем.",
     judgesTitle: "Судьи",
-    judges: "[ЗАПОЛНИТЬ: имена судей, чем занимаются, фото]",
     termsTitle: "Условия",
     terms: [
       "Участвуют покупатели комплекта от 18 лет, которые находятся в Казахстане.",
@@ -85,7 +86,8 @@ const content = {
       "Отдельной платы за заявку нет.",
       "Instagram и Meta не организуют конкурс.",
     ],
-    rules: "[ЗАПОЛНИТЬ: ссылка на правила конкурса после юриста]",
+    rules: "Правила конкурса",
+    rulesHref: "/promo/rules",
     closeTitle: `Три книги, SAPNUM и академия — ${price}`,
   },
   kk: {
@@ -139,7 +141,6 @@ const content = {
     score: [["Пайда және сұраныс", 25], ["Есептер", 25], ["Жоспар", 20], ["Грант неге жұмсалады", 15], ["Автордың дайындығы", 15]] as [string, number][],
     scoreNote: "Барлығы 100 ұпай. Ұпай тең болса, есебі жақсы жоба жоғары тұрады. Жеребе тартпаймыз.",
     judgesTitle: "Төрешілер",
-    judges: "[ТОЛТЫРУ: төрешілердің аты, немен айналысады, фото]",
     termsTitle: "Шарттар",
     terms: [
       "Қазақстанда жүрген, 18 жасқа толған топтама сатып алушылары қатысады.",
@@ -148,7 +149,8 @@ const content = {
       "Өтінім үшін бөлек ақы алынбайды.",
       "Instagram мен Meta байқауды ұйымдастырмайды.",
     ],
-    rules: "[ТОЛТЫРУ: заңгерден кейін байқау ережелеріне сілтеме]",
+    rules: "Байқау ережелері",
+    rulesHref: "/kz/promo/rules",
     closeTitle: `Үш кітап, SAPNUM және академия — ${price}`,
   },
 };
@@ -345,12 +347,23 @@ export function PromoPage({ lang = "ru" }: { lang?: Lang }) {
                     <li key={f}>{f}</li>
                   ))}
                 </ul>
-                <p className="gr-todo">{t.rules}</p>
+                <Link href={t.rulesHref} className="pr-ghost pr-ghost--dark">{t.rules}</Link>
               </div>
             </div>
             <div className="gr-card gr-judges pr-reveal">
               <h2 className="pr-main__title">{t.judgesTitle}</h2>
-              <p className="gr-todo">{t.judges}</p>
+              {judges.length ? (
+                <ul className="gr-people">
+                  {judges.map((j) => (
+                    <li key={j.name.ru}>
+                      <b>{j.name[lang]}</b>
+                      <span className="small">{j.about[lang]}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="body">{noJudges[lang]}</p>
+              )}
             </div>
           </div>
         </section>

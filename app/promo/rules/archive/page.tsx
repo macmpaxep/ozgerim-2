@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <PromoRules lang="ru" />;
+  return <PromoRules lang="ru" archive />;
 }

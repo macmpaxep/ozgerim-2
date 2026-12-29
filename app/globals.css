@@ -1832,7 +1832,8 @@ a:hover .photo img,
 .gr-score div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid rgba(23, 53, 69, 0.16); }
 .gr-score dd { margin: 0; font-weight: 500; }
 .gr-judges { margin-top: 12px; }
-.gr-todo { margin-top: 12px; padding: 12px 14px; border: 1px dashed var(--dot); border-radius: 10px; }
+.gr-people { display: grid; gap: 14px; margin: 12px 0 0; padding: 0; list-style: none; }
+.gr-people li { display: flex; flex-direction: column; gap: 2px; }
 .gr-about { margin-top: 24px; max-width: 30em; padding: 16px 18px; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 16px; background: rgba(255, 255, 255, 0.12); }
 .gr-about .small { color: rgba(255, 255, 255, 0.86); }
 .gr-about__t { margin-bottom: 4px; font-weight: 500; }
