@@ -30,6 +30,7 @@ const orderUrlKk = `https://wa.me/77753928056?text=${encodeURIComponent("Сай�
 const content = {
   ru: {
     kicker: "Издательство ÖZGERIM",
+    slogan: "Вырастим 10\u00a0000 международных предпринимателей из\u00a0Казахстана!",
     titleMain: "Рекламируйте свой бизнес на SAPNUM целый год",
     lead: "Ищите заказчиков, партнёров и инвесторов. В комплекте год в академии SAPNUM и три книги. Покупатели могут подать проект на грант для бизнеса до 10 млн ₸",
     facts: ["3 книги", "Год размещения компании на SAPNUM", "Год в академии SAPNUM"],
@@ -93,6 +94,7 @@ const content = {
   },
   kk: {
     kicker: "ÖZGERIM баспасы",
+    slogan: "Қазақстаннан 10\u00a0000 халықаралық кәсіпкер өсіреміз!",
     titleMain: "Бизнесіңізді SAPNUM‑да бір жыл жарнамалаңыз",
     lead: "Тапсырыс берушілерді, серіктестерді және инвесторларды іздеңіз. Топтамада SAPNUM академиясында бір жыл және үш кітап бар. Сатып алушылар 10 млн ₸-ге дейінгі бизнес-грантқа жоба ұсына алады",
     facts: ["3 кітап", "Компанияның SAPNUM-да бір жыл орналасуы", "SAPNUM академиясында бір жыл"],
@@ -205,6 +207,7 @@ export function PromoPage({ lang = "ru" }: { lang?: Lang }) {
             <div className="pr-hero__text" data-enter>
               <p className="small pr-kicker">{t.kicker}</p>
               <h1 className="pr-h1">{t.titleMain}</h1>
+              <p className="pr-slogan">{t.slogan}</p>
               <p className="body pr-lead">{t.lead}</p>
               <div className="gr-about">
                 <p className="gr-about__t">{t.aboutTitle}</p>

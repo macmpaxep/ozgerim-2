@@ -1663,6 +1663,7 @@ a:hover .photo img,
 .pr-h1 { margin-top: 14px; font-size: clamp(2.5rem, 9vw, 5.6rem); line-height: 1.02; text-wrap: balance; }
 .pr-h2 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.06; text-wrap: balance; }
 .pr-sub-h { margin-top: clamp(56px, 8vw, 96px); }
+.pr-slogan { margin-top: 20px; font-size: clamp(19px, 1.6vw, 24px); line-height: 1.3; font-weight: 500; color: #ef8a5f; text-wrap: balance; }
 .pr-lead { margin-top: 20px; max-width: 28em; }
 
 /* кнопки */
@@ -1801,7 +1802,7 @@ a:hover .photo img,
 @media (max-width: 860px) {
   .pr-hero__grid { display: flex; flex-direction: column; gap: 0; }
   .pr-hero__text { display: contents; }
-  .pr-kicker, .pr-h1, .pr-hero .pr-lead, .gr-about { order: 1; }
+  .pr-kicker, .pr-h1, .pr-slogan, .pr-hero .pr-lead, .gr-about { order: 1; }
   .pr-books { order: 2; margin-top: 36px; margin-bottom: 8px; }
   .pr-facts, .pr-hero .pr-price, .pr-hero .pr-actions { order: 3; }
 }
