@@ -20,7 +20,7 @@ export function PromoRules({ lang = "ru", archive = false }: { lang?: "ru" | "kk
   const rules = (archive ? promo.rules : contestRules)[lang];
   return (
     <>
-      <Header lang={lang} />
+      <Header lang={lang} action={archive ? undefined : { href: l.href, label: l.back.replace("← ", "") }} />
       <main id="main" lang={lang} className="promo">
         <section className="section--deep promo__hero">
           <div className="wrap">
@@ -47,7 +47,7 @@ export function PromoRules({ lang = "ru", archive = false }: { lang?: "ru" | "kk
           </div>
         </section>
       </main>
-      <Footer lang={lang} />
+      <Footer lang={lang} hideDirections={!archive} />
     </>
   );
 }
