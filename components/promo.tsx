@@ -158,6 +158,11 @@ const tetradInside = {
   kk: "Қаныш Рахманұлы мен оның жиені Айбардың кәсіпкерлік жолынан қызықты оқиғалар. Бизнеске аға буын мен жаңа буынның көзімен қарау. Инсайттар. Шабыт. Мотивация. Сабақтар.",
 };
 
+const tetradLead = {
+  ru: "Роман-дневник двух предпринимателей, дяди и племянника: от мешка сахара в 1992-м до бизнеса наших дней.",
+  kk: "Екі кәсіпкердің, ағасы мен жиенінің роман-күнделігі: 1992 жылғы бір қап қанттан бүгінгі бизнеске дейін.",
+};
+
 // Три книги комплекта: обложки и описания берутся из каталога, ничего не дублируется.
 // Отрывки (excerpt) сюда не выводим: они сочинены без рукописей.
 function kitBooks(lang: Lang) {
@@ -165,7 +170,7 @@ function kitBooks(lang: Lang) {
     const god = getCatalogBookKz("god-and-businessman")!;
     const nomad = getCatalogBookKz("nomad-money-code")!;
     return [
-      { title: tetradKz.title, author: tetradKz.authors, text: [tetradKz.subtitle, tetradKz.note], inside: tetradInside.kk, cover: tetradKz.cover, alt: `«${tetradKz.title}»` },
+      { title: tetradKz.title, author: tetradKz.authors, text: [tetradLead.kk, tetradKz.note], inside: tetradInside.kk, cover: tetradKz.cover, alt: `«${tetradKz.title}»` },
       { title: god.title, author: booksAuthorKz, text: [god.tagline], inside: "", cover: god.cover, alt: god.alt },
       { title: nomad.title, author: booksAuthorKz, text: [nomad.tagline], inside: "", cover: nomad.cover, alt: nomad.alt },
     ];
@@ -173,7 +178,7 @@ function kitBooks(lang: Lang) {
   const god = getCatalogBook("god-and-businessman")!;
   const nomad = getCatalogBook("nomad-money-code")!;
   return [
-    { title: book.title, author: book.authors, text: [book.subtitle, book.note], inside: tetradInside.ru, cover: "/images/tetrad-mockup-v2.jpg", alt: `Обложка книги «${book.title}»` },
+    { title: book.title, author: book.authors, text: [tetradLead.ru, book.note], inside: tetradInside.ru, cover: "/images/tetrad-mockup-v2.jpg", alt: `Обложка книги «${book.title}»` },
     { title: god.title, author: booksAuthor, text: [god.tagline], inside: "", cover: god.cover, alt: god.alt },
     { title: nomad.title, author: booksAuthor, text: [nomad.tagline], inside: "", cover: nomad.cover, alt: nomad.alt },
   ];
