@@ -5,7 +5,7 @@ import { judges, noJudges } from "@/config/contest";
 import { book, bundleOrderUrl } from "@/lib/data";
 import { getCatalogBook, booksAuthor } from "@/lib/books";
 import { booksAuthorKz, getCatalogBookKz, tetradKz } from "@/lib/books-kz";
-import { BUNDLE_PRICE, BUNDLE_SEPARATE_FROM, formatTenge } from "@/lib/offer";
+import { BUNDLE_PRICE, formatTenge } from "@/lib/offer";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { TrackBookView, TrackedLink } from "@/components/tracked";
@@ -21,7 +21,6 @@ const serif = Source_Serif_4({
 });
 
 const price = formatTenge(BUNDLE_PRICE);
-const separate = formatTenge(BUNDLE_SEPARATE_FROM);
 
 // Кнопки «Купить» ведут сразу в WhatsApp, нажатие отправляет в Meta InitiateCheckout и Contact.
 const orderUrlKk = `https://wa.me/77753928056?text=${encodeURIComponent("Сайттан жазып отырмын: 27 000 ₸ топтаманы (үш кітап, SAPNUM және академия) сатып алғым келеді")}`;
@@ -32,7 +31,6 @@ const content = {
     titleMain: "Рекламируйте свой бизнес на SAPNUM целый год",
     lead: "Ищите заказчиков, партнёров и инвесторов. В комплекте год в академии SAPNUM и три книги. Покупатели могут подать проект на грант для бизнеса до 10 млн ₸",
     facts: ["3 книги", "Год размещения компании на SAPNUM", "Год в академии SAPNUM"],
-    separate: `по отдельности — от ${separate}`,
     installment: "Можно в рассрочку Kaspi на 12 месяцев",
     pay: [
       { title: "Оплата через Kaspi", text: "Напишите нам в WhatsApp, и мы оформим заказ." },
@@ -95,7 +93,6 @@ const content = {
     titleMain: "Бизнесіңізді SAPNUM‑да бір жыл жарнамалаңыз",
     lead: "Тапсырыс берушілерді, серіктестерді және инвесторларды іздеңіз. Топтамада SAPNUM академиясында бір жыл және үш кітап бар. Сатып алушылар 10 млн ₸-ге дейінгі бизнес-грантқа жоба ұсына алады",
     facts: ["3 кітап", "Компанияның SAPNUM-да бір жыл орналасуы", "SAPNUM академиясында бір жыл"],
-    separate: `бөлек — ${separate}-ден бастап`,
     installment: "Kaspi арқылы 12 айға бөліп төлеуге болады",
     pay: [
       { title: "Kaspi арқылы төлеу", text: "Бізге WhatsApp-қа жазыңыз, тапсырысты рәсімдейміз." },
@@ -203,7 +200,6 @@ export function PromoPage({ lang = "ru" }: { lang?: Lang }) {
               </ul>
               <p className="pr-price">
                 <span className="pr-price__now">{price}</span>
-                <span className="pr-price__old">{t.separate}</span>
                 <span className="pr-price__pay">{t.installment}</span>
               </p>
               <div className="pr-actions">
@@ -225,7 +221,6 @@ export function PromoPage({ lang = "ru" }: { lang?: Lang }) {
           <div className="wrap">
             <p className="small pr-kicker pr-reveal">{t.kitKicker}</p>
             <h2 className="pr-h2 pr-reveal">{t.kitTitle}</h2>
-            <p className="body pr-sub pr-reveal">{t.separate}</p>
 
             <ul className="pr-cards" aria-label={t.booksLabel}>
               {books.map((b, i) => (
@@ -282,7 +277,6 @@ export function PromoPage({ lang = "ru" }: { lang?: Lang }) {
             <div className="pr-buy pr-reveal">
               <p className="pr-price">
                 <span className="pr-price__now">{price}</span>
-                <span className="pr-price__old">{t.separate}</span>
                 <span className="pr-price__pay">{t.installment}</span>
               </p>
               <TrackedLink event="InitiateCheckout" href={t.orderUrl} target="_blank" rel="noopener noreferrer" className="pr-btn">{t.buy}</TrackedLink>
