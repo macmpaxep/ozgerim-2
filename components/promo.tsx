@@ -372,7 +372,7 @@ export function PromoPage({ lang = "ru" }: { lang?: Lang }) {
           </div>
         </section>
       </main>
-      <Footer lang={lang} />
+      <Footer lang={lang} hideDirections />
       <TrackedLink event="InitiateCheckout" href={t.orderUrl} target="_blank" rel="noopener noreferrer" className="sticky-cta">{t.buy} · {price}</TrackedLink>
     </>
   );

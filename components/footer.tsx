@@ -10,7 +10,7 @@ const directionsKk: Record<string, string> = {
   publishing: "Кітап басып шығару",
 };
 
-export function Footer({ lang = "ru", minimal = false }: { lang?: "ru" | "kk"; minimal?: boolean }) {
+export function Footer({ lang = "ru", minimal = false, hideDirections = false }: { lang?: "ru" | "kk"; minimal?: boolean; hideDirections?: boolean }) {
   const kk = lang === "kk";
   return (
     <footer className="footer">
@@ -24,6 +24,7 @@ export function Footer({ lang = "ru", minimal = false }: { lang?: "ru" | "kk"; m
           </div>
           {minimal ? null : (
             <>
+          {hideDirections ? null : (
           <div>
             <h4>{kk ? "Бағыттар" : "Направления"}</h4>
             <ul>
@@ -34,6 +35,7 @@ export function Footer({ lang = "ru", minimal = false }: { lang?: "ru" | "kk"; m
               ))}
             </ul>
           </div>
+          )}
           <div>
             <h4>{kk ? "Байланыс" : "Контакты"}</h4>
             <ul>
