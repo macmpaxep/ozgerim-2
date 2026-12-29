@@ -1719,7 +1719,6 @@ a:hover .photo img,
 .pr-more summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 4px; }
 .pr-more__text { display: grid; gap: 10px; padding: 4px 0 8px; }
 .pr-more__label { color: var(--ink); font-weight: 500; }
-.pr-more ul { display: grid; gap: 8px; margin: 0; padding-left: 18px; list-style: disc; }
 .pr-services { display: grid; gap: 16px; margin: 40px 0 0; padding: 0; list-style: none; }
 .pr-service { display: flex; flex-direction: column; gap: 8px; padding: 28px; border-radius: 10px; background: var(--deep); color: #fff; }
 .pr-service .small { color: rgba(255, 255, 255, 0.75); }

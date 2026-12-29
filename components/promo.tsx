@@ -152,6 +152,12 @@ const content = {
   },
 };
 
+// «Что в книге» у «Тетради в клетку»: текст Магжана от 29.12.2026, только для /promo.
+const tetradInside = {
+  ru: "Интересные истории из предпринимательского пути Каныша Рахмановича и Айбара, его племянника. Взгляд на бизнес глазами старого и нового поколения. Инсайты. Вдохновения. Мотивация. Уроки.",
+  kk: "Қаныш Рахманұлы мен оның жиені Айбардың кәсіпкерлік жолынан қызықты оқиғалар. Бизнеске аға буын мен жаңа буынның көзімен қарау. Инсайттар. Шабыт. Мотивация. Сабақтар.",
+};
+
 // Три книги комплекта: обложки и описания берутся из каталога, ничего не дублируется.
 // Отрывки (excerpt) сюда не выводим: они сочинены без рукописей.
 function kitBooks(lang: Lang) {
@@ -159,17 +165,17 @@ function kitBooks(lang: Lang) {
     const god = getCatalogBookKz("god-and-businessman")!;
     const nomad = getCatalogBookKz("nomad-money-code")!;
     return [
-      { title: tetradKz.title, author: tetradKz.authors, text: [tetradKz.subtitle, tetradKz.note], inside: tetradKz.questions.map((q) => q.title), cover: tetradKz.cover, alt: `«${tetradKz.title}»` },
-      { title: god.title, author: booksAuthorKz, text: [god.tagline], inside: [], cover: god.cover, alt: god.alt },
-      { title: nomad.title, author: booksAuthorKz, text: [nomad.tagline], inside: [], cover: nomad.cover, alt: nomad.alt },
+      { title: tetradKz.title, author: tetradKz.authors, text: [tetradKz.subtitle, tetradKz.note], inside: tetradInside.kk, cover: tetradKz.cover, alt: `«${tetradKz.title}»` },
+      { title: god.title, author: booksAuthorKz, text: [god.tagline], inside: "", cover: god.cover, alt: god.alt },
+      { title: nomad.title, author: booksAuthorKz, text: [nomad.tagline], inside: "", cover: nomad.cover, alt: nomad.alt },
     ];
   }
   const god = getCatalogBook("god-and-businessman")!;
   const nomad = getCatalogBook("nomad-money-code")!;
   return [
-    { title: book.title, author: book.authors, text: [book.subtitle, book.note], inside: book.questions.map((q) => q.title), cover: "/images/tetrad-mockup-v2.jpg", alt: `Обложка книги «${book.title}»` },
-    { title: god.title, author: booksAuthor, text: [god.tagline], inside: [], cover: god.cover, alt: god.alt },
-    { title: nomad.title, author: booksAuthor, text: [nomad.tagline], inside: [], cover: nomad.cover, alt: nomad.alt },
+    { title: book.title, author: book.authors, text: [book.subtitle, book.note], inside: tetradInside.ru, cover: "/images/tetrad-mockup-v2.jpg", alt: `Обложка книги «${book.title}»` },
+    { title: god.title, author: booksAuthor, text: [god.tagline], inside: "", cover: god.cover, alt: god.alt },
+    { title: nomad.title, author: booksAuthor, text: [nomad.tagline], inside: "", cover: nomad.cover, alt: nomad.alt },
   ];
 }
 
@@ -237,14 +243,10 @@ export function PromoPage({ lang = "ru" }: { lang?: Lang }) {
                       {b.text.map((p) => (
                         <p key={p} className="small">{p}</p>
                       ))}
-                      {b.inside.length ? (
+                      {b.inside ? (
                         <>
                           <p className="small pr-more__label">{t.bookInside}</p>
-                          <ul>
-                            {b.inside.map((q) => (
-                              <li key={q} className="small">{q}</li>
-                            ))}
-                          </ul>
+                          <p className="small">{b.inside}</p>
                         </>
                       ) : null}
                     </div>
