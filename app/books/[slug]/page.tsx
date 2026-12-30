@@ -73,24 +73,6 @@ export default async function BookItemPage(props: PageProps<"/books/[slug]">) {
           </div>
         </section>
 
-        <section className="section section--excerpt">
-          <div className="wrap">
-            <div className="excerpt">
-              <div className="excerpt__head">
-                <p className="small">Ознакомительный отрывок</p>
-                <h2 className="h2">Из книги</h2>
-              </div>
-              <div className="excerpt__text">
-                {b.excerpt.map((p, i) => (
-                  <p key={i} className="body">
-                    {p}
-                  </p>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
         <section id="buy" className="section section--soft">
           <div className="wrap buy">
             <div className="buy__head">

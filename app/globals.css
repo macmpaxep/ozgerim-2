@@ -1335,33 +1335,6 @@ a:hover .photo img,
 .bookhero--list {
   padding-bottom: clamp(40px, 5vw, 72px);
 }
-.section--excerpt {
-  padding-block: clamp(40px, 5vw, 64px);
-}
-.excerpt {
-  max-width: 1040px;
-  margin-inline: auto;
-}
-.excerpt__head {
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
-  margin-bottom: 24px;
-}
-.excerpt__head .h2 {
-  font-size: clamp(1.5rem, 2.4vw, 2rem);
-}
-.excerpt__text {
-  columns: 2 340px;
-  column-gap: 48px;
-}
-.excerpt__text .body {
-  margin: 0 0 14px;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: var(--ink);
-  break-inside: avoid-column;
-}
 @media (max-width: 860px) {
   .bookhero__photo--cover {
     width: min(100%, 260px);

@@ -11,12 +11,12 @@ export function Founder() {
               src={person.photo}
               width={900}
               height={1125}
-              alt={`${person.name}, президент Özgerim Holding`}
+              alt={`${person.name}, вымышленный герой и автор книг`}
               sizes="(max-width: 860px) 100vw, 40vw"
             />
           </div>
           <div>
-            <p className="small">Президент холдинга</p>
+            <p className="small">Герой и автор книг</p>
             <h2 className="h2" style={{ marginTop: 8 }}>
               {person.name}
             </h2>

@@ -71,24 +71,6 @@ export default async function BookItemPageKz(props: PageProps<"/kz/books/[slug]"
           </div>
         </section>
 
-        <section className="section section--excerpt">
-          <div className="wrap">
-            <div className="excerpt">
-              <div className="excerpt__head">
-                <p className="small">Танысуға арналған үзінді</p>
-                <h2 className="h2">Кітаптан</h2>
-              </div>
-              <div className="excerpt__text">
-                {b.excerpt.map((p, i) => (
-                  <p key={i} className="body">
-                    {p}
-                  </p>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
         <section id="buy" className="section section--soft">
           <div className="wrap buy">
             <div className="buy__head">

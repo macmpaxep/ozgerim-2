@@ -38,11 +38,9 @@ export const metadata: Metadata = {
   },
 };
 
-// В «Что в книге» остаются шесть вопросов; из первого убрана ссылка на отрывок, которого на странице нет.
+// В «Что в книге» остаются шесть вопросов.
 const questions = [
-  ...book.questions.map((q, i) =>
-    i === 0 ? { ...q, text: q.text.replace(" Чем это кончилось, вы уже знаете из отрывка.", "") } : q,
-  ),
+  ...book.questions,
   bookNewEra[3],
   bookNewEra[4],
 ];
@@ -69,8 +67,7 @@ const authors = [
     roles: person.roles,
     photo: person.photo,
     focus: "50% 50%",
-    short:
-      "Президент холдинга Özgerim Holding и венчурный инвестор. Под его руководством холдинг объединяет шесть направлений: хедж-фонды, венчурные инвестиции, недвижимость, строительство, благотворительность и издание книг.",
+    short: person.bio[0],
   },
   {
     name: coauthor.name,

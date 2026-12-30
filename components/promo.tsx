@@ -204,7 +204,6 @@ const tetradLead = {
 };
 
 // Три книги комплекта: обложки и описания берутся из каталога, ничего не дублируется.
-// Отрывки (excerpt) сюда не выводим: они сочинены без рукописей.
 function kitBooks(lang: Lang) {
   if (lang === "kk") {
     const god = getCatalogBookKz("god-and-businessman")!;

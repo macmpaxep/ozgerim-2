@@ -7,7 +7,7 @@ import { bookValue, tetradValue, track } from "@/lib/pixel";
 
 const links = [
   { href: "/#directions", label: "Направления" },
-  { href: "/#founder", label: "Президент" },
+  { href: "/#founder", label: "Об авторе" },
   { href: "/#portfolio", label: "Проекты" },
   { href: "/books", label: "Книги" },
   { href: "/#contact", label: "Контакты" },
@@ -15,7 +15,7 @@ const links = [
 
 const linksKk = [
   { href: "/#directions", label: "Бағыттар" },
-  { href: "/#founder", label: "Президент" },
+  { href: "/#founder", label: "Автор туралы" },
   { href: "/#portfolio", label: "Жобалар" },
   { href: "/kz/books", label: "Кітаптар" },
   { href: "/#contact", label: "Байланыс" },
