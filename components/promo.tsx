@@ -29,11 +29,12 @@ const orderUrlKk = `https://wa.me/77753928056?text=${encodeURIComponent("Сай�
 
 const content = {
   ru: {
-    kicker: "Издательство ÖZGERIM",
+    kicker: "SAPNUM, площадка для бизнеса",
     slogan: "Вырастим 10\u00a0000 международных предпринимателей из\u00a0Казахстана!",
-    titleMain: "Рекламируйте свой бизнес на SAPNUM целый год",
-    lead: "Ищите заказчиков, партнёров и инвесторов. В комплекте год в академии SAPNUM и три книги. Покупатели могут подать проект на грант для бизнеса до 15 млн ₸",
-    facts: ["3 книги", "Год размещения компании на SAPNUM", "Год в академии SAPNUM"],
+    titleMain: "Ваша компания в\u00a0каталоге SAPNUM на\u00a0целый год",
+    lead: "На SAPNUM компании показывают свои товары и услуги, а заказчик ищет нужное и звонит им напрямую. В комплекте ещё год в академии SAPNUM и три книги.",
+    priceNote: "Можно в рассрочку Kaspi на\u00a012\u00a0месяцев",
+    closeLead: "Страница компании и академия на год, три книги с доставкой по Казахстану. Покупатели могут подать проект на грант для бизнеса до 15 млн ₸.",
     installment: "Можно в рассрочку Kaspi на 12 месяцев либо оплата 100% через Freedom Bank",
     pay: [
       { title: "Оплата через Kaspi", text: "Напишите нам в WhatsApp, и мы оформим заказ." },
@@ -42,23 +43,34 @@ const content = {
     ],
     buy: "Купить комплект",
     orderUrl: bundleOrderUrl,
-    seeKit: "Что в комплекте",
     kitKicker: "В комплекте",
     kitTitle: `Комплект за ${price}`,
     booksLabel: "Книги",
     bookLink: "Подробнее о книге",
     bookInside: "Что в книге",
     services: [
-      { kicker: "SAPNUM", title: "Год размещения компании на SAPNUM", text: "Профиль вашей компании на международной платформе." },
-      { kicker: "Академия", title: "Год в академии SAPNUM", text: "Практическое обучение бизнесу: продажи, финансы, команда и масштабирование на реальных международных кейсах." },
+      { kicker: "SAPNUM", title: "Год размещения компании на SAPNUM", text: "Страница компании, товары и услуги в общем каталоге." },
+      { kicker: "Академия", title: "Год в академии SAPNUM", text: "Короткие уроки на цифрах: идея, расчёт, типичная ошибка и задание. Сейчас открыты три урока, остальные скоро." },
     ],
     aboutTitle: "Что такое SAPNUM",
-    about: "Площадка, где предприниматели рассказывают о своём бизнесе и ищут партнёров, заказчиков и инвесторов. На год у вашей компании появится там своя страница с товарами и услугами.",
+    about: "Сайт, где у каждой компании есть своя страница, а товары и услуги всех компаний собраны в одном каталоге. Каталог открыт для всех, входить не нужно.",
+    how: [
+      { title: "Вы создаёте страницу компании", text: "Чем занимаетесь, где работаете, телефон и WhatsApp." },
+      { title: "Добавляете товары и услуги", text: "С фото и ценой. Они попадают в общий каталог." },
+      { title: "Заказчик видит вас в поиске", text: "Открывает карточку и звонит или пишет вам сам." },
+    ],
+    shots: [
+      { src: "/images/sapnum/promo-search.jpg", w: 826, h: 668, alt: "Каталог SAPNUM: по слову «кабель» показаны товары нескольких компаний", text: "Каталог. Человек ищет «кабель» и видит товары разных компаний.", link: "Открыть каталог SAPNUM", href: "https://sapnum.com/catalog" },
+      { src: "/images/sapnum/promo-lesson.jpg", w: 780, h: 1328, alt: "Урок академии SAPNUM «Юнит-экономика на одном клиенте»", text: "Академия. Урок на 8 минут с формулами и заданием.", link: "Открыть урок", href: "https://sapnum.com/academy/unit-ekonomika" },
+    ],
+    shotsNote: "Снимки сделаны на sapnum.com 30 декабря 2026. Обе страницы открываются без входа.",
+    grantTeaser: "Купившие комплект могут подать проект на грант для бизнеса до 15 млн ₸",
+    grantMore: "Как получить грант",
     gainTitle: "Что вам даёт год на SAPNUM",
     gain: [
       { title: "Реклама бизнеса", text: "Профиль компании, товары и услуги в каталоге на 12 месяцев." },
       { title: "Заказчики", text: "Показывайте, что вы делаете, и ищите тех, кому это нужно." },
-      { title: "Партнёры и инвесторы", text: "Расскажите о проекте и ищите тех, кто готов в нём участвовать." },
+      { title: "Партнёры", text: "Рассказывайте о проектах в ленте и ищите тех, кто готов в них участвовать." },
       { title: "Академия", text: "Короткие уроки на цифрах. Три открыты, остальные скоро." },
     ],
     gainNote: "Комплект вы получаете целиком, участвуете в конкурсе или нет. Число заказов и вложения инвесторов не гарантируем.",
@@ -93,11 +105,12 @@ const content = {
     closeTitle: `Три книги, SAPNUM и академия — ${price}`,
   },
   kk: {
-    kicker: "ÖZGERIM баспасы",
+    kicker: "SAPNUM, бизнеске арналған алаң",
     slogan: "Қазақстаннан 10\u00a0000 халықаралық кәсіпкер өсіреміз!",
-    titleMain: "Бизнесіңізді SAPNUM‑да бір жыл жарнамалаңыз",
-    lead: "Тапсырыс берушілерді, серіктестерді және инвесторларды іздеңіз. Топтамада SAPNUM академиясында бір жыл және үш кітап бар. Сатып алушылар 15 млн ₸-ге дейінгі бизнес-грантқа жоба ұсына алады",
-    facts: ["3 кітап", "Компанияның SAPNUM-да бір жыл орналасуы", "SAPNUM академиясында бір жыл"],
+    titleMain: "Компанияңыз SAPNUM каталогында бір\u00a0жыл тұрады",
+    lead: "SAPNUM-да компаниялар тауарлары мен қызметтерін көрсетеді, ал тапсырыс беруші керегін іздеп, тікелей хабарласады. Топтамада SAPNUM академиясында бір жыл және үш кітап бар.",
+    priceNote: "Kaspi арқылы 12\u00a0айға бөліп төлеуге болады",
+    closeLead: "Компания парақшасы мен академия бір жылға, үш кітапты Қазақстан бойынша жеткіземіз. Сатып алушылар 15 млн ₸-ге дейінгі бизнес-грантқа жоба ұсына алады.",
     installment: "Kaspi арқылы 12 айға бөліп төлеуге немесе Freedom Bank арқылы 100% төлеуге болады",
     pay: [
       { title: "Kaspi арқылы төлеу", text: "Бізге WhatsApp-қа жазыңыз, тапсырысты рәсімдейміз." },
@@ -106,23 +119,34 @@ const content = {
     ],
     buy: "Топтаманы сатып алу",
     orderUrl: orderUrlKk,
-    seeKit: "Топтамада не бар",
     kitKicker: "Топтамада",
     kitTitle: `Топтама — ${price}`,
     booksLabel: "Кітаптар",
     bookLink: "Кітап туралы толығырақ",
     bookInside: "Кітапта не бар",
     services: [
-      { kicker: "SAPNUM", title: "Компанияның SAPNUM-да бір жыл орналасуы", text: "Компанияңыздың халықаралық платформадағы профилі." },
-      { kicker: "Академия", title: "SAPNUM академиясында бір жыл", text: "Бизнесті практикалық оқыту: сату, қаржы, команда және масштабтау нақты халықаралық кейстерде." },
+      { kicker: "SAPNUM", title: "Компанияның SAPNUM-да бір жыл орналасуы", text: "Компания парақшасы, ортақ каталогтағы тауарлар мен қызметтер." },
+      { kicker: "Академия", title: "SAPNUM академиясында бір жыл", text: "Сандарға негізделген қысқа сабақтар: идея, есеп, жиі кездесетін қате және тапсырма. Қазір үш сабақ ашық, қалғаны жақында." },
     ],
     aboutTitle: "SAPNUM деген не",
-    about: "Кәсіпкерлер өз бизнесі туралы айтып, серіктестерді, тапсырыс берушілерді және инвесторларды іздейтін алаң. Онда компанияңыздың тауарлары мен қызметтері бар өз парақшасы бір жыл тұрады.",
+    about: "Әр компанияның өз парақшасы бар сайт. Барлық компанияның тауарлары мен қызметтері бір каталогқа жиналған. Каталог бәріне ашық, кіру қажет емес.",
+    how: [
+      { title: "Компания парақшасын жасайсыз", text: "Немен айналысасыз, қайда жұмыс істейсіз, телефон және WhatsApp." },
+      { title: "Тауарлар мен қызметтерді қосасыз", text: "Фотосы және бағасымен. Олар ортақ каталогқа түседі." },
+      { title: "Тапсырыс беруші сізді іздеуден көреді", text: "Карточканы ашып, өзі қоңырау шалады немесе жазады." },
+    ],
+    shots: [
+      { src: "/images/sapnum/promo-search.jpg", w: 826, h: 668, alt: "SAPNUM каталогы: «кабель» сөзі бойынша бірнеше компанияның тауарлары", text: "Каталог. Адам «кабель» деп іздеп, әр компанияның тауарын көреді.", link: "SAPNUM каталогын ашу", href: "https://sapnum.com/catalog" },
+      { src: "/images/sapnum/promo-lesson.jpg", w: 780, h: 1328, alt: "SAPNUM академиясының сабағы", text: "Академия. Формулалары мен тапсырмасы бар 8 минуттық сабақ (орыс тілінде).", link: "Сабақты ашу", href: "https://sapnum.com/academy/unit-ekonomika" },
+    ],
+    shotsNote: "Суреттер sapnum.com сайтынан 2026 жылғы 30 желтоқсанда алынды. Екі бет те кірусіз ашылады.",
+    grantTeaser: "Топтаманы сатып алғандар 15 млн ₸-ге дейінгі бизнес-грантқа жоба ұсына алады",
+    grantMore: "Грантты қалай алуға болады",
     gainTitle: "SAPNUM‑дағы бір жыл сізге не береді",
     gain: [
       { title: "Бизнес жарнамасы", text: "Компания профилі, тауарлар мен қызметтер каталогта 12 ай тұрады." },
       { title: "Тапсырыс берушілер", text: "Не істейтініңізді көрсетіп, соған мұқтаж адамдарды іздеңіз." },
-      { title: "Серіктестер мен инвесторлар", text: "Жобаңызды айтып, оған қатысуға дайын адамдарды іздеңіз." },
+      { title: "Серіктестер", text: "Жобаларыңызды лентада айтып, оларға қатысуға дайын адамдарды іздеңіз." },
       { title: "Академия", text: "Сандарға негізделген қысқа сабақтар. Үшеуі ашық, қалғаны жақында." },
     ],
     gainNote: "Байқауға қатыссаңыз да, қатыспасаңыз да, топтаманы толық аласыз. Тапсырыс санына және инвесторлардың қаржы салуына кепілдік бермейміз.",
@@ -207,24 +231,15 @@ export function PromoPage({ lang = "ru" }: { lang?: Lang }) {
             <div className="pr-hero__text" data-enter>
               <p className="small pr-kicker">{t.kicker}</p>
               <h1 className="pr-h1">{t.titleMain}</h1>
-              <p className="pr-slogan">{t.slogan}</p>
               <p className="body pr-lead">{t.lead}</p>
-              <div className="gr-about">
-                <p className="gr-about__t">{t.aboutTitle}</p>
-                <p className="small">{t.about}</p>
-              </div>
-              <ul className="pr-facts">
-                {t.facts.map((f) => (
-                  <li key={f}>{f}</li>
-                ))}
-              </ul>
+              <p className="pr-slogan">{t.slogan}</p>
               <p className="pr-price">
                 <span className="pr-price__now">{price}</span>
-                <span className="pr-price__pay">{t.installment}</span>
+                <span className="pr-price__pay">{t.priceNote}</span>
               </p>
               <div className="pr-actions">
                 <TrackedLink event="InitiateCheckout" href={t.orderUrl} target="_blank" rel="noopener noreferrer" className="pr-btn">{t.buy}</TrackedLink>
-                <a href="#kit" className="pr-ghost">{t.seeKit}</a>
+                <a href="#sapnum" className="pr-ghost">{t.aboutTitle}</a>
               </div>
             </div>
             <ul className="pr-books" data-enter>
@@ -234,6 +249,39 @@ export function PromoPage({ lang = "ru" }: { lang?: Lang }) {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+
+        <section id="sapnum" className="section pr-what">
+          <div className="wrap">
+            <h2 className="pr-h2 pr-reveal">{t.aboutTitle}</h2>
+            <p className="body pr-what__lead pr-reveal">{t.about}</p>
+            {/* Настоящие снимки sapnum.com, без выдуманных компаний и цифр. */}
+            <div className="pr-shots">
+              {t.shots.map((x) => (
+                <figure key={x.src} className="pr-shot pr-reveal">
+                  <Image src={x.src} alt={x.alt} width={x.w} height={x.h} sizes="(max-width: 860px) 92vw, 720px" />
+                  <figcaption>
+                    <span className="small">{x.text}</span>
+                    <a href={x.href} target="_blank" rel="noopener noreferrer">{x.link}</a>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+            <p className="small gr-note">{t.shotsNote}</p>
+            <ol className="pr-how">
+              {t.how.map((h, i) => (
+                <li key={h.title} className="gr-card pr-reveal">
+                  <span className="pr-steps__no" aria-hidden>{i + 1}</span>
+                  <h3 className="pr-card__title">{h.title}</h3>
+                  <p className="small">{h.text}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="pr-teaser pr-reveal">
+              <span>{t.grantTeaser}</span>
+              <a href="#grant">{t.grantMore}</a>
+            </p>
           </div>
         </section>
 
@@ -385,7 +433,7 @@ export function PromoPage({ lang = "ru" }: { lang?: Lang }) {
         <section className="section--deep pr-close">
           <div className="wrap">
             <h2 className="pr-h2 pr-reveal">{t.closeTitle}</h2>
-            <p className="body pr-lead pr-reveal">{t.lead}</p>
+            <p className="body pr-lead pr-reveal">{t.closeLead}</p>
             <div className="pr-actions pr-reveal">
               <TrackedLink event="InitiateCheckout" href={t.orderUrl} target="_blank" rel="noopener noreferrer" className="pr-btn">{t.buy}</TrackedLink>
             </div>
