@@ -170,47 +170,47 @@ export function BundlePage({ lang = "ru" }: { lang?: Lang }) {
   return (
     <>
       <TrackBookView />
-      <main id="main" lang={lang} className="bk">
-        <section className="bk-hero">
+      <main id="main" lang={lang} className="kitp">
+        <section className="kitp-hero">
           <div className="wrap">
-            <p className="logo bk-logo">özgerim</p>
-            <div className="bk-hero__grid">
-              <div className="bk-card bk-hero__text">
+            <p className="logo kitp-logo">özgerim</p>
+            <div className="kitp-hero__grid">
+              <div className="kitp-card kitp-hero__text">
                 <p className="small">{t.kicker}</p>
-                <h1 className="bk-h1">{t.title}</h1>
+                <h1 className="kitp-h1">{t.title}</h1>
                 <p className="body">{t.lead}</p>
               </div>
-              <div className="bk-stack">
+              <div className="kitp-stack">
                 {[t.books[1], t.books[0], t.books[2]].map((b) => (
                   <Image key={b.title} {...b.cover} alt={t.alt(b.title)} preload sizes="(max-width: 860px) 44vw, 24vw" />
                 ))}
               </div>
-              <div className="bk-card bk-hero__buy">
+              <div className="kitp-card kitp-hero__buy">
                 <p className="small">{t.priceLabel}</p>
-                <p className="bk-price">{price}</p>
+                <p className="kitp-price">{price}</p>
                 <p className="small">{t.priceNote}</p>
-                {buy("bk-btn")}
+                {buy("kitp-btn")}
               </div>
             </div>
-            <p className="bk-slogan">{t.slogan}</p>
+            <p className="kitp-slogan">{t.slogan}</p>
           </div>
         </section>
 
-        <section className="bk-section">
+        <section className="kitp-section">
           <div className="wrap">
-            <h2 className="bk-h2">{t.booksTitle}</h2>
+            <h2 className="kitp-h2">{t.booksTitle}</h2>
             {t.booksLead ? <p className="body">{t.booksLead}</p> : null}
-            <ul className="bk-books">
+            <ul className="kitp-books">
               {t.books.map((b) => (
-                <li key={b.title} className="bk-card">
+                <li key={b.title} className="kitp-card">
                   <Image {...b.cover} alt={t.alt(b.title)} sizes="(max-width: 860px) 40vw, 260px" />
                   <div>
-                    <h3 className="bk-h3">{b.title}</h3>
+                    <h3 className="kitp-h3">{b.title}</h3>
                     <p className="small">{b.author}</p>
-                    <p className="bk-books__lead">{b.lead}</p>
+                    <p className="kitp-books__lead">{b.lead}</p>
                     <p className="small">{b.text}</p>
                     {b.points.length ? (
-                      <ul className="bk-points">
+                      <ul className="kitp-points">
                         {b.points.map((p) => (
                           <li key={p}>{p}</li>
                         ))}
@@ -223,17 +223,17 @@ export function BundlePage({ lang = "ru" }: { lang?: Lang }) {
           </div>
         </section>
 
-        <section className="bk-section">
+        <section className="kitp-section">
           <div className="wrap">
-            <div className="bk-card bk-author">
+            <div className="kitp-card kitp-author">
               <Image src="/images/bundle/aibar-suit.webp" width={464} height={1023} alt={t.authorAlt} sizes="(max-width: 860px) 60vw, 360px" />
               <div>
                 <p className="small">{t.authorKicker}</p>
-                <h2 className="bk-h2">{t.authorTitle}</h2>
+                <h2 className="kitp-h2">{t.authorTitle}</h2>
                 {t.author.map((p) => (
                   <p key={p} className="body">{p}</p>
                 ))}
-                <ul className="bk-tags">
+                <ul className="kitp-tags">
                   {t.fields.map((f) => (
                     <li key={f}>{f}</li>
                   ))}
@@ -243,14 +243,14 @@ export function BundlePage({ lang = "ru" }: { lang?: Lang }) {
           </div>
         </section>
 
-        <section className="bk-section">
+        <section className="kitp-section">
           <div className="wrap">
-            <h2 className="bk-h2">{t.extraTitle}</h2>
-            <ul className="bk-extra">
+            <h2 className="kitp-h2">{t.extraTitle}</h2>
+            <ul className="kitp-extra">
               {t.extra.map((x) => (
-                <li key={x.title} className="bk-card">
+                <li key={x.title} className="kitp-card">
                   <Image src={x.src} width={x.w} height={x.h} alt={x.alt} sizes="(max-width: 860px) 92vw, 640px" />
-                  <h3 className="bk-h3">{x.title}</h3>
+                  <h3 className="kitp-h3">{x.title}</h3>
                   <p className="small">{x.text}</p>
                 </li>
               ))}
@@ -258,30 +258,30 @@ export function BundlePage({ lang = "ru" }: { lang?: Lang }) {
           </div>
         </section>
 
-        <section id="buy" className="bk-section">
+        <section id="buy" className="kitp-section">
           <div className="wrap">
-            <h2 className="bk-h2">{t.howTitle}</h2>
-            <ol className="bk-how">
+            <h2 className="kitp-h2">{t.howTitle}</h2>
+            <ol className="kitp-how">
               {t.how.map((h, i) => (
-                <li key={h.title} className="bk-card">
-                  <span className="bk-how__no" aria-hidden>{i + 1}</span>
-                  <h3 className="bk-h3">{h.title}</h3>
+                <li key={h.title} className="kitp-card">
+                  <span className="kitp-how__no" aria-hidden>{i + 1}</span>
+                  <h3 className="kitp-h3">{h.title}</h3>
                   <p className="small">{h.text}</p>
                 </li>
               ))}
             </ol>
-            <div className="bk-card bk-close">
+            <div className="kitp-card kitp-close">
               <div>
-                <h2 className="bk-h3">{t.closeTitle}</h2>
-                <p className="bk-price">{price}</p>
+                <h2 className="kitp-h3">{t.closeTitle}</h2>
+                <p className="kitp-price">{price}</p>
               </div>
-              {buy("bk-btn")}
+              {buy("kitp-btn")}
             </div>
           </div>
         </section>
       </main>
       <Footer lang={lang} hideDirections />
-      <TrackedLink event="InitiateCheckout" href={t.orderUrl} target="_blank" rel="noopener noreferrer" className="sticky-cta bk-sticky">
+      <TrackedLink event="InitiateCheckout" href={t.orderUrl} target="_blank" rel="noopener noreferrer" className="sticky-cta kitp-sticky">
         {t.buy} · {price}
       </TrackedLink>
     </>
