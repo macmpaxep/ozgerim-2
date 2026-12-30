@@ -25,12 +25,31 @@ function normalizePhone(raw: string) {
   return d.length >= 11 && d.length <= 15 ? d : null;
 }
 
-const PLACES: Record<string, string> = { top: "первая, после описания комплекта", grant: "вторая, в разделе про грант", bottom: "третья, внизу страницы" };
+// Форма на sapnum.com/promo шлёт заявки сюда же, поэтому этому сайту разрешён запрос с другого домена.
+const ALLOWED = new Set(["https://sapnum.com", "https://www.sapnum.com"]);
+function cors(request: Request): HeadersInit {
+  const origin = request.headers.get("origin");
+  return origin && ALLOWED.has(origin)
+    ? { "Access-Control-Allow-Origin": origin, "Access-Control-Allow-Methods": "POST", "Access-Control-Allow-Headers": "Content-Type", Vary: "Origin" }
+    : {};
+}
+
+export function OPTIONS(request: Request) {
+  return new Response(null, { status: 204, headers: cors(request) });
+}
+
+export async function POST(request: Request) {
+  const res = await handle(request);
+  for (const [k, v] of Object.entries(cors(request))) res.headers.set(k, v);
+  return res;
+}
+
+const PLACES: Record<string, string> = { top: "первая, после описания предложения", grant: "вторая, в разделе про грант", bottom: "третья, внизу страницы" };
 
 // Ответ содержит только код ошибки: тексты на двух языках лежат в форме.
 const fail = (code: "bad" | "name" | "phone" | "limit" | "send", status: number) => Response.json({ error: code }, { status });
 
-export async function POST(request: Request) {
+async function handle(request: Request) {
   let body: Record<string, unknown>;
   try {
     body = await request.json();
@@ -52,11 +71,11 @@ export async function POST(request: Request) {
 
   const time = new Date().toLocaleString("ru-RU", { timeZone: "Asia/Almaty", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
   const text = [
-    "Новая заявка: комплект за 15 000 ₸",
+    "Новая заявка: размещение на SAPNUM за 15 000 ₸",
     `Имя: ${name}`,
     `Телефон: +${phone}`,
     `Написать в WhatsApp: https://wa.me/${phone}`,
-    `Страница: ${body.lang === "kk" ? "/kz/promo (казахская)" : "/promo (русская)"}`,
+    `Страница: ${body.site === "sapnum" ? "sapnum.com/promo" : body.lang === "kk" ? "/kz/promo (казахская)" : "/promo (русская)"}`,
     `Форма: ${(typeof body.place === "string" && PLACES[body.place]) || "не указана"}`,
     `Время: ${time}`,
   ].join("\n");
