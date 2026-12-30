@@ -1,21 +1,13 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { company } from "@/lib/data";
-import { bookNewEraKz, tetradKz as book } from "@/lib/books-kz";
-import { BundlePrice } from "@/components/book-offer";
-import { Sapnum } from "@/components/sapnum";
-import { Header } from "@/components/header";
-import { Footer } from "@/components/footer";
-import { FounderShort } from "@/components/founder-short";
-import { Press } from "@/components/press";
-import { TrackBookView, TrackedLink } from "@/components/tracked";
+import { BundlePage } from "@/components/bundle";
 
-const title = "Үш кітап, SAPNUM және академия — 15 000 ₸";
+const title = "Кәсіпкерлерге арналған үш кітап топтамасы — 15 000 ₸";
 const description =
-  "15 000 ₸ топтама: «Торкөз дәптер» (Қаныш Әбілов пен Айбар Әбілов бірге жазған роман), «Құдай және кәсіпкердің менталитеті», «Көшпенділердің ақша коды», компанияңыздың SAPNUM-да бір жыл орналасуы және SAPNUM академиясында бір жыл.";
+  "«Тетрадь в клетку», «Бог и ментальность бизнесмена», «Код денег номадов» кітаптары, компанияңыздың SAPNUM-да бір жыл орналасуы және SAPNUM академиясында бір жыл. 15 000 ₸, кітаптарды Қазақстан бойынша жеткіземіз, Kaspi арқылы 12 айға бөліп төлеуге болады.";
 
 export const metadata: Metadata = {
-  title: "Топтама: үш кітап, SAPNUM және академия",
+  title: "Кәсіпкерлерге арналған үш кітап топтамасы",
   description,
   alternates: { canonical: `${company.site}/kz/bundle` },
   openGraph: {
@@ -24,109 +16,10 @@ export const metadata: Metadata = {
     type: "website",
     locale: "kk_KZ",
     url: `${company.site}/kz/bundle`,
-    images: [{ url: book.cover, width: 1024, height: 1024, alt: "Топтама: «Торкөз дәптер» кітабы, SAPNUM және академия" }],
+    images: [{ url: "/images/bundle/og.jpg", width: 1200, height: 630, alt: "Топтамадағы үш кітап" }],
   },
 };
 
-const orderUrl = `https://wa.me/77753928056?text=${encodeURIComponent("Сайттан жазып отырмын: 15 000 ₸ топтаманы (үш кітап, SAPNUM және академия) сатып алғым келеді")}`;
-
-export default function BundlePageKz() {
-  return (
-    <>
-      <Header lang="kk" action={{ href: orderUrl, label: "Топтаманы сатып алу" }} />
-      <TrackBookView />
-      <main id="main" lang="kk" className="bookpage">
-        <section className="bookhero">
-          <div className="wrap">
-            <div className="bookhero__grid">
-              <div data-enter>
-                <p className="small bookhero__kicker">Топтама · Özgerim баспасы</p>
-                <h1 className="h1">Үш кітап, SAPNUM және академия</h1>
-                <p className="body bookhero__lead">
-                  Үш кітап: «Торкөз дәптер», «Құдай және кәсіпкердің менталитеті» және «Көшпенділердің ақша коды». Компанияңыздың SAPNUM-да бір жыл орналасуы және SAPNUM академиясында бір жыл.
-                </p>
-                <p className="small bookhero__note">{book.authorsLine}</p>
-                <p className="bookhero__price">
-                  <BundlePrice lang="kk" suffix={<span>· кітаптарды бүкіл Қазақстан бойынша жеткізу</span>} />
-                </p>
-                <div className="bookhero__cta">
-                  <TrackedLink event="InitiateCheckout" href={orderUrl} target="_blank" rel="noopener noreferrer" className="pill pill--glass">
-                    Топтаманы 15 000 ₸-ге сатып алу
-                  </TrackedLink>
-                </div>
-              </div>
-              <div className="photo bookhero__photo" data-enter>
-                <Image
-                  src={book.cover}
-                  width={1024}
-                  height={1024}
-                  alt="Топтамаға кіретін «Торкөз дәптер» кітабы жұмыс үстелінде"
-                  priority
-                  sizes="(max-width: 860px) 100vw, 480px"
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <Sapnum lang="kk" bundle />
-
-        <section id="buy" className="section section--soft">
-          <div className="wrap buy">
-            <div className="buy__head">
-              <h2 className="h2">Топтаманы қалай сатып алуға болады</h2>
-              <p className="buy__price"><BundlePrice lang="kk" /></p>
-              <p className="body">Кітаптарды бүкіл Қазақстан бойынша жеткізу.</p>
-              <p className="body">Тапсырыс беру үшін бізге WhatsApp-қа жазыңыз.</p>
-            </div>
-            <div className="buy__pay">
-              <TrackedLink event="InitiateCheckout" href={orderUrl} target="_blank" rel="noopener noreferrer" className="pill">
-                Топтаманы 15 000 ₸-ге сатып алу
-              </TrackedLink>
-            </div>
-          </div>
-        </section>
-
-        <section className="section">
-          <div className="wrap">
-            <div className="qa">
-              <div className="qa__head">
-                <h3 className="h2">{book.questionsTitle}</h3>
-                <p className="small">{book.questionsLead}</p>
-              </div>
-              <ol className="qa__list">
-                {[...book.questions, ...bookNewEraKz].map((q, i) => (
-                  <li key={q.title}>
-                    <span className="qa__no">0{i + 1}</span>
-                    <h4 className="h3">{q.title}</h4>
-                    <p className="small">{q.text}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-        </section>
-
-        <FounderShort lang="kk" />
-        <Press linked={false} lang="kk" />
-
-        <section className="section section--deep">
-          <div className="wrap bookend">
-            <h2 className="h2">Үш кітап, SAPNUM және академия — 15 000 ₸</h2>
-            <p className="body">Бізге WhatsApp-қа жазыңыз — топтаманы рәсімдеп береміз.</p>
-            <p className="bookend__price"><BundlePrice lang="kk" /></p>
-            <div className="bookend__actions">
-              <TrackedLink event="InitiateCheckout" href={orderUrl} target="_blank" rel="noopener noreferrer" className="pill">
-                Топтаманы сатып алу
-              </TrackedLink>
-            </div>
-          </div>
-        </section>
-      </main>
-      <Footer lang="kk" />
-      <TrackedLink event="InitiateCheckout" href={orderUrl} target="_blank" rel="noopener noreferrer" className="sticky-cta">
-        WhatsApp-та топтаманы сатып алу
-      </TrackedLink>
-    </>
-  );
+export default function Page() {
+  return <BundlePage lang="kk" />;
 }

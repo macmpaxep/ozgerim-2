@@ -10,7 +10,6 @@ export const TETRAD_PRICE_REGULAR = bookOffer.oldPrice;
 export const TETRAD_PRICE_SALE = bookOffer.price;
 // Комплект: три книги, год размещения компании на SAPNUM и год в академии SAPNUM. Один вариант, без тарифов.
 export const BUNDLE_PRICE = 15000;
-export const BUNDLE_SEPARATE_FROM = 600000;
 export const PROMO_END = Date.parse("2026-12-31T23:59:59+05:00");
 
 // Сколько секунд осталось до конца акции (0 и меньше — акция закончилась).

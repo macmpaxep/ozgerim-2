@@ -1882,3 +1882,56 @@ a:hover .photo img,
 .pr-gift-cap { margin-bottom: 22px; font-weight: 500; color: #ef8a5f; }
 @media (min-width: 861px) { .pr-gift-cap { margin-bottom: 56px; font-size: 1.25rem; } }
 #buy, #sapnum, #grant { scroll-margin-top: 24px; }
+
+/* /bundle: светлые полупрозрачные карточки на бежевом, как в @ozgerim_ и в рекламе комплекта */
+.bk { padding-bottom: clamp(56px, 8vw, 104px); overflow-x: clip; background: radial-gradient(90% 700px at 12% 0, #cfc3b4 0%, transparent 70%), radial-gradient(80% 900px at 100% 420px, #b39f88 0%, transparent 70%), linear-gradient(#bfae9b, #e6dccf 1100px); }
+.bk-card { padding: clamp(20px, 2.6vw, 36px); border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 20px; background: rgba(250, 247, 243, 0.86); color: var(--ink); }
+.bk-logo { color: #fff; }
+.bk-hero { padding-block: 24px 0; }
+.bk-h1, .bk-h2, .bk-h3, .bk-price { font-weight: 500; letter-spacing: -0.025em; text-wrap: balance; }
+.bk-h1 { margin: 6px 0 12px; font-size: clamp(2rem, 5vw, 4rem); line-height: 1.06; }
+.bk-h2 { font-size: clamp(1.7rem, 3.4vw, 2.8rem); line-height: 1.1; }
+.bk-h3 { font-size: clamp(1.25rem, 1.8vw, 1.6rem); line-height: 1.2; }
+.bk-price { font-size: clamp(2.6rem, 5vw, 4rem); line-height: 1.1; }
+.bk-hero__grid { display: grid; gap: 14px; margin-top: 18px; }
+.bk-stack { display: flex; align-items: center; justify-content: center; padding-block: 10px; }
+.bk-stack img { width: 37%; height: auto; filter: drop-shadow(0 18px 22px rgba(40, 28, 16, 0.42)); }
+.bk-stack img:nth-child(2) { z-index: 1; width: 39%; margin-inline: -5.5%; }
+.bk-btn { display: flex; align-items: center; justify-content: center; min-height: 56px; margin-top: 18px; padding: 0 32px; border-radius: 999px; background: #d9361f; color: #fff; font-weight: 500; transition: background 0.2s ease; }
+.bk-btn:hover { background: #bd2c18; }
+.bk-slogan { margin: 22px auto 0; text-align: center; font-weight: 500; text-wrap: balance; }
+.bk-section { padding-top: clamp(56px, 8vw, 104px); scroll-margin-top: 0; }
+.bk-books, .bk-extra, .bk-how, .bk-tags, .bk-points { margin: 0; padding: 0; list-style: none; }
+.bk-books, .bk-extra, .bk-how { display: grid; gap: 14px; margin-top: 24px; }
+.bk-books > li { display: grid; gap: 20px; align-items: start; }
+.bk-books img { width: 46%; max-width: 230px; height: auto; margin-inline: auto; filter: drop-shadow(0 14px 16px rgba(40, 28, 16, 0.32)); }
+.bk-books__lead { margin: 12px 0 8px; line-height: 1.4; }
+.bk-points { margin-top: 14px; font-size: 1rem; line-height: 1.35; }
+.bk-points li { padding: 11px 0; border-top: 1px solid rgba(23, 53, 69, 0.14); }
+.bk-author { display: grid; gap: 20px; overflow: hidden; padding-bottom: 0; }
+.bk-author > img { order: 1; width: 62%; max-width: 330px; height: auto; max-height: 460px; margin-inline: auto; object-fit: cover; object-position: top; }
+.bk-author .body { margin-top: 14px; }
+.bk-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.bk-tags li { padding: 6px 14px; border-radius: 10px; background: rgba(23, 53, 69, 0.1); font-size: 1rem; font-weight: 500; }
+.bk-extra img { width: 100%; height: 260px; margin-bottom: 18px; border-radius: 12px; object-fit: cover; object-position: top left; }
+.bk-extra .small, .bk-how .small { margin-top: 8px; }
+.bk-how__no { display: block; margin-bottom: 8px; font-size: 1.8rem; font-weight: 500; }
+.bk-close { margin-top: 14px; }
+.bk-close .bk-price { margin-top: 8px; }
+.bk-sticky { background: #d9361f; }
+@media (max-width: 760px) { .bk ~ .footer { padding-bottom: 96px; } }
+@media (min-width: 861px) {
+  .bk-hero__grid { grid-template-columns: 1fr 1.1fr; grid-template-rows: auto auto; gap: 16px 40px; }
+  .bk-stack { grid-column: 2; grid-row: 1 / 3; }
+  .bk-books { grid-template-columns: repeat(3, 1fr); }
+  .bk-books > li { align-content: start; }
+  .bk-books img { height: 320px; width: auto; max-width: none; }
+  .bk-author { grid-template-columns: 330px 1fr; gap: 56px; align-items: center; }
+  .bk-author > img { order: 0; width: 100%; align-self: end; }
+  .bk-author > div { padding-bottom: 36px; max-width: 40em; }
+  .bk-extra { grid-template-columns: 1fr 1fr; }
+  .bk-extra img { height: 360px; }
+  .bk-how { grid-template-columns: repeat(3, 1fr); }
+  .bk-close { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+  .bk-close .bk-btn { margin-top: 0; }
+}

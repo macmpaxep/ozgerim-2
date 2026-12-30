@@ -2,8 +2,6 @@
 
 import { useSyncExternalStore, type ReactNode } from "react";
 import {
-  BUNDLE_PRICE,
-  BUNDLE_SEPARATE_FROM,
   PRICE_REGULAR,
   PRICE_SALE,
   TETRAD_PRICE_REGULAR,
@@ -80,17 +78,6 @@ export function OfferInline({ tetrad }: { tetrad?: boolean }) {
   return (
     <>
       <b>{formatTenge(sale)}</b> <s className="offer__old">{formatTenge(regular)}</s>
-    </>
-  );
-}
-
-// Цена комплекта и «по отдельности — от 600 000 ₸». Скидок и таймера нет.
-export function BundlePrice({ lang = "ru", suffix }: { lang?: "ru" | "kk"; suffix?: ReactNode }) {
-  const separate = lang === "kk" ? `бөлек — ${formatTenge(BUNDLE_SEPARATE_FROM)}-ден бастап` : `по отдельности — от ${formatTenge(BUNDLE_SEPARATE_FROM)}`;
-  return (
-    <>
-      {formatTenge(BUNDLE_PRICE)} <span>· {separate}</span>
-      {suffix ? <> {suffix}</> : null}
     </>
   );
 }
