@@ -12,7 +12,7 @@ export function Hero() {
       <div className="wrap hero__body">
         <div data-enter>
           <h1 className="h1" style={{ maxWidth: "12em" }}>
-            Фонды, недвижимость и строительство под одним управлением
+            Финансы, IT и медиа под одним управлением
           </h1>
           <div className="hero__meta">
             <Link href="/#directions" className="pill pill--glass">
@@ -40,10 +40,8 @@ export function Intro() {
             Мы направляем капитал в проекты, которые остаются на десятилетия.
           </p>
           <p className="body" style={{ maxWidth: "26em" }}>
-            Özgerim Holding объединяет хедж-фонды, инвестиции в недвижимость, строительство,
-            благотворительность и издание книг.
-            Направления работают отдельно, но по общим стандартам отчётности и управления
-            рисками.
+            Özgerim Holding объединяет хедж-фонд, венчурные инвестиции, IT, медиаиздания,
+            недвижимость и благотворительность.
           </p>
           <Link href="/#founder" className="pill">
             Об авторе книг

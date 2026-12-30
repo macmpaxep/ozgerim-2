@@ -5,7 +5,7 @@ export function Contact() {
     <section id="contact" className="section section--deep">
       <div className="wrap">
         <h2 className="h2" style={{ maxWidth: "18em" }}>
-          Инвестиции, совместные проекты, издательские и благотворительные инициативы
+          Инвестиции, совместные проекты, книги и благотворительность
         </h2>
         <a href={`mailto:${company.email}`} className="contact__mail">
           {company.email}

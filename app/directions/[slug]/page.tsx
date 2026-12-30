@@ -66,21 +66,7 @@ export default async function DirectionPage(props: PageProps<"/directions/[slug]
           </div>
         </div>
 
-        {d.stats.length > 0 && (
-        <section className="section section--deep" aria-label="Показатели направления">
-          <div className="wrap">
-            <dl className="numbers" style={{ gridTemplateColumns: `repeat(${d.stats.length}, 1fr)` }}>
-              {d.stats.map((s) => (
-                <div key={s.label}>
-                  <dt>{s.value}</dt>
-                  <dd>{s.label}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
-        )}
-
+        {d.focus.length > 0 && (
         <section className="section">
           <div className="wrap">
             <h2 className="h2" style={{ marginBottom: 56 }}>
@@ -95,37 +81,6 @@ export default async function DirectionPage(props: PageProps<"/directions/[slug]
                 </div>
               ))}
             </div>
-          </div>
-        </section>
-
-        {d.projects.length > 0 && (
-        <section className="section section--soft">
-          <div className="wrap">
-            <div className="list__head">
-              <h2 className="h2">Проекты направления</h2>
-            </div>
-            <ul className="list">
-              {d.projects.map((p) => (
-                <li key={p.title}>
-                  <span className="when">{p.year}</span>
-                  <span className="title">
-                    {p.title}
-                    <small>
-                      {p.kind}
-                      {p.location ? ` · ${p.location}` : ""}
-                    </small>
-                    <small>{p.summary}</small>
-                  </span>
-                  <span className={`small state ${p.status === "active" ? "state--active" : ""}`}>
-                    {p.status === "active" ? "В работе" : "Реализован"}
-                  </span>
-                  <span className="num">
-                    {p.metric.value}
-                    <small>{p.metric.label}</small>
-                  </span>
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
         )}

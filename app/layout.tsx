@@ -15,14 +15,14 @@ const sans = Onest({
 export const metadata: Metadata = {
   metadataBase: new URL(company.site),
   title: {
-    default: "Özgerim Holding — инвестиционный холдинг: фонды, недвижимость, строительство",
+    default: "Özgerim Holding — инвестиционный холдинг: финансы, IT, медиа",
     template: "%s · Özgerim Holding",
   },
   description:
-    "Özgerim Holding: хедж-фонды, инвестиции в недвижимость, строительство, благотворительность и издание книг.",
+    "Özgerim Holding: хедж-фонд, венчурные инвестиции, IT, медиаиздания, недвижимость и благотворительность.",
   openGraph: {
     title: "Özgerim Holding",
-    description: "Хедж-фонды, недвижимость, строительство, благотворительность и издательство.",
+    description: "Хедж-фонд, венчурные инвестиции, IT, медиаиздания, недвижимость и благотворительность.",
     type: "website",
     locale: "ru_RU",
   },

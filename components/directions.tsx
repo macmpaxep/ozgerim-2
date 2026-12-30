@@ -7,7 +7,7 @@ export function Directions() {
     <section id="directions" className="section">
       <div className="wrap">
         <h2 className="h2 statement">
-          Наши компании и проекты разделены на шесть направлений
+          Работа холдинга разделена на шесть направлений
         </h2>
         <div className="cards">
           {directions.map((d) => {
@@ -30,32 +30,6 @@ export function Directions() {
             );
           })}
         </div>
-      </div>
-    </section>
-  );
-}
-
-export function Numbers() {
-  const rows = [
-    { v: "1,2 млн", l: "квадратных метров построено" },
-    { v: "50 000+", l: "проданных книг" },
-    { v: "5 000+", l: "получателей помощи" },
-    { v: "9", l: "объектов недвижимости в портфеле" },
-  ];
-  return (
-    <section className="section section--deep" aria-label="Холдинг в цифрах">
-      <div className="wrap">
-        <h2 className="h2" style={{ maxWidth: "16em", marginBottom: 72 }}>
-          Что холдинг сделал к сегодняшнему дню
-        </h2>
-        <dl className="numbers">
-          {rows.map((r) => (
-            <div key={r.l}>
-              <dt>{r.v}</dt>
-              <dd>{r.l}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   );

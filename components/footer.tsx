@@ -2,12 +2,12 @@ import Link from "next/link";
 import { directions, company, photoCredits } from "@/lib/data";
 
 const directionsKk: Record<string, string> = {
-  "hedge-funds": "Хедж-қорлар",
+  "hedge-funds": "Хедж-қор",
   venture: "Венчурлік инвестициялар",
+  it: "IT",
+  media: "Медиабасылымдар",
   "real-estate": "Жылжымайтын мүлікке инвестиция",
-  construction: "Құрылыс",
   charity: "Қайырымдылық",
-  publishing: "Кітап басып шығару",
 };
 
 export function Footer({ lang = "ru", minimal = false, hideDirections = false }: { lang?: "ru" | "kk"; minimal?: boolean; hideDirections?: boolean }) {
@@ -19,7 +19,7 @@ export function Footer({ lang = "ru", minimal = false, hideDirections = false }:
           <div>
             <span className="logo">özgerim</span>
             <p style={{ marginTop: 12, maxWidth: "26em", color: "rgba(255,255,255,0.7)", fontSize: "0.95rem" }}>
-              {kk ? "Қорлар, жылжымайтын мүлік, құрылыс, әлеуметтік жобалар және баспа." : "Фонды, недвижимость, строительство, социальные проекты и издательство."}
+              {kk ? "Қаржы, IT, медиа, жылжымайтын мүлік және әлеуметтік жобалар." : "Финансы, IT, медиа, недвижимость и социальные проекты."}
             </p>
           </div>
           {minimal ? null : (

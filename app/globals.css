@@ -479,7 +479,7 @@ a:hover .photo img,
 }
 .list li {
   display: grid;
-  grid-template-columns: 120px 1fr 200px 180px;
+  grid-template-columns: 120px 1fr 200px;
   gap: 24px;
   align-items: baseline;
   padding: 22px 0;
@@ -506,14 +506,6 @@ a:hover .photo img,
   color: var(--text);
   letter-spacing: 0;
   margin-top: 2px;
-}
-.list .num {
-  text-align: right;
-}
-.list .num small {
-  display: block;
-  color: var(--text);
-  font-size: 0.85rem;
 }
 .state--active::before {
   content: "";
