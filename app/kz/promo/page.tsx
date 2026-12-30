@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { company } from "@/lib/data";
 import { PromoPage } from "@/components/promo";
 
-const title = "Үш кітап, SAPNUM және академия — 15 000 ₸";
-const description = "15 000 ₸ топтама: үш кітап, компанияның SAPNUM-да бір жыл орналасуы және SAPNUM академиясында бір жыл. Сатып алушылар 15 млн ₸-ге дейінгі бизнес-грантқа жоба ұсына алады. Kaspi арқылы төлеуге, 12 айға бөліп төлеуге немесе Freedom Bank арқылы 100% төлеуге болады.";
+const title = "SAPNUM мен академияда бір жыл: 15 000 ₸, үш кітап сыйға";
+const description = "Компанияны SAPNUM-да бір жыл орналастыру және SAPNUM академиясында бір жыл: 15 000 ₸. Үш кітап сыйға. Сатып алушылар 15 млн ₸-ге дейінгі бизнес-грантқа жоба ұсына алады. Kaspi арқылы төлеуге, 12 айға бөліп төлеуге немесе Freedom Bank арқылы 100% төлеуге болады.";
 
 export const metadata: Metadata = {
   title,

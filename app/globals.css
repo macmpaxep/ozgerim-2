@@ -1801,7 +1801,7 @@ a:hover .photo img,
   .pr-hero__grid { display: flex; flex-direction: column; gap: 0; }
   .pr-hero__text { display: contents; }
   .pr-hero__text > * { order: 1; }
-  .pr-books { order: 2; margin-top: 36px; margin-bottom: 8px; }
+  .pr-gifts { order: 2; margin-top: 28px; }
   .pr-hero { padding-block: 84px 56px; }
   .pr-hero .pr-h1 { margin-top: 10px; font-size: clamp(2.1rem, 9.4vw, 3.4rem); }
   .pr-hero .pr-lead { margin-top: 14px; font-size: 1rem; line-height: 1.4; }
@@ -1878,3 +1878,7 @@ a:hover .photo img,
   .pr-hero .pr-price__now { font-size: 4rem; }
   .pr-hero .pr-actions { margin-top: 24px; }
 }
+.pr-gift { margin-top: 56px; }
+.pr-gift-cap { margin-bottom: 22px; font-weight: 500; color: #ef8a5f; }
+@media (min-width: 861px) { .pr-gift-cap { margin-bottom: 56px; font-size: 1.25rem; } }
+#buy, #sapnum, #grant { scroll-margin-top: 24px; }
