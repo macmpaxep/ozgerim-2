@@ -1,14 +1,18 @@
 import Image from "next/image";
-import { bundleOrderUrl } from "@/lib/data";
+import { book, bookNewEra, bundleOrderUrl } from "@/lib/data";
+import { tetradKz } from "@/lib/books-kz";
+import { bundleLesson } from "@/lib/bundle-lesson";
 import { BUNDLE_PRICE, formatTenge } from "@/lib/offer";
+import { BundlePopup } from "@/components/bundle-popup";
 import { Footer } from "@/components/footer";
 import { TrackBookView, TrackedLink } from "@/components/tracked";
 
 type Lang = "ru" | "kk";
 
 // Страница комплекта для рекламы: /bundle и /kz/bundle.
-// Просьба Магжана 30.12.2026: здесь нет ни слова о гранте и конкурсе. Поэтому нет и ссылок на главную,
-// /promo и sapnum.com: оттуда человек попал бы на рассказ о конкурсе.
+// Просьба Магжана 30.12.2026: здесь нет ни слова о гранте и конкурсе, и человек не должен теряться по ссылкам.
+// Подробности открываются окнами поверх страницы. Наружу ведут только WhatsApp и каталог SAPNUM:
+// метка from=bundle показывает там кнопку «Вернуться на страницу книг».
 const price = formatTenge(BUNDLE_PRICE);
 
 const covers = {
@@ -29,6 +33,12 @@ const content = {
     buy: "Купить комплект",
     booksTitle: "Три книги",
     booksLead: "",
+    more: "Подробнее о книге",
+    langLabel: "Книга на русском языке.",
+    catalogUrl: "https://sapnum.com/catalog?from=bundle",
+    catalog: "Посмотреть каталог SAPNUM",
+    lesson: "Прочитать пример урока",
+    lessonNote: "Это один из трёх открытых уроков академии.",
     books: [
       {
         cover: covers.notebook,
@@ -36,6 +46,7 @@ const content = {
         author: "Айбар Абилов, Каныш Абилов",
         lead: "Роман-дневник двух предпринимателей, дяди и племянника: от мешка сахара в 1992-м до бизнеса наших дней.",
         text: "Каныш начинал в девяностых, Айбар ведёт дело сегодня. На один и тот же вопрос у них часто два разных ответа.",
+        more: { intro: ["Дядя и племянник вспоминают, как выбирали партнёров, что делали после предательства и как выходили на чужой рынок.", book.note], list: [...book.questions, bookNewEra[3], bookNewEra[4]] },
         points: ["Почему два часа за чаем стоили больше двух месяцев на заводе?", "Что такое «правило трёх чайников»?", "Как выбирать партнёра, прощать предательство и не терять лицо?"],
       },
       {
@@ -44,6 +55,7 @@ const content = {
         author: "Айбар Абилов",
         lead: "Как честная вера меняет то, как человек принимает решения, переносит потери и спит по ночам.",
         text: "Для тех, на ком всё держится и кому не с кем об этом поговорить.",
+        more: { intro: ["Зарплаты, налоги, поставщик молчит третий день. Все вокруг уверены, что вы знаете, что делать.", "Эта книга о том, на что человек опирается в такие дни. Как честная вера меняет решения, помогает переносить потери и спать по ночам."], list: [] },
         points: [],
       },
       {
@@ -52,6 +64,7 @@ const content = {
         author: "Айбар Абилов",
         lead: "Как деньги двигались в степи, где не было банков, но был кредит.",
         text: "И чему это учит тех, кто ведёт дело сегодня.",
+        more: { intro: ["В степи не было банков, но кредит был.", "Книга рассказывает, как двигались деньги у кочевников, как давали в долг и чему это учит тех, кто ведёт дело сегодня."], list: [] },
         points: [],
       },
     ],
@@ -98,12 +111,19 @@ const content = {
     buy: "Топтаманы сатып алу",
     booksTitle: "Үш кітап",
     booksLead: "Кітаптар орыс тілінде.",
+    more: "Кітап туралы толығырақ",
+    langLabel: "Кітап орыс тілінде.",
+    catalogUrl: "https://sapnum.com/catalog?from=bundle-kk",
+    catalog: "SAPNUM каталогын көру",
+    lesson: "Сабақ үлгісін оқу",
+    lessonNote: "Бұл академияның ашық үш сабағының бірі. Сабақ орыс тілінде.",
     books: [
       {
         cover: covers.notebook,
         title: "Тетрадь в клетку",
         author: "Айбар Әбілов, Қаныш Әбілов",
         lead: "Екі кәсіпкердің, ағасы мен жиенінің роман-күнделігі: 1992 жылғы бір қап қанттан бүгінгі бизнеске дейін.",
+        more: { intro: ["Ағасы мен жиені серіктесті қалай таңдағанын, сатқындықтан кейін не істегенін және бөтен нарыққа қалай шыққанын еске алады.", "Шынайы оқиғаларға негізделген. Кейіпкерлердің есімдері өзгертілген."], list: tetradKz.questions },
         text: "Қаныш ісін тоқсаныншы жылдары бастаған, Айбар бизнесін бүгін жүргізіп отыр. Бір сұраққа екеуінің жауабы көбіне екі бөлек.",
         points: [],
       },
@@ -112,6 +132,7 @@ const content = {
         title: "Бог и ментальность бизнесмена",
         author: "Айбар Әбілов",
         lead: "Адал сенім адамның шешім қабылдауын, шығынды көтеруін және түнгі ұйқысын қалай өзгертеді.",
+        more: { intro: ["Жалақы, салық, жеткізуші үшінші күн үндемейді. Айналаңыздың бәрі не істеу керегін сіз білесіз деп сенеді.", "Бұл кітап адам ондай күндері неге сүйенетіні туралы. Адал сенім шешімді қалай өзгертеді, шығынды көтеруге және түнде тыныш ұйықтауға қалай көмектеседі."], list: [] },
         text: "Бәрі өзіне қарап тұрған, бірақ бұл туралы айтатын адамы жоқ кәсіпкерлерге.",
         points: [],
       },
@@ -120,6 +141,7 @@ const content = {
         title: "Код денег номадов",
         author: "Айбар Әбілов",
         lead: "Банк болмаған, бірақ несие болған далада ақша қалай айналған.",
+        more: { intro: ["Далада банк болмаған, бірақ несие болған.", "Кітап көшпенділерде ақша қалай айналғанын, қарызды қалай бергенін және мұның бүгінгі іс иелеріне не үйрететінін айтады."], list: [] },
         text: "Және бұл бүгін іс жүргізіп жүргендерге не үйретеді.",
         points: [],
       },
@@ -215,6 +237,25 @@ export function BundlePage({ lang = "ru" }: { lang?: Lang }) {
                         ))}
                       </ul>
                     ) : null}
+                    <BundlePopup lang={lang} title={b.title} label={t.more} footer={buy("kitp-btn")}>
+                      <div className="kitp-pop__book">
+                        <Image {...b.cover} alt={t.alt(b.title)} sizes="180px" />
+                        <div>
+                          <p className="small">{b.author}</p>
+                          <p className="kitp-books__lead">{b.lead}</p>
+                          <p className="small">{t.langLabel}</p>
+                        </div>
+                      </div>
+                      {b.more.intro.map((p) => (
+                        <p key={p}>{p}</p>
+                      ))}
+                      {b.more.list.map((q) => (
+                        <section key={q.title}>
+                          <h3>{q.title}</h3>
+                          <p>{q.text}</p>
+                        </section>
+                      ))}
+                    </BundlePopup>
                   </div>
                 </li>
               ))}
@@ -246,11 +287,33 @@ export function BundlePage({ lang = "ru" }: { lang?: Lang }) {
           <div className="wrap">
             <h2 className="kitp-h2">{t.extraTitle}</h2>
             <ul className="kitp-extra">
-              {t.extra.map((x) => (
+              {t.extra.map((x, i) => (
                 <li key={x.title} className="kitp-card">
                   <Image src={x.src} width={x.w} height={x.h} alt={x.alt} sizes="(max-width: 860px) 92vw, 640px" />
                   <h3 className="kitp-h3">{x.title}</h3>
                   <p className="small">{x.text}</p>
+                  {i === 0 ? (
+                    // открываем в этой же вкладке: обратно ведёт кнопка на самом SAPNUM и «Назад» в браузере
+                    <a href={t.catalogUrl} className="kitp-more">{t.catalog}</a>
+                  ) : (
+                    <BundlePopup lang={lang} title={bundleLesson.title} label={t.lesson} footer={buy("kitp-btn")}>
+                      <p className="small">{t.lessonNote}</p>
+                      <div lang="ru" className="kitp-pop__lesson">
+                        <p>{bundleLesson.summary}</p>
+                        {bundleLesson.blocks.map((b) => (
+                          <section key={b.heading}>
+                            <h3>{b.heading}</h3>
+                            {b.text?.map((p) => <p key={p}>{p}</p>)}
+                            {b.list ? (
+                              <ul>
+                                {b.list.map((p) => <li key={p}>{p}</li>)}
+                              </ul>
+                            ) : null}
+                          </section>
+                        ))}
+                      </div>
+                    </BundlePopup>
+                  )}
                 </li>
               ))}
             </ul>

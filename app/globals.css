@@ -1884,6 +1884,21 @@ a:hover .photo img,
 .kitp-close { margin-top: 14px; }
 .kitp-close .kitp-price { margin-top: 8px; }
 .kitp-sticky { background: #d9361f; }
+.kitp-more { display: inline-flex; align-items: center; min-height: 48px; margin-top: 16px; padding: 0 20px; border: 1.5px solid currentColor; border-radius: 999px; background: none; color: var(--ink); font: inherit; font-size: 1rem; font-weight: 500; text-decoration: none; cursor: pointer; transition: background 0.2s ease; }
+.kitp-more:hover { background: rgba(23, 53, 69, 0.1); }
+.kitp-pop { width: calc(100% - 24px); max-width: 680px; max-height: 88dvh; margin: auto; padding: 0; overflow-y: auto; overscroll-behavior: contain; border: 0; border-radius: 20px; background: #faf7f3; color: var(--ink); }
+.kitp-pop::backdrop { background: rgba(30, 22, 14, 0.6); }
+.kitp-pop__head { position: sticky; top: 0; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 18px 20px 14px; border-bottom: 1px solid rgba(23, 53, 69, 0.14); background: #faf7f3; }
+.kitp-pop__x { flex: none; width: 44px; height: 44px; margin: -8px -10px -8px 0; border: 0; background: none; color: inherit; font-size: 2rem; line-height: 1; cursor: pointer; }
+.kitp-pop__body { display: grid; gap: 14px; padding: 20px; font-size: 1.0625rem; line-height: 1.5; }
+.kitp-pop__body h3 { margin-bottom: 4px; font-size: 1.0625rem; font-weight: 500; line-height: 1.35; }
+.kitp-pop__book { display: flex; gap: 18px; align-items: center; }
+.kitp .kitp-pop__book img { flex: none; width: 34%; max-width: 170px; height: auto; margin: 0; filter: drop-shadow(0 10px 12px rgba(40, 28, 16, 0.3)); }
+.kitp-pop__lesson { display: grid; gap: 16px; }
+.kitp-pop__lesson ul { margin: 0; padding-left: 20px; list-style: disc; }
+.kitp-pop__lesson li + li { margin-top: 6px; }
+.kitp-pop__body .kitp-btn { margin-top: 6px; }
+.kitp-pop__back { min-height: 52px; border: 1.5px solid currentColor; border-radius: 999px; background: none; color: inherit; font: inherit; font-weight: 500; cursor: pointer; }
 @media (max-width: 760px) { .kitp ~ .footer { padding-bottom: 96px; } }
 @media (min-width: 861px) {
   .kitp-hero__grid { grid-template-columns: 1fr 1.1fr; grid-template-rows: auto auto; gap: 16px 40px; }
