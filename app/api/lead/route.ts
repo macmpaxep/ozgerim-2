@@ -75,7 +75,7 @@ async function handle(request: Request) {
     `Имя: ${name}`,
     `Телефон: +${phone}`,
     `Написать в WhatsApp: https://wa.me/${phone}`,
-    `Страница: ${body.site === "sapnum" ? (body.lang === "kk" ? "sapnum.com/kk/promo (казахская)" : "sapnum.com/promo") : body.lang === "kk" ? "/kz/promo (казахская)" : "/promo (русская)"}`,
+    `Страница: ${body.site === "sapnum" ? (body.lang === "kk" ? "sapnum.com/kk/consult (казахская)" : "sapnum.com/consult") : body.lang === "kk" ? "/kz/promo (казахская)" : "/promo (русская)"}`,
     `Форма: ${(typeof body.place === "string" && PLACES[body.place]) || "не указана"}`,
     `Время: ${time}`,
   ].join("\n");

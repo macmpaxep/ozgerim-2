@@ -18,6 +18,9 @@ const nextConfig: NextConfig = {
       ...books,
       { source: "/directions/publishing", destination: "/directions/media", permanent: false },
       { source: "/directions/construction", destination: "/", permanent: false },
+      // Конкурс приостановлен 31.12.2026, вместо него личный разбор на sapnum.com. Правила (/promo/rules) остаются открытыми.
+      { source: "/promo", destination: "https://sapnum.com/consult", permanent: false },
+      { source: "/kz/promo", destination: "https://sapnum.com/kk/consult", permanent: false },
     ];
   },
   turbopack: {
