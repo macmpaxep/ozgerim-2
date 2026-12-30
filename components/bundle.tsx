@@ -279,7 +279,7 @@ export function BundlePage({ lang = "ru" }: { lang?: Lang }) {
           </div>
         </section>
       </main>
-      <Footer lang={lang} hideDirections />
+      <Footer lang={lang} hideDirections plainEmail />
       <TrackedLink event="InitiateCheckout" href={t.orderUrl} target="_blank" rel="noopener noreferrer" className="sticky-cta kitp-sticky">
         {t.buy} · {price}
       </TrackedLink>

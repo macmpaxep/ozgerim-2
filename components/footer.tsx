@@ -10,7 +10,7 @@ const directionsKk: Record<string, string> = {
   charity: "Қайырымдылық",
 };
 
-export function Footer({ lang = "ru", minimal = false, hideDirections = false }: { lang?: "ru" | "kk"; minimal?: boolean; hideDirections?: boolean }) {
+export function Footer({ lang = "ru", minimal = false, hideDirections = false, plainEmail = false }: { lang?: "ru" | "kk"; minimal?: boolean; hideDirections?: boolean; plainEmail?: boolean }) {
   const kk = lang === "kk";
   return (
     <footer className="footer">
@@ -43,7 +43,7 @@ export function Footer({ lang = "ru", minimal = false, hideDirections = false }:
                 <span>{kk ? "Алматы · Лондон" : company.city}</span>
               </li>
               <li>
-                <a href={`mailto:${company.email}`}>{company.email}</a>
+                {plainEmail ? <span>{company.email}</span> : <a href={`mailto:${company.email}`}>{company.email}</a>}
               </li>
               <li>
                 <a href={company.whatsapp} target="_blank" rel="noopener noreferrer">
