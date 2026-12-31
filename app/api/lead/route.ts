@@ -25,7 +25,7 @@ function normalizePhone(raw: string) {
   return d.length >= 11 && d.length <= 15 ? d : null;
 }
 
-// Форма на sapnum.com/promo шлёт заявки сюда же, поэтому этому сайту разрешён запрос с другого домена.
+// Форма на sapnum.com/consult шлёт заявки сюда же, поэтому этому сайту разрешён запрос с другого домена.
 const ALLOWED = new Set(["https://sapnum.com", "https://www.sapnum.com"]);
 function cors(request: Request): HeadersInit {
   const origin = request.headers.get("origin");
@@ -44,7 +44,7 @@ export async function POST(request: Request) {
   return res;
 }
 
-const PLACES: Record<string, string> = { top: "первая, после описания предложения", grant: "вторая, в разделе про грант", bottom: "третья, внизу страницы" };
+const PLACES: Record<string, string> = { hero: "на первом экране", top: "первая, после описания предложения", grant: "вторая, в разделе про грант", bottom: "третья, внизу страницы" };
 
 // Ответ содержит только код ошибки: тексты на двух языках лежат в форме.
 const fail = (code: "bad" | "name" | "phone" | "limit" | "send", status: number) => Response.json({ error: code }, { status });
@@ -70,11 +70,16 @@ async function handle(request: Request) {
   if (limited(ip)) return fail("limit", 429);
 
   const time = new Date().toLocaleString("ru-RU", { timeZone: "Asia/Almaty", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+  // Вопрос необязателен, ad это метка объявления из ссылки (utm_content). Обе строки есть только в форме sapnum.com.
+  const question = clean(body.question, 500);
+  const ad = clean(body.ad, 80);
   const text = [
-    "Новая заявка: размещение на SAPNUM за 15 000 ₸",
+    body.site === "sapnum" ? "Новая заявка: бесплатный совет, потом личный разбор" : "Новая заявка: размещение на SAPNUM за 15 000 ₸",
     `Имя: ${name}`,
     `Телефон: +${phone}`,
     `Написать в WhatsApp: https://wa.me/${phone}`,
+    ...(question ? [`Что хочет решить: ${question}`] : []),
+    ...(ad ? [`Объявление: ${ad}`] : []),
     `Страница: ${body.site === "sapnum" ? (body.lang === "kk" ? "sapnum.com/kk/consult (казахская)" : "sapnum.com/consult") : body.lang === "kk" ? "/kz/promo (казахская)" : "/promo (русская)"}`,
     `Форма: ${(typeof body.place === "string" && PLACES[body.place]) || "не указана"}`,
     `Время: ${time}`,
