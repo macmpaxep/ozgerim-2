@@ -31,7 +31,7 @@ export function getCatalogBookKz(slug: string) {
 }
 
 export function bookOrderLinkKz(title: string) {
-  return `https://wa.me/77753928056?text=${encodeURIComponent(`«${title}» кітабына тапсырыс бергім келеді`)}`;
+  return `https://wa.me/77753928056?text=${encodeURIComponent(`Сәлеметсіз бе! «${title}» кітабы туралы айтып беріңізші: не туралы және қалай алуға болады?`)}`;
 }
 
 export const bookReceiptUrlKz = `https://wa.me/77753928056?text=${encodeURIComponent("Кітап төлемінің чегін жібергім келеді")}`;

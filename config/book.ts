@@ -27,5 +27,5 @@ export const bookEndsAtMs = Date.parse(bookOffer.endsAt);
 const NBSP = " ";
 export const money = (n: number) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, NBSP)}${NBSP}₸`;
 
-export const bookOrderText = `Здравствуйте! Хочу купить книгу «Тетрадь в клетку» за ${money(bookOffer.price)} (с сайта)`.replaceAll(NBSP, " ");
+export const bookOrderText = "Здравствуйте! Расскажите, пожалуйста, про книгу «Тетрадь в клетку»: о чём она и как её получить?";
 export const bookWhatsappUrl = `https://wa.me/${bookOffer.whatsapp}?text=${encodeURIComponent(bookOrderText)}`;

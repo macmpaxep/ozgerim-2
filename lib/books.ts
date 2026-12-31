@@ -79,5 +79,5 @@ export function getCatalogBook(slug: string) {
 }
 
 export function bookOrderLink(title: string) {
-  return `https://wa.me/77753928056?text=${encodeURIComponent(`Хочу заказать книгу «${title}»`)}`;
+  return `https://wa.me/77753928056?text=${encodeURIComponent(`Здравствуйте! Расскажите, пожалуйста, про книгу «${title}»: о чём она и как её получить?`)}`;
 }

@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
 };
 
-const orderUrl = `https://wa.me/77753928056?text=${encodeURIComponent("«Торкөз дәптер» кітабын сатып алғым келеді")}`;
+const orderUrl = `https://wa.me/77753928056?text=${encodeURIComponent("Сәлеметсіз бе! «Торкөз дәптер» кітабы туралы айтып беріңізші: не туралы және қалай алуға болады?")}`;
 const questionUrl = `https://wa.me/77753928056?text=${encodeURIComponent("Сәлеметсіз бе! «Торкөз дәптер» кітабы бойынша сұрағым бар")}`;
 
 export default function BookPageKz() {
