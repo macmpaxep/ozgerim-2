@@ -3,9 +3,10 @@ import { book, bookNewEra, bundleOrderUrl } from "@/lib/data";
 import { tetradKz } from "@/lib/books-kz";
 import { bundleLesson } from "@/lib/bundle-lesson";
 import { BUNDLE_PRICE, formatTenge } from "@/lib/offer";
+import { BundleOrderLink } from "@/components/bundle-order-link";
 import { BundlePopup } from "@/components/bundle-popup";
 import { Footer } from "@/components/footer";
-import { TrackBookView, TrackedLink } from "@/components/tracked";
+import { TrackBookView } from "@/components/tracked";
 
 type Lang = "ru" | "kk";
 
@@ -209,9 +210,9 @@ const content = {
 export function BundlePage({ lang = "ru" }: { lang?: Lang }) {
   const t = content[lang];
   const buy = (className: string) => (
-    <TrackedLink event="InitiateCheckout" href={t.orderUrl} target="_blank" rel="noopener noreferrer" className={className}>
+    <BundleOrderLink href={t.orderUrl} className={className}>
       {t.buy}
-    </TrackedLink>
+    </BundleOrderLink>
   );
 
   return (
@@ -383,9 +384,9 @@ export function BundlePage({ lang = "ru" }: { lang?: Lang }) {
         </section>
       </main>
       <Footer lang={lang} hideDirections plainEmail />
-      <TrackedLink event="InitiateCheckout" href={t.orderUrl} target="_blank" rel="noopener noreferrer" className="sticky-cta kitp-sticky">
+      <BundleOrderLink href={t.orderUrl} className="sticky-cta kitp-sticky">
         {t.buy} · {price}
-      </TrackedLink>
+      </BundleOrderLink>
     </>
   );
 }
