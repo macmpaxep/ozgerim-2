@@ -29,8 +29,9 @@ export function TetradPage({ lang }: { lang: "ru" | "kk" }) {
             <h1 className="tk-h1">
               <span>{t.h1[0]}</span> <span>{t.h1[1]}</span>
             </h1>
+            <p className="tk-creed"><span>{t.creed}</span></p>
             <div className="tk-hero__photo">
-              <Image src={t.cover} width={1024} height={1024} alt={t.coverAlt} priority sizes="(max-width: 860px) 46vw, 500px" />
+              <Image src={t.cover} width={1024} height={1024} alt={t.coverAlt} priority sizes="(max-width: 860px) 34vw, 500px" />
             </div>
             <div className="tk-offer">
               <p className="tk-name">«{t.title}»</p>
@@ -81,8 +82,7 @@ export function TetradPage({ lang }: { lang: "ru" | "kk" }) {
                 </dl>
                 <p>{t.charity}</p>
               </details>
-              <p className="tk-alias">{t.alias}</p>
-              <p className="tk-alias">© {new Date().getFullYear()} Özgerim Holding</p>
+              <p className="tk-alias">{t.alias} © {new Date().getFullYear()} Özgerim</p>
             </div>
           </div>
         </section>

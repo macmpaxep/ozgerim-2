@@ -23,7 +23,7 @@ body:has(.tk) { background: #f5f2e8; }
   background-size: var(--tk-cell) var(--tk-cell);
 }
 .tk-sheet::before { content: ""; position: absolute; top: 0; bottom: 0; left: var(--tk-margin); width: 1.5px; background: var(--tk-red); opacity: 0.7; }
-.tk-dark { background: var(--tk-ink); color: #fff; padding: 24px 0 16px; --tk-soft: rgba(255, 255, 255, 0.82); }
+.tk-dark { background: var(--tk-ink); color: #fff; padding: 18px 0 14px; --tk-soft: rgba(255, 255, 255, 0.82); }
 .tk section { scroll-margin-top: 0; }
 
 .tk-btn {
@@ -50,10 +50,12 @@ body:has(.tk) { background: #f5f2e8; }
 .tk-small { margin: 4px 0 0; font-size: 0.92rem; line-height: 1.4; color: var(--tk-soft); }
 
 /* первый экран: на телефоне книга и цена стоят рядом, чтобы кнопки были видны без прокрутки */
-.tk-hero.tk-sheet { padding: 76px 0 24px; }
+.tk-hero.tk-sheet { padding: 74px 0 18px; }
 .tk-hero.tk-sheet::before { top: 70px; }
-.tk-hero__grid { display: grid; grid-template-columns: minmax(0, 46%) minmax(0, 1fr); gap: 16px; align-items: center; }
-.tk-h1, .tk-hero__buy { grid-column: 1 / -1; }
+.tk-hero__grid { display: grid; grid-template-columns: minmax(0, 34%) minmax(0, 1fr); gap: 12px 16px; align-items: center; }
+.tk-h1, .tk-creed, .tk-hero__buy { grid-column: 1 / -1; }
+.tk-creed { margin: 0; font-size: 1rem; font-weight: 500; line-height: 1.5; text-wrap: pretty; }
+.tk-creed span { padding: 2px 5px; margin-left: -5px; background: #fbd5bf; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .tk-hero__photo img { display: block; width: 100%; height: auto; border-radius: 10px; }
 .tk-name { margin: 0; font-family: var(--tk-strong); font-weight: 700; line-height: 1.2; }
 .tk-price { margin: 8px 0 0; font-family: var(--tk-strong); font-weight: 700; font-size: 2rem; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
@@ -62,7 +64,7 @@ body:has(.tk) { background: #f5f2e8; }
 
 /* второй экран */
 .tk-dark .tk-wrap { padding-left: 20px; }
-.tk-order { display: grid; gap: 16px; }
+.tk-order { display: grid; gap: 12px; }
 .tk-inside { margin: 8px 0 0; padding: 0; list-style: none; font-size: 0.95rem; line-height: 1.35; }
 .tk-inside li { position: relative; padding: 4px 0 4px 20px; }
 .tk-inside li::before { content: ""; position: absolute; left: 0; top: 11px; width: 8px; height: 8px; background: var(--tk-accent); }
@@ -93,15 +95,15 @@ body:has(.tk) { background: #f5f2e8; }
 .tk-more dd { margin: 2px 0 14px; max-width: 42em; color: var(--tk-soft); }
 .tk-more p { margin: 0 0 14px; color: var(--tk-soft); }
 .tk-alias { margin: 10px 0 0; font-size: 0.82rem; line-height: 1.35; color: var(--tk-soft); }
-.tk-alias + .tk-alias { margin-top: 4px; }
 
 @media (min-width: 861px) {
   .tk-scope { --tk-margin: max(28px, calc((100vw - 1160px) / 2 - 8px)); }
   .tk-wrap, .tk-dark .tk-wrap { max-width: none; padding: 0 max(36px, calc((100vw - 1160px) / 2)) 0 calc(var(--tk-margin) + 40px); }
   .tk-hero.tk-sheet { padding: 116px 0 56px; }
   .tk-hero__grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); column-gap: 56px; row-gap: 22px; }
-  .tk-h1, .tk-hero__buy, .tk-offer { grid-column: 1; }
-  .tk-hero__photo { grid-column: 2; grid-row: 1 / span 3; }
+  .tk-h1, .tk-creed, .tk-hero__buy, .tk-offer { grid-column: 1; }
+  .tk-hero__photo { grid-column: 2; grid-row: 1 / span 4; }
+  .tk-creed { font-size: 1.15rem; }
   .tk-price { font-size: 2.8rem; }
   .tk-name { font-size: 1.25rem; }
   .tk-bonus { width: fit-content; max-width: 28em; }
