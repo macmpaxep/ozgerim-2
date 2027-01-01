@@ -14,6 +14,10 @@ export const bookOffer = {
   pixelId: "tetrad-v-kletku",
   // Подарок к книге: доступ к SAPNUM. false убирает блок с /book и /kz/book целиком.
   sapnumGift: true,
+  // Предзаказ (Магжан, 01.01.2027): первый тираж ещё печатается. Когда книги начнут отправляться сразу,
+  // уберите слово «предзаказ» здесь и в components/tetrad/texts.ts.
+  shipFrom: "2027-02-01",
+  preorder: { ru: "Предзаказ, отправка с 1 февраля", kk: "Алдын ала тапсырыс, жөнелту 1 ақпаннан" },
 };
 
 // Заметная заглушка для фактов, которых пока нет. Все такие места ищите по этому слову.
@@ -23,7 +27,7 @@ export const TBD = "[УТОЧНИТЬ]";
 const NBSP = " ";
 export const money = (n: number) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, NBSP)}${NBSP}₸`;
 
-export const bookOrderText = "Здравствуйте! Расскажите, пожалуйста, про книгу «Тетрадь в клетку»: о чём она и как её получить?";
+export const bookOrderText = "Здравствуйте! Расскажите, пожалуйста, про книгу «Тетрадь в клетку»: о чём она и как оформить предзаказ с отправкой с 1 февраля?";
 export const bookWaUrl = (text: string) => `https://wa.me/${bookOffer.whatsapp}?text=${encodeURIComponent(text)}`;
 export const bookWhatsappUrl = `https://wa.me/${bookOffer.whatsapp}?text=${encodeURIComponent(bookOrderText)}`;
 

@@ -57,7 +57,7 @@ export default function BooksPageKz() {
               <p className="small bookhero__kicker">Özgerim баспасы</p>
               <h1 className="h1">Кітаптар</h1>
               <p className="body bookhero__lead">
-                {items.length} кітап. Әрқайсысы — <OfferInline />, «Торкөз дәптер» — <OfferInline tetrad />, бүкіл Қазақстан бойынша жеткізіледі. {charityKz}
+                {items.length} кітап. Әрқайсысы — <OfferInline />, «Торкөз дәптер» — <OfferInline tetrad /> (алдын ала тапсырыс, жөнелту 1 ақпаннан), бүкіл Қазақстан бойынша жеткізіледі. {charityKz}
               </p>
             </div>
           </div>

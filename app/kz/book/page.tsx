@@ -3,7 +3,7 @@ import { company } from "@/lib/data";
 import { bookOffer, money } from "@/config/book";
 import { TetradPage } from "@/components/tetrad/page";
 
-const description = `Ағасы мен жиенінің роман-күнделігі: екі мыңыншы жылдардағы сауда және бүгінгі халықаралық бизнес бір кітапта. ${money(bookOffer.price)}, Қазақстан бойынша жеткізу, төлем Kaspi арқылы.`.replaceAll("\u00A0", " ");
+const description = `Ағасы мен жиенінің роман-күнделігі: екі мыңыншы жылдардағы сауда және бүгінгі халықаралық бизнес бір кітапта. ${money(bookOffer.price)}. ${bookOffer.preorder.kk}, Қазақстан бойынша жеткізу, төлем Kaspi арқылы.`.replaceAll("\u00A0", " ");
 
 export const metadata: Metadata = {
   title: "«Торкөз дәптер» кітабы",
