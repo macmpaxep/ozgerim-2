@@ -87,7 +87,7 @@ body:has(.tk) { background: #f5f2e8; }
 .tk-note p { margin: 0; font-family: var(--tk-serif); font-style: italic; font-size: 1.3rem; line-height: 1.4; }
 .tk-note footer, .tk-scene footer { margin-top: 8px; font-size: 0.9rem; color: var(--tk-soft); }
 .tk-own { display: grid; gap: 8px; justify-items: start; }
-.tk-own input, .tk-form input[type="text"] { width: 100%; min-height: 52px; padding: 10px 14px; border: 1.5px solid #8b9ba3; border-radius: 8px; background: #fff; color: #14303f; font: inherit; font-size: 1rem; }
+.tk-own input, .tk-form input[type="text"], .tk-lead-form input { width: 100%; min-height: 52px; padding: 10px 14px; border: 1.5px solid #8b9ba3; border-radius: 8px; background: #fff; color: #14303f; font: inherit; font-size: 1rem; }
 .tk-own input::placeholder { color: #66777f; }
 
 /* сцена из книги */
@@ -143,6 +143,18 @@ body:has(.tk) { background: #f5f2e8; }
 .tk-radio input:checked + span { background: #14303f; border-color: #14303f; color: #fff; }
 .tk-radio input:focus-visible + span { outline: 3px solid var(--tk-red); outline-offset: 2px; }
 .tk-form .tk-btn { width: 100%; }
+
+.tk-lead-form { display: grid; gap: 14px; margin-top: 16px; }
+.tk-lead-form label > span { display: block; margin-bottom: 4px; }
+.tk-lead-form .tk-btn { width: 100%; cursor: pointer; }
+.tk-lead-form .tk-small { margin: 0; }
+.tk-lead-form [aria-invalid="true"] { border-color: var(--tk-red); }
+.tk-error { margin: 0; color: #b02420; font-weight: 500; }
+.tk-scope .tk-lead-form input:focus-visible, .tk-dialog button:focus-visible { outline-color: #14303f; }
+.tk-own-link { text-decoration: underline; display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; color: #14303f; text-underline-offset: 4px; }
+.tk-dialog { width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 24px; border: 0; border-radius: 12px; background: var(--tk-paper); color: #14303f; }
+.tk-dialog::backdrop { background: rgba(20, 48, 63, 0.7); }
+.tk-close { display: block; min-height: 44px; margin: 4px auto 0; padding: 0 20px; border: 0; background: none; color: #14303f; font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 
 /* финал */
 .tk-final { text-align: center; }

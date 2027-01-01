@@ -1,3 +1,4 @@
+import { bookOffer, money } from "@/config/book";
 import { sendToTelegram } from "@/lib/leads";
 
 export const dynamic = "force-dynamic";
@@ -44,7 +45,7 @@ export async function POST(request: Request) {
   return res;
 }
 
-const PLACES: Record<string, string> = { hero: "на первом экране", top: "первая, после описания предложения", grant: "вторая, в разделе про грант", bottom: "третья, внизу страницы" };
+const PLACES: Record<string, string> = { hero: "на первом экране", top: "первая, после описания предложения", grant: "вторая, в разделе про грант", bottom: "третья, внизу страницы", order: "в блоке предзаказа", after: "окно после нажатия на WhatsApp: возможно, WhatsApp у человека не открылся" };
 
 // Ответ содержит только код ошибки: тексты на двух языках лежат в форме.
 const fail = (code: "bad" | "name" | "phone" | "limit" | "send", status: number) => Response.json({ error: code }, { status });
@@ -70,17 +71,24 @@ async function handle(request: Request) {
   if (limited(ip)) return fail("limit", 429);
 
   const time = new Date().toLocaleString("ru-RU", { timeZone: "Asia/Almaty", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
-  // Вопрос необязателен, ad это метка объявления из ссылки (utm_content). Обе строки есть только в форме sapnum.com.
+  // Вопрос необязателен, ad это метка объявления из ссылки (utm_content). Вопрос есть только в форме sapnum.com.
   const question = clean(body.question, 500);
   const ad = clean(body.ad, 80);
+  const kk = body.lang === "kk";
+  const [title, page] =
+    body.site === "sapnum"
+      ? ["Новая заявка: бесплатный совет, потом личный разбор", kk ? "sapnum.com/kk/consult (казахская)" : "sapnum.com/consult"]
+      : body.site === "book"
+        ? [`Новая заявка: предзаказ книги «Тетрадь в клетку», ${money(bookOffer.price)}`, kk ? "/kz/book (казахская)" : "/book (русская)"]
+        : ["Новая заявка: размещение на SAPNUM за 15 000 ₸", kk ? "/kz/promo (казахская)" : "/promo (русская)"];
   const text = [
-    body.site === "sapnum" ? "Новая заявка: бесплатный совет, потом личный разбор" : "Новая заявка: размещение на SAPNUM за 15 000 ₸",
+    title,
     `Имя: ${name}`,
     `Телефон: +${phone}`,
     `Написать в WhatsApp: https://wa.me/${phone}`,
     ...(question ? [`Что хочет решить: ${question}`] : []),
     ...(ad ? [`Объявление: ${ad}`] : []),
-    `Страница: ${body.site === "sapnum" ? (body.lang === "kk" ? "sapnum.com/kk/consult (казахская)" : "sapnum.com/consult") : body.lang === "kk" ? "/kz/promo (казахская)" : "/promo (русская)"}`,
+    `Страница: ${page}`,
     `Форма: ${(typeof body.place === "string" && PLACES[body.place]) || "не указана"}`,
     `Время: ${time}`,
   ].join("\n");

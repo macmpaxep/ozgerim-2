@@ -1,12 +1,13 @@
 import Image from "next/image";
 import { Onest, PT_Serif } from "next/font/google";
+import { leadsReady } from "@/lib/leads";
 import { bookOffer, bookWaUrl, founderFacts, money } from "@/config/book";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { TrackBookView } from "@/components/tracked";
 import { ContactTracker } from "./contact-tracker";
 import { Bag, Laptop } from "./bag";
-import { OpenQuestionFromAd, OrderForm, OwnQuestion, StickyBuy, WaButton } from "./client";
+import { AfterWhatsApp, LeadForm, OpenQuestionFromAd, OrderForm, OwnQuestion, StickyBuy, WaButton } from "./client";
 import { tetradTexts, type TetradTexts } from "./texts";
 import "./tetrad.css";
 
@@ -18,6 +19,8 @@ const serif = PT_Serif({ subsets: ["latin", "cyrillic", "cyrillic-ext"], weight:
 export function TetradPage({ lang }: { lang: "ru" | "kk" }) {
   const t: TetradTexts = tetradTexts[lang];
   const price = money(bookOffer.price);
+  // форма с телефоном видна, только когда на сервере настроен Telegram
+  const leads = leadsReady();
   return (
     <div className={`tk-scope ${strong.variable} ${serif.variable}`}>
       <Header lang={lang} action={{ href: bookWaUrl(t.waHello), label: t.nav }} actionClassName="tk-btn tk-btn--header" actionProduct="tetrad" />
@@ -175,7 +178,16 @@ export function TetradPage({ lang }: { lang: "ru" | "kk" }) {
                 </div>
               ) : null}
             </div>
-            <OrderForm lang={lang} />
+            {leads ? (
+              <div className="tk-form">
+                <h3 className="tk-h3">{t.leadForm.title}</h3>
+                <p className="tk-text">{t.leadForm.text}</p>
+                <LeadForm lang={lang} place="order" />
+                <WaButton id="order-buy" text={t.waHello} className="tk-own-link">{t.leadForm.own}</WaButton>
+              </div>
+            ) : (
+              <OrderForm lang={lang} />
+            )}
           </div>
         </section>
 
@@ -205,6 +217,7 @@ export function TetradPage({ lang }: { lang: "ru" | "kk" }) {
       </main>
       <Footer lang={lang} minimal />
       <StickyBuy lang={lang} />
+      {leads ? <AfterWhatsApp lang={lang} /> : null}
     </div>
   );
 }
