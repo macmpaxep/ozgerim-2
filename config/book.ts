@@ -29,7 +29,8 @@ export const TBD = "[УТОЧНИТЬ]";
 const NBSP = " ";
 export const money = (n: number) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, NBSP)}${NBSP}₸`;
 
-export const bookOrderText = "Здравствуйте! Расскажите, пожалуйста, про книгу «Тетрадь в клетку»: о чём она и как оформить предзаказ с отправкой с 1 февраля?";
+// Коротко: длинный готовый текст люди закрывали, не отправив (Магжан, 01.01.2027).
+export const bookOrderText = "Здравствуйте! Хочу «Тетрадь в клетку»";
 export const bookWaUrl = (text: string) => `https://wa.me/${bookOffer.whatsapp}?text=${encodeURIComponent(text)}`;
 export const bookWhatsappUrl = `https://wa.me/${bookOffer.whatsapp}?text=${encodeURIComponent(bookOrderText)}`;
 

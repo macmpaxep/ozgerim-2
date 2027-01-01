@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { TrackedLink } from "@/components/tracked";
 import { bookWaUrl } from "@/config/book";
 import { tetradValue, track } from "@/lib/pixel";
@@ -17,70 +17,35 @@ export function WaButton({ text, kind = "buy", id, className = "tk-btn", childre
   );
 }
 
-// Реклама ведёт на ?q=<id>: открываем именно тот вопрос, который человек увидел в объявлении.
-export function OpenQuestionFromAd() {
-  useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get("q");
-    const el = q && /^[a-z]+$/.test(q) ? document.getElementById(`q-${q}`) : null;
-    if (!(el instanceof HTMLDetailsElement)) return;
-    el.open = true;
-    el.dataset.first = "1";
-  }, []);
-  return null;
-}
-
-export function OwnQuestion({ lang }: { lang: Lang }) {
+// Реклама ведёт на ?q=<id>: показываем под первым экраном тот вопрос, который человек увидел в объявлении.
+export function AdQuestion({ lang }: { lang: Lang }) {
   const t = tetradTexts[lang];
-  const [q, setQ] = useState("");
+  const id = useSyncExternalStore(noSubscribe, () => new URLSearchParams(window.location.search).get("q"), () => null);
+  const x = t.questions.find((q) => q.id === id);
+  if (!x) return null;
   return (
-    <div className="tk-own">
-      <label htmlFor="tk-own">{t.ownLabel}</label>
-      <input id="tk-own" type="text" value={q} maxLength={200} placeholder={t.ownPlaceholder} onChange={(e) => setQ(e.target.value)} />
-      <WaButton kind="ask" text={t.waOwn(q.trim())} className="tk-btn tk-btn--line">{t.ownBtn}</WaButton>
-    </div>
-  );
-}
-
-// Заявка: ничего не отправляет и не хранит на сайте, только собирает текст сообщения.
-export function OrderForm({ lang }: { lang: Lang }) {
-  const t = tetradTexts[lang];
-  const [name, setName] = useState("");
-  const [city, setCity] = useState("");
-  const [gift, setGift] = useState(false);
-  return (
-    <div className="tk-form">
-      <h3 className="tk-h3">{t.formTitle}</h3>
-      <div className="tk-form__row">
-        <label>
-          <span>{t.formName}</span>
-          <input type="text" autoComplete="given-name" maxLength={60} value={name} onChange={(e) => setName(e.target.value)} />
-        </label>
-        <label>
-          <span>{t.formCity}</span>
-          <input type="text" autoComplete="address-level2" maxLength={60} value={city} onChange={(e) => setCity(e.target.value)} />
-        </label>
+    <section id="question" className="tk-sheet tk-ad">
+      <div className="tk-wrap">
+        <h2 className="tk-h2">{x.q}</h2>
+        {x.note ? (
+          <blockquote className="tk-note">
+            <p>{x.note}</p>
+            <footer>{x.from}</footer>
+          </blockquote>
+        ) : null}
+        <p className="tk-text">{x.text}</p>
       </div>
-      <fieldset>
-        <legend>{t.formWho}</legend>
-        {[false, true].map((v) => (
-          <label key={String(v)} className="tk-radio">
-            <input type="radio" name="tk-who" checked={gift === v} onChange={() => setGift(v)} />
-            <span>{v ? t.formGift : t.formMe}</span>
-          </label>
-        ))}
-      </fieldset>
-      <WaButton id="order-buy" text={t.waForm(name.trim(), city.trim(), gift)}>{t.formBtn}</WaButton>
-      <p className="tk-small">{t.formNote}</p>
-    </div>
+    </section>
   );
 }
+const noSubscribe = () => () => {};
 
-// Липкая кнопка на телефоне. Прячется, пока на экране есть другая кнопка покупки.
+// Липкая кнопка на телефоне. Прячется, пока на экране есть другая главная кнопка.
 export function StickyBuy({ lang }: { lang: Lang }) {
   const t = tetradTexts[lang];
   const [show, setShow] = useState(false);
   useEffect(() => {
-    const els = ["hero-buy", "story-buy", "order", "final-buy"].map((id) => document.getElementById(id)).filter((e) => e !== null);
+    const els = ["hero-buy", "story-read", "order"].map((id) => document.getElementById(id)).filter((e) => e !== null);
     const visible = new Set<Element>();
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
