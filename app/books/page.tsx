@@ -56,7 +56,7 @@ export default function BooksPage() {
               <p className="small bookhero__kicker">Издательство Özgerim</p>
               <h1 className="h1">Книги</h1>
               <p className="body bookhero__lead">
-                {items.length} книг. Каждая — <OfferInline />, «Тетрадь в клетку» — <OfferInline tetrad /> (предзаказ, отправка с 1 февраля), доставка по всему Казахстану. 10% от дохода с продаж идёт нуждающимся и приютам для животных.
+                {items.length} книг. Каждая — <OfferInline />, «Тетрадь в клетку» — <OfferInline tetrad />, доставка по всему Казахстану. 10% от дохода с продаж идёт нуждающимся и приютам для животных.
               </p>
               <BonusAnnounce />
             </div>

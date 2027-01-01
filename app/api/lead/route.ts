@@ -45,7 +45,7 @@ export async function POST(request: Request) {
   return res;
 }
 
-const PLACES: Record<string, string> = { hero: "на первом экране", top: "первая, после описания предложения", grant: "вторая, в разделе про грант", bottom: "третья, внизу страницы", order: "в блоке предзаказа", after: "окно после нажатия на WhatsApp: возможно, WhatsApp у человека не открылся" };
+const PLACES: Record<string, string> = { hero: "на первом экране", top: "первая, после описания предложения", grant: "вторая, в разделе про грант", bottom: "третья, внизу страницы", order: "на странице книги", after: "окно после нажатия на WhatsApp: возможно, WhatsApp у человека не открылся" };
 
 // Ответ содержит только код ошибки: тексты на двух языках лежат в форме.
 const fail = (code: "bad" | "name" | "phone" | "limit" | "send", status: number) => Response.json({ error: code }, { status });
@@ -79,7 +79,7 @@ async function handle(request: Request) {
     body.site === "sapnum"
       ? ["Новая заявка: бесплатный совет, потом личный разбор", kk ? "sapnum.com/kk/consult (казахская)" : "sapnum.com/consult"]
       : body.site === "book"
-        ? [`Новая заявка: предзаказ книги «Тетрадь в клетку», ${money(bookOffer.price)}`, kk ? "/kz/book (казахская)" : "/book (русская)"]
+        ? [`Новая заявка: заказ книги «Тетрадь в клетку», ${money(bookOffer.price)}`, kk ? "/kz/book (казахская)" : "/book (русская)"]
         : ["Новая заявка: размещение на SAPNUM за 15 000 ₸", kk ? "/kz/promo (казахская)" : "/promo (русская)"];
   const text = [
     title,

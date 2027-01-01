@@ -3,7 +3,7 @@ import { book, company, coauthor, person } from "@/lib/data";
 import { bookOffer, money } from "@/config/book";
 import { TetradPage } from "@/components/tetrad/page";
 
-const description = `Роман-дневник дяди и племянника: торговля нулевых и международный бизнес сегодня в одной книге. ${money(bookOffer.price)}. ${bookOffer.preorder.ru}, доставка по всему Казахстану, оплата через Kaspi.`.replaceAll("\u00A0", " ");
+const description = `Роман-дневник дяди и племянника: торговля нулевых и международный бизнес сегодня в одной книге. ${money(bookOffer.price)}. Доставка по всему Казахстану, оплата через Kaspi.`.replaceAll("\u00A0", " ");
 
 export const metadata: Metadata = {
   title: "Книга «Тетрадь в клетку»",
@@ -39,8 +39,6 @@ const jsonLd = {
     url: `${company.site}/book`,
     price: String(bookOffer.price),
     priceCurrency: "KZT",
-    availability: "https://schema.org/PreOrder",
-    availabilityStarts: bookOffer.shipFrom,
     itemCondition: "https://schema.org/NewCondition",
   },
 };
