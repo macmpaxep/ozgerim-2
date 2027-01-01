@@ -34,6 +34,7 @@ export function TetradPage({ lang }: { lang: "ru" | "kk" }) {
               <p className="tk-lead">{t.lead}</p>
               <p className="tk-price">{price}</p>
               <p className="tk-ship">{bookOffer.preorder[lang]}</p>
+              {bookOffer.bonus ? <p className="tk-bonus">{bookOffer.bonus[lang]}</p> : null}
               <div className="tk-actions">
                 <WaButton id="hero-buy" text={t.waHello}>{t.buy}</WaButton>
                 <a href="#questions" className="tk-btn tk-btn--line">{t.ask}</a>
@@ -164,6 +165,7 @@ export function TetradPage({ lang }: { lang: "ru" | "kk" }) {
             <div>
               <h2 className="tk-h2">{t.orderTitle}</h2>
               <p className="tk-ship">{bookOffer.preorder[lang]}</p>
+              {bookOffer.bonus ? <p className="tk-bonus">{bookOffer.bonus[lang]}</p> : null}
               <p className="tk-text">{t.orderText}</p>
               <ol className="tk-steps">{t.steps.map((s) => <li key={s}>{s}</li>)}</ol>
               {bookOffer.sapnumGift ? (
