@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "kk_KZ",
     url: `${company.site}/kz/book`,
-    images: [{ url: "/images/books/kz/tetrad-abilov-kz.jpg", width: 1024, height: 1024, alt: "«Торкөз дәптер» кітабы" }],
+    images: [{ url: "/images/book/og-soft-kz.jpg", width: 928, height: 1152, alt: "«Торкөз дәптер» кітабы" }],
   },
 };
 

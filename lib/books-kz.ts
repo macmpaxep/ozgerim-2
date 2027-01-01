@@ -62,7 +62,7 @@ export const bookNewEraKz = [
 
 export const tetradKz = {
   title: "Торкөз дәптер",
-  cover: "/images/books/kz/tetrad-abilov-kz.jpg",
+  cover: "/images/book/desk-soft-kz.webp",
   authors: "Айбар Әбілов пен Қаныш Әбілов",
   authorsLine: "Қаныш Әбілов пен оның жиені Айбар Әбілов бірге жазған кітап.",
   subtitle: "Ағасы мен жиенінің роман-күнделігі: екі мыңыншы жылдардағы сауда және бүгінгі халықаралық бизнес бір кітапта.",

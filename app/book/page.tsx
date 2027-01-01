@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ru_RU",
     url: `${company.site}/book`,
-    images: [{ url: "/images/tetrad-mockup-v2.jpg", width: 928, height: 1152, alt: "Книга «Тетрадь в клетку»" }],
+    images: [{ url: "/images/book/og-soft-ru.jpg", width: 928, height: 1152, alt: "Книга «Тетрадь в клетку»" }],
   },
 };
 
@@ -26,7 +26,8 @@ const jsonLd = {
   name: book.title,
   description: book.subtitle,
   inLanguage: "ru",
-  image: `${company.site}/images/tetrad-mockup-v2.jpg`,
+  bookFormat: "https://schema.org/Paperback",
+  image: `${company.site}/images/book/og-soft-ru.jpg`,
   url: `${company.site}/book`,
   author: [
     { "@type": "Person", name: person.name },
