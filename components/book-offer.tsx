@@ -4,8 +4,7 @@ import { useSyncExternalStore, type ReactNode } from "react";
 import {
   PRICE_REGULAR,
   PRICE_SALE,
-  TETRAD_PRICE_REGULAR,
-  TETRAD_PRICE_SALE,
+  TETRAD_PRICE,
   formatTenge,
   secondsLeft,
 } from "@/lib/offer";
@@ -23,8 +22,8 @@ function useSecondsLeft() {
 }
 
 function prices(tetrad?: boolean) {
-  const regular = tetrad ? TETRAD_PRICE_REGULAR : PRICE_REGULAR;
-  const sale = tetrad ? TETRAD_PRICE_SALE : PRICE_SALE;
+  const regular = tetrad ? TETRAD_PRICE : PRICE_REGULAR;
+  const sale = tetrad ? TETRAD_PRICE : PRICE_SALE;
   return { regular, sale, percent: Math.round((1 - sale / regular) * 100) };
 }
 

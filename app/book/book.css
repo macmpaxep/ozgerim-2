@@ -63,10 +63,6 @@ body:has(.bk) { background: #173545; }
 .bk-price__row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
 .bk-price--center .bk-price__row { justify-content: center; }
 .bk-price__now { font-family: var(--bk-strong); font-weight: 600; font-size: 2.6rem; line-height: 1; white-space: nowrap; }
-.bk-price__old { font-size: 1.15rem; color: var(--bk-text); white-space: nowrap; }
-.bk-price__badge { background: var(--bk-accent); color: #173545; font-weight: 600; font-size: 0.9rem; padding: 3px 8px; border-radius: 6px; align-self: center; }
-.bk-timer { margin: 8px 0 0; font-size: 0.95rem; color: var(--bk-text); }
-.bk-timer__clock { color: #fff; font-weight: 500; font-variant-numeric: tabular-nums; }
 
 @media (min-width: 861px) {
   .bk-hero { padding-top: 120px; padding-bottom: 48px; }

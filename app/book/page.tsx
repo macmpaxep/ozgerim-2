@@ -5,7 +5,7 @@ import path from "node:path";
 import Image from "next/image";
 import { Onest } from "next/font/google";
 import { book, bookNewEra, company, coauthor, person } from "@/lib/data";
-import { bookEndsAtMs, bookOffer, bookWhatsappUrl, money } from "@/config/book";
+import { bookOffer, bookWhatsappUrl, money } from "@/config/book";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { TrackBookView } from "@/components/tracked";
@@ -22,7 +22,7 @@ const strong = Onest({ subsets: ["latin", "cyrillic"], weight: ["600"], variable
 
 const lead = "Как выросли от мешка сахара в 1992-м до международного бизнеса: живые истории и правила из тетради";
 const title = "Книга «Тетрадь в клетку» — Айбар Абилов и Каныш Абилов";
-const description = `Роман-дневник казахского бизнесмена Каныша Рахмановича. ${money(bookOffer.price)} вместо ${money(bookOffer.oldPrice)} до 31 декабря, доставка по всему Казахстану, оплата через Kaspi.`.replaceAll("\u00A0", " ");
+const description = `Роман-дневник казахского бизнесмена Каныша Рахмановича. ${money(bookOffer.price)}, доставка по всему Казахстану, оплата через Kaspi.`.replaceAll("\u00A0", " ");
 
 export const metadata: Metadata = {
   title: "Книга «Тетрадь в клетку»",
@@ -107,7 +107,6 @@ const jsonLd = {
     url: `${company.site}/book`,
     price: String(bookOffer.price),
     priceCurrency: "KZT",
-    priceValidUntil: new Date(bookEndsAtMs).toISOString().slice(0, 10),
     availability: "https://schema.org/InStock",
     itemCondition: "https://schema.org/NewCondition",
   },
