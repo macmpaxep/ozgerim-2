@@ -12,6 +12,8 @@ export const bookOffer = {
   // Название товара в событиях Meta Pixel
   pixelName: "Tetrad v kletku",
   pixelId: "tetrad-v-kletku",
+  // Подарок к книге: доступ к SAPNUM. false убирает блок с /book и /kz/book целиком.
+  sapnumGift: true,
 };
 
 // Заметная заглушка для фактов, которых пока нет. Все такие места ищите по этому слову.
@@ -22,4 +24,9 @@ const NBSP = " ";
 export const money = (n: number) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, NBSP)}${NBSP}₸`;
 
 export const bookOrderText = "Здравствуйте! Расскажите, пожалуйста, про книгу «Тетрадь в клетку»: о чём она и как её получить?";
+export const bookWaUrl = (text: string) => `https://wa.me/${bookOffer.whatsapp}?text=${encodeURIComponent(text)}`;
 export const bookWhatsappUrl = `https://wa.me/${bookOffer.whatsapp}?text=${encodeURIComponent(bookOrderText)}`;
+
+// Факты из жизни основателя для блока «Кто за этим стоит» на /book и /kz/book.
+// Только то, что подтвердил Магжан. Пока список пуст, место под факты не показывается.
+export const founderFacts: { ru: string; kk: string }[] = [];
