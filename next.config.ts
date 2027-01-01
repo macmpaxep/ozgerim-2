@@ -18,6 +18,10 @@ const nextConfig: NextConfig = {
       ...books,
       { source: "/directions/publishing", destination: "/directions/media", permanent: false },
       { source: "/directions/construction", destination: "/", permanent: false },
+      // Комплект за 15 000 ₸ убран с сайта 01.01.2027 (Магжан), продаём одну «Тетрадь в клетку».
+      // Вернуть: удалить две строки ниже и вернуть адреса в app/sitemap.ts.
+      { source: "/bundle", destination: "/book", permanent: false },
+      { source: "/kz/bundle", destination: "/kz/book", permanent: false },
       // Конкурс приостановлен 31.12.2026, вместо него личный разбор на sapnum.com. Правила (/promo/rules) остаются открытыми.
       { source: "/promo", destination: "https://sapnum.com/consult", permanent: false },
       { source: "/kz/promo", destination: "https://sapnum.com/kk/consult", permanent: false },
